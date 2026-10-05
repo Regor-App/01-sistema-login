@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.sistemalogin.controller.LoginController"
+           stylesheets="@../css/login.css"
+           styleClass="pagina">
+
+    <VBox maxWidth="500"
+          spacing="0"
+          alignment="TOP_LEFT"
+          styleClass="container">
+
+        <!-- LOGO -->
+        <Label text="regor." styleClass="logo"/>
+
+        <Region prefHeight="70"/>
+
+        <!-- TÍTULO -->
+        <Label text="Entrar" styleClass="titulo"/>
+
+        <Label text="Acesse sua conta para continuar"
+               styleClass="subtitulo"/>
+
+        <Region prefHeight="42"/>
+
+        <!-- EMAIL -->
+        <Label text="E-mail" styleClass="label-campo"/>
+
+        <TextField
+                fx:id="campoEmail"
+                promptText="voce@exemplo.com"
+                styleClass="campo"/>
+
+        <Region prefHeight="23"/>
+
+        <!-- SENHA -->
+        <Label text="Senha" styleClass="label-campo"/>
+
+        <StackPane>
+
+            <PasswordField
+                    fx:id="campoSenha"
+                    promptText="Digite sua senha"
+                    styleClass="campo"/>
+
+            <TextField
+                    fx:id="campoSenhaVisivel"
+                    promptText="Digite sua senha"
+                    visible="false"
+                    managed="false"
+                    styleClass="campo"/>
+
+            <Button
+                    text="Mostrar"
+                    onAction="#alternarSenha"
+                    styleClass="botao-mostrar"
+                    StackPane.alignment="CENTER_RIGHT">
+
+                <StackPane.margin>
+                    <Insets right="20"/>
+                </StackPane.margin>
+
+            </Button>
+
+        </StackPane>
+
+        <!-- ESQUECEU SENHA -->
+        <HBox alignment="CENTER_RIGHT">
+            <Button
+                    text="Esqueceu a senha?"
+                    onAction="#esqueceuSenha"
+                    styleClass="botao-link"/>
+        </HBox>
+
+        <Region prefHeight="25"/>
+
+        <!-- ENTRAR -->
+        <Button
+                text="Entrar"
+                onAction="#entrar"
+                maxWidth="Infinity"
+                prefHeight="58"
+                styleClass="botao-entrar"/>
+
+        <Region prefHeight="23"/>
+
+        <!-- CADASTRO -->
+        <HBox alignment="CENTER" spacing="15">
+
+            <Label
+                    text="Ainda não tem conta?"
+                    styleClass="texto-cadastro"/>
+
+            <Button
+                    text="Cadastre-se"
+                    onAction="#cadastrar"
+                    styleClass="botao-link"/>
+
+        </HBox>
+
+        <Label
+                fx:id="mensagem"
+                maxWidth="Infinity"
+                alignment="CENTER"
+                styleClass="mensagem"/>
+
+    </VBox>
+
+</StackPane>

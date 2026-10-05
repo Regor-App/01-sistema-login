@@ -1,0 +1,142 @@
+.pagina {
+    -fx-background-color: #fffbfb;
+    -fx-font-family: "Arial";
+}
+
+.container {
+    -fx-padding: 40 0 40 0;
+}
+
+/* LOGO */
+
+.logo {
+    -fx-font-size: 31px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #401313;
+}
+
+/* TITULO */
+
+.titulo {
+    -fx-font-size: 55px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #401313;
+}
+
+.subtitulo {
+    -fx-font-size: 19px;
+    -fx-text-fill: #777d85;
+    -fx-padding: 8 0 0 2;
+}
+
+/* LABELS */
+
+.label-campo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #606b73;
+    -fx-padding: 0 0 10 2;
+}
+
+/* INPUTS */
+
+.campo {
+    -fx-pref-height: 56px;
+
+    -fx-background-color: #ffffff;
+
+    -fx-border-color: #ff8c86;
+    -fx-border-width: 1.4px;
+    -fx-border-radius: 13px;
+
+    -fx-background-radius: 13px;
+
+    -fx-padding: 0 80 0 18;
+
+    -fx-font-size: 18px;
+
+    -fx-text-fill: #444444;
+
+    -fx-prompt-text-fill: #9aa3ad;
+}
+
+.campo:focused {
+    -fx-border-color: #dc3b35;
+    -fx-border-width: 1.7px;
+}
+
+/* BOTÃO MOSTRAR */
+
+.botao-mostrar {
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #dc352f;
+
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+.botao-mostrar:hover {
+    -fx-text-fill: #a9211c;
+}
+
+/* LINKS */
+
+.botao-link {
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #d9342e;
+
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+
+    -fx-padding: 10 0 5 0;
+
+    -fx-cursor: hand;
+}
+
+.botao-link:hover {
+    -fx-underline: true;
+}
+
+/* BOTÃO ENTRAR */
+
+.botao-entrar {
+    -fx-background-color: #dc3c36;
+
+    -fx-background-radius: 14px;
+
+    -fx-text-fill: white;
+
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+.botao-entrar:hover {
+    -fx-background-color: #c5322d;
+}
+
+.botao-entrar:pressed {
+    -fx-background-color: #aa2925;
+}
+
+/* CADASTRO */
+
+.texto-cadastro {
+    -fx-font-size: 15px;
+    -fx-text-fill: #858b92;
+}
+
+/* MENSAGEM */
+
+.mensagem {
+    -fx-padding: 18 0 0 0;
+
+    -fx-font-size: 14px;
+
+    -fx-text-fill: #dc352f;
+}

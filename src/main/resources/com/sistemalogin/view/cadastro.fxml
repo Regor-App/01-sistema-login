@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.sistemalogin.controller.CadastroController"
+           stylesheets="@../css/login.css"
+           styleClass="pagina">
+
+    <VBox maxWidth="500"
+          spacing="0"
+          alignment="TOP_LEFT"
+          styleClass="container">
+
+        <Label text="regor." styleClass="logo"/>
+
+        <Region prefHeight="45"/>
+
+        <Label text="Cadastre-se" styleClass="titulo"/>
+
+        <Label text="Crie sua conta para continuar"
+               styleClass="subtitulo"/>
+
+        <Region prefHeight="35"/>
+
+        <!-- NOME -->
+        <Label text="Nome" styleClass="label-campo"/>
+
+        <TextField
+                fx:id="campoNome"
+                promptText="Seu nome"
+                styleClass="campo"/>
+
+        <Region prefHeight="18"/>
+
+        <!-- EMAIL -->
+        <Label text="E-mail" styleClass="label-campo"/>
+
+        <TextField
+                fx:id="campoEmail"
+                promptText="voce@exemplo.com"
+                styleClass="campo"/>
+
+        <Region prefHeight="18"/>
+
+        <!-- SENHA -->
+        <Label text="Senha" styleClass="label-campo"/>
+
+        <StackPane>
+
+            <PasswordField
+                    fx:id="campoSenha"
+                    promptText="Digite sua senha"
+                    styleClass="campo"/>
+
+            <TextField
+                    fx:id="campoSenhaVisivel"
+                    promptText="Digite sua senha"
+                    visible="false"
+                    managed="false"
+                    styleClass="campo"/>
+
+            <Button
+                    text="Mostrar"
+                    onAction="#alternarSenha"
+                    styleClass="botao-mostrar"
+                    StackPane.alignment="CENTER_RIGHT">
+
+                <StackPane.margin>
+                    <Insets right="20"/>
+                </StackPane.margin>
+
+            </Button>
+
+        </StackPane>
+
+        <Region prefHeight="18"/>
+
+        <!-- CONFIRMAR SENHA -->
+        <Label text="Confirmar senha" styleClass="label-campo"/>
+
+        <PasswordField
+                fx:id="campoConfirmarSenha"
+                promptText="Digite sua senha novamente"
+                styleClass="campo"/>
+
+        <Region prefHeight="28"/>
+
+        <!-- CADASTRAR -->
+        <Button
+                text="Criar conta"
+                onAction="#cadastrar"
+                maxWidth="Infinity"
+                prefHeight="58"
+                styleClass="botao-entrar"/>
+
+        <Region prefHeight="20"/>
+
+        <!-- VOLTAR LOGIN -->
+        <HBox alignment="CENTER" spacing="10">
+
+            <Label
+                    text="Já tem uma conta?"
+                    styleClass="texto-cadastro"/>
+
+            <Button
+                    text="Entrar"
+                    onAction="#voltarLogin"
+                    styleClass="botao-link"/>
+
+        </HBox>
+
+        <Label
+                fx:id="mensagem"
+                maxWidth="Infinity"
+                alignment="CENTER"
+                styleClass="mensagem"/>
+
+    </VBox>
+
+</StackPane>
