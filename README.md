@@ -2,7 +2,7 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido como parte do Projeto Final da disciplina de **Programação Orientada a Objetos (POO)**.
 
-O projeto utiliza **Java** e **Java Swing** para construir uma interface gráfica que permita ao usuário fazer login e acessar os módulos desenvolvidos pela equipe.
+O projeto utiliza **Java** e **Java FX** para construir uma interface gráfica que permita ao usuário fazer login e acessar os módulos desenvolvidos pela equipe.
 
 **Status:** em desenvolvimento.
 
@@ -78,8 +78,7 @@ Os estudos de layout, wireframes, mockups e protótipos serão organizados em [`
 ## 🛠️ Tecnologias
 
 - **Java:** linguagem de programação.
-- **Java Swing:** construção das interfaces gráficas.
-- **Apache NetBeans:** ambiente de desenvolvimento.
+- **Java FX:** construção das interfaces gráficas.
 - **Git:** controle de versões.
 - **GitHub:** hospedagem do repositório e colaboração entre os integrantes.
 
