@@ -71,7 +71,7 @@ A interface segue um **tema escuro**, com fundo em cinza-chumbo, textos claros e
 - Logo em coral no botão **Regor App**.
 - Indicação visual de foco para navegação pelo teclado.
 
-Os estudos de layout, wireframes, mockups e protótipos serão organizados em `docs/ui-ux/`.
+Os estudos de layout, wireframes, mockups e protótipos serão organizados em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
 ---
 
@@ -87,38 +87,18 @@ Os estudos de layout, wireframes, mockups e protótipos serão organizados em `d
 
 ## 📂 Estrutura do projeto
 
-Organização prevista para os arquivos do projeto:
-
-```text
-01-sistema-login/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── src/
-├── resources/
-│   ├── icons/
-│   └── images/
-├── docs/
-│   ├── uml/
-│   ├── ui-ux/
-│   │   ├── wireframes/
-│   │   ├── mockups/
-│   │   └── prototypes/
-│   ├── diagrams/
-│   └── presentations/
-└── support/
-    ├── documents/
-    ├── videos/
-    ├── tutorials/
-    └── references/
-```
+As pastas versionadas utilizam os nomes abaixo. Cada pasta e subpasta possui um README explicando sua finalidade e os materiais que deve receber.
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `src/` | Código-fonte da aplicação. |
-| `resources/` | Ícones, logos e imagens usados no sistema. |
-| `docs/` | Diagramas UML, estudos de interface e apresentações. |
-| `support/` | Materiais de apoio, tutoriais e referências. |
+| [`src/`](src/README.md) | Código-fonte Java previsto para a aplicação. |
+| [`recursos/`](recursos/README.md) | Ícones, logos e imagens usados no sistema. |
+| [`documentos/`](documentos/README.md) | UML, diagramas, estudos de interface e apresentações. |
+| [`apoio/`](apoio/README.md) | Documentos de apoio, tutoriais, vídeos e referências. |
+
+Os estudos de interface ficam em [`documentos/interface-ux/`](documentos/interface-ux/README.md), com subpastas para wireframes, mockups e protótipos.
+
+**Situação dos arquivos:** a estrutura está preparada com marcadores `.gitkeep`, mas ainda não há classes Java ou recursos de interface versionados nesta branch. O funcionamento e as telas descritos acima representam a proposta da aplicação, que será implementada nesta estrutura.
 
 ---
 
