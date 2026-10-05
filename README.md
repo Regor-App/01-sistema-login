@@ -1,133 +1,87 @@
 # 🔐 Regor App — Sistema de Login
 
-Sistema de autenticação do projeto **Regor App**, desenvolvido como parte do Projeto Final da disciplina de **Programação Orientada a Objetos (POO)**.
+Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O projeto utiliza **Java** e **Java FX** para construir uma interface gráfica que permita ao usuário fazer login e acessar os módulos desenvolvidos pela equipe.
+O módulo utiliza **Java 21, JavaFX, FXML e Maven**. A versão atual possui telas de login e cadastro e uma autenticação didática com credenciais fixas.
 
 **Status:** em desenvolvimento.
 
----
+## Objetivo
 
-## 🎯 Objetivo
+Este repositório reúne o módulo responsável pela entrada no sistema. Nesta etapa, o foco é manter uma estrutura organizada, documentada e simples de demonstrar em sala.
 
-Desenvolver um sistema simples de autenticação que permita:
+## Funcionamento atual
 
-- receber e validar o usuário e a senha;
-- informar quando os campos estiverem vazios ou as credenciais estiverem incorretas;
-- apresentar a tela de seleção após um login válido;
-- disponibilizar o acesso à **Agenda de Contatos** e ao **Regor App**;
-- encerrar a sessão e retornar à tela de login.
+Ao iniciar a aplicação, o usuário encontra a tela de login.
 
----
+- Campos vazios exibem uma mensagem de validação.
+- Credenciais inválidas exibem **Usuário ou senha incorretos**.
+- As credenciais válidas da versão didática são:
+  - **Usuário:** `root`
+  - **Senha:** `toor`
+- O botão de cadastro abre a tela de cadastro.
+- A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
-## ⚙️ Funcionamento
+A autenticação atual é propositalmente simples e utiliza uma condição `if`, conforme o escopo desta versão acadêmica.
 
-Ao iniciar a aplicação, o usuário encontra a **Tela de Login**. Depois de preencher os campos e clicar em **Entrar**, o sistema verifica as credenciais.
+## Estrutura
 
-- **Credenciais corretas:** abre a Tela de Seleção.
-- **Credenciais incorretas:** exibe uma mensagem e permite uma nova tentativa.
-- **Campos vazios:** solicita o preenchimento dos dados.
-
-Na Tela de Seleção, o usuário escolhe um dos módulos disponíveis ou clica em **Sair do sistema**, que encerra a sessão e retorna ao login.
-
-### Credenciais da versão inicial
-
-| Campo | Valor |
+| Caminho | Finalidade |
 | --- | --- |
-| Usuário | `root` |
-| Senha | `toor` |
+| `pom.xml` | Configuração Maven e dependências do JavaFX. |
+| [`src/`](src/README.md) | Código-fonte Java e recursos FXML/CSS. |
+| [`documentos/`](documentos/README.md) | Materiais de documentação e estudos de interface. |
+| [`recursos/`](recursos/README.md) | Área de apoio para imagens e ícones do projeto. |
+| [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
 
-As credenciais são fixas e utilizadas para fins didáticos. A validação da primeira versão utiliza uma estrutura condicional `if`.
+## Código atual
 
----
+A implementação Java está organizada em `src/main/java`, enquanto FXML e CSS ficam em `src/main/resources`.
 
-## 🖥️ Telas e módulos
+Entre os arquivos atuais estão:
 
-### Tela de Login
+- `Main.java`
+- `LoginController.java`
+- `CadastroController.java`
+- `login.fxml`
+- `cadastro.fxml`
+- arquivos CSS das telas
 
-Responsável por receber as credenciais e permitir a entrada no sistema. Contém campos de usuário e senha, opção para mostrar a senha, botão **Entrar** e mensagens de validação.
+## Como executar
 
-### Tela de Seleção
+Requisito: **JDK 21** e Maven.
 
-Apresenta três opções organizadas lado a lado:
+```bash
+mvn clean javafx:run
+```
 
-| Opção | Função |
-| --- | --- |
-| **Agenda de Contatos** | Acessar o módulo de consulta e organização de contatos. |
-| **Regor App** | Acessar o aplicativo de relacionamento, desenvolvido como Projeto Livre da equipe. |
-| **Sair do sistema** | Encerrar a sessão e retornar à Tela de Login. |
+## Fluxo de contribuição
 
-**A Agenda de Contatos e o Regor App serão integrados posteriormente.** Até essa integração, seus botões informam que os módulos ainda não estão disponíveis nesta central.
+A branch `main` representa a versão principal. Alterações devem ser feitas em branches com nomes descritivos e integradas por **Pull Request**.
 
----
+Exemplos:
 
-## 🎨 Interface
+```text
+feature/login
+docs/readme
+fix/validacao-login
+```
 
-A interface segue um **tema escuro**, com fundo em cinza-chumbo, textos claros e detalhes em coral.
+Antes do merge, o Pull Request deve descrever o que foi alterado e, quando houver outro integrante disponível, solicitar revisão.
 
-- Nomes dos botões sempre visíveis.
-- Dicas explicativas (*tooltips*) ao passar o mouse sobre cada opção.
-- Logo da equipe aplicada à identidade visual.
-- Logo em coral no botão **Regor App**.
-- Indicação visual de foco para navegação pelo teclado.
-
-Os estudos de layout, wireframes, mockups e protótipos serão organizados em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
-
----
-
-## 🛠️ Tecnologias
-
-- **Java:** linguagem de programação.
-- **Java FX:** construção das interfaces gráficas.
-- **Git:** controle de versões.
-- **GitHub:** hospedagem do repositório e colaboração entre os integrantes.
-
----
-
-## 📂 Estrutura do projeto
-
-As pastas versionadas utilizam os nomes abaixo. Cada pasta e subpasta possui um README explicando sua finalidade e os materiais que deve receber.
-
-| Pasta | Conteúdo |
-| --- | --- |
-| [`src/`](src/README.md) | Código-fonte Java previsto para a aplicação. |
-| [`recursos/`](recursos/README.md) | Ícones, logos e imagens usados no sistema. |
-| [`documentos/`](documentos/README.md) | UML, diagramas, estudos de interface e apresentações. |
-| [`apoio/`](apoio/README.md) | Documentos de apoio, tutoriais, vídeos e referências. |
-
-Os estudos de interface ficam em [`documentos/interface-ux/`](documentos/interface-ux/README.md), com subpastas para wireframes, mockups e protótipos.
-
-**Situação dos arquivos:** a estrutura está preparada com marcadores `.gitkeep`, mas ainda não há classes Java ou recursos de interface versionados nesta branch. O funcionamento e as telas descritos acima representam a proposta da aplicação, que será implementada nesta estrutura.
-
----
-
-## 🌿 Desenvolvimento colaborativo
-
-O desenvolvimento será organizado em branches específicas:
-
-- `main`: versão principal do projeto.
-- `feature/tela-login`: desenvolvimento da tela e da validação de login.
-- `feature/tela-selecao`: desenvolvimento da seleção de módulos e da saída do sistema.
-
-As alterações deverão ser revisadas e integradas à `main` por meio de **Pull Requests**.
-
----
-
-## 👥 Equipe
-
-Projeto desenvolvido pela equipe **Regor App**.
-
-### Integrantes
+## Equipe
 
 - Sócrates
 - Wilson
 - Mateus
 - Philips
 
----
-
-## 📚 Disciplina
+## Disciplina
 
 **Programação Orientada a Objetos — POO**  
 **Instituto Federal de Educação, Ciência e Tecnologia do Ceará — IFCE**  
 **Semestre: 2026.2**
+
+## Licença
+
+Consulte [LICENSE](LICENSE).
