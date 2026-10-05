@@ -28,22 +28,23 @@ public class LoginController {
     @FXML
     private void entrar() {
 
-        String email = campoEmail.getText().trim();
+        String usuario = campoEmail.getText().trim();
         String senha = campoSenha.getText();
 
         if (senhaVisivel) {
             senha = campoSenhaVisivel.getText();
         }
 
-        if (email.isEmpty() || senha.isEmpty()) {
+        if (usuario.isEmpty() || senha.isEmpty()) {
             mensagem.setText("Preencha todos os campos.");
             return;
         }
 
-        System.out.println("Email: " + email);
-        System.out.println("Tentativa de login.");
-
-        mensagem.setText("");
+        if (usuario.equals("root") && senha.equals("toor")) {
+            mensagem.setText("Login realizado com sucesso!");
+        } else {
+            mensagem.setText("Usuário ou senha incorretos.");
+        }
     }
 
     @FXML

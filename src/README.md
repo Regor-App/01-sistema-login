@@ -1,13 +1,14 @@
 # Código-fonte
 
-Pasta preparada para as classes Java do sistema de login e seleção de módulos.
+Esta pasta contém o código-fonte e os recursos do módulo de login.
 
-## Conteúdo atual
+## Organização atual
 
-- [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
+- `main/java/com/sistemalogin/`: classes Java da aplicação.
+- `main/java/com/sistemalogin/controller/`: controllers das telas FXML.
+- `main/resources/com/sistemalogin/view/`: arquivos FXML.
+- `main/resources/com/sistemalogin/css/`: estilos das telas.
 
-## Como utilizar
+A classe `Main` inicia a aplicação. Os controllers tratam as ações das telas de login e cadastro.
 
-O README principal propõe Java Swing e desenvolvimento no NetBeans. Organize as classes por responsabilidade quando o código for adicionado; a árvore atual contém apenas o marcador `.gitkeep`, além deste README.
-
-[Voltar à pasta anterior](../README.md) · [README do projeto](../README.md)
+[Voltar ao README do projeto](../README.md)
