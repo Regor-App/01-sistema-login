@@ -6,8 +6,6 @@ Reúne documentação técnica, estudos de interface e apresentações do sistem
 
 | Subpasta | Finalidade |
 | --- | --- |
-| [`apresentacoes/`](apresentacoes/README.md) | Pasta preparada para slides e demonstrações acadêmicas do projeto. |
-| [`diagramas/`](diagramas/README.md) | Pasta preparada para fluxos de autenticação, seleção de módulos e encerramento de sessão. |
 | [`interface-ux/`](interface-ux/README.md) | Organiza os estudos das telas de login e seleção de módulos. |
 | [`uml/`](uml/README.md) | Pasta preparada para modelos de classes, casos de uso, sequência ou atividades do sistema. |
 
