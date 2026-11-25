@@ -1,0 +1,42 @@
+package com.example.demo;
+
+import javafx.geometry.Insets;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+
+public class TelaLogin {
+
+    private LoginApp app;
+
+    public TelaLogin(LoginApp app) {
+        this.app = app;
+    }
+
+    public Parent getLayout() {
+        VBox layout = new VBox(10);
+        layout.setPadding(new Insets(20));
+
+        Label titulo = new Label("Fazer Login");
+        TextField campoEmail = new TextField();
+        campoEmail.setPromptText("E-mail");
+
+        PasswordField campoSenha = new PasswordField();
+        campoSenha.setPromptText("Senha");
+
+        Button btnEntrar = new Button("Entrar");
+        btnEntrar.setOnAction(e -> {
+            System.out.println("Tentando logar com: " + campoEmail.getText());
+        });
+
+        Button btnIrCadastro = new Button("Não tem conta? Cadastre-se");
+        // Chama o método do LoginApp para trocar a tela
+        btnIrCadastro.setOnAction(e -> app.mostrarTelaCadastro());
+
+        layout.getChildren().addAll(titulo, campoEmail, campoSenha, btnEntrar, btnIrCadastro);
+        return layout;
+    }
+}
