@@ -2,15 +2,22 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O módulo utiliza **Java 21, JavaFX, FXML e Maven**. A versão atual possui telas de login e cadastro e uma autenticação didática com credenciais fixas.
+O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login e cadastro e uma autenticação didática com credenciais fixas.
 
-**Status:** v.0.0.0 - Em desenvolvimento
+**Status:** v0.1.0 - Em desenvolvimento
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
 - Tela de Login("TelaLogin")
 - Tela de Cadastro("TelaCadastro")
 - Navegação entre as telas login e cadastro via "LoginApp"
+
+### O que entrou na v0.1.0
+- Pacotes organizados em `com.sistemalogin` e `com.sistemalogin.controller`
+- Validação de campos vazios no login
+- Login com usuário e senha fixos (`root` / `toor`), conferidos com `if`
+- Mensagem de resultado na tela de login
+- Documentação: diagrama de classes, fluxo de navegação e imagens das telas em [`documentos/`](documentos/README.md)
 
 ## Objetivo
 
@@ -35,23 +42,24 @@ A autenticação atual é propositalmente simples e utiliza uma condição `if`,
 | Caminho | Finalidade |
 | --- | --- |
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
-| [`src/`](src/README.md) | Código-fonte Java e recursos FXML/CSS. |
+| [`src/`](src/README.md) | Código-fonte Java. Os arquivos FXML/CSS em `resources` são de uma versão anterior. |
 | [`documentos/`](documentos/README.md) | Materiais de documentação e estudos de interface. |
 | [`recursos/`](recursos/README.md) | Área de apoio para imagens e ícones do projeto. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
 
 ## Código atual
 
-A implementação Java está organizada em `src/main/java`, enquanto FXML e CSS ficam em `src/main/resources`.
+A implementação Java está organizada em `src/main/java`.
 
 Entre os arquivos atuais estão:
 
-- `Main.java`
-- `LoginController.java`
-- `CadastroController.java`
-- `login.fxml`
-- `cadastro.fxml`
-- arquivos CSS das telas
+- `LoginApp.java`: inicia a aplicação e troca entre as telas
+- `Launcher.java`: chama o `LoginApp`
+- `controller/TelaLogin.java`: tela de login e validação do acesso
+- `controller/TelaCadastro.java`: tela de cadastro
+- `module-info.java`: módulo `com.sistemalogin`
+
+Os arquivos `login.fxml`, `cadastro.fxml` e `login.css` em `src/main/resources` são de uma versão anterior e não são usados pelo código atual.
 
 ## Como executar
 
