@@ -29,16 +29,31 @@ public class TelaLogin {
         PasswordField campoSenha = new PasswordField();
         campoSenha.setPromptText("Senha");
 
+        // Mostra o resultado do login na tela
+        Label mensagem = new Label();
+
         Button btnEntrar = new Button("Entrar");
         btnEntrar.setOnAction(e -> {
             System.out.println("Tentando logar com: " + campoEmail.getText());
+
+            String usuario = campoEmail.getText().trim();
+            String senha = campoSenha.getText();
+
+            // Versão simples: usuário e senha fixos, conferidos com if
+            if (usuario.isEmpty() || senha.isEmpty()) {
+                mensagem.setText("Preencha todos os campos.");
+            } else if (usuario.equals("root") && senha.equals("toor")) {
+                mensagem.setText("Login realizado com sucesso!");
+            } else {
+                mensagem.setText("Usuário ou senha incorretos.");
+            }
         });
 
         Button btnIrCadastro = new Button("Não tem conta? Cadastre-se");
         // Chama o método do LoginApp para trocar a tela
         btnIrCadastro.setOnAction(e -> app.mostrarTelaCadastro());
 
-        layout.getChildren().addAll(titulo, campoEmail, campoSenha, btnEntrar, btnIrCadastro);
+        layout.getChildren().addAll(titulo, campoEmail, campoSenha, btnEntrar, btnIrCadastro, mensagem);
         return layout;
     }
 }
