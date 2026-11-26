@@ -8,7 +8,6 @@ Pasta preparada para imagens detalhadas da aparência das telas.
 | --- | --- | --- |
 | [`v0-login.png`](v0-login.png) | Login | v0 |
 | [`v0-cadastro.png`](v0-cadastro.png) | Cadastro (igual na v1) | v0 e v1 |
-| [`v1-login-inicial.png`](v1-login-inicial.png) | Login ao abrir | v1 |
 | [`v1-login-campos-vazios.png`](v1-login-campos-vazios.png) | Login com campo vazio | v1 |
 | [`v1-login-erro.png`](v1-login-erro.png) | Login com dados errados | v1 |
 | [`v1-login-sucesso.png`](v1-login-sucesso.png) | Login com `root` / `toor` | v1 |
