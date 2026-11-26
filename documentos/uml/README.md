@@ -4,7 +4,7 @@ Pasta preparada para modelos de classes, casos de uso, sequência ou atividades 
 
 ## Conteúdo atual
 
-- [`diagrama-classes-v1.md`](diagrama-classes-v1.md): diagrama de classes da versão 1 (`LoginApp`, `Launcher`, `TelaLogin`, `TelaCadastro`).
+- [`diagrama-classes-v0.1.0.md`](diagrama-classes-v0.1.0.md): diagrama de classes da versão v0.1.0 (`LoginApp`, `Launcher`, `TelaLogin`, `TelaCadastro`).
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 ## Como utilizar

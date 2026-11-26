@@ -1,6 +1,6 @@
-# Fluxo de navegação — v1
+# Fluxo de navegação — v0.1.0
 
-Caminho do usuário entre as telas da versão 1.
+Caminho do usuário entre as telas da versão v0.1.0.
 
 ```mermaid
 flowchart TD

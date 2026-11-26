@@ -6,29 +6,29 @@ Pasta preparada para imagens detalhadas da aparência das telas.
 
 | Arquivo | Tela | Versão |
 | --- | --- | --- |
-| [`v0-login.png`](v0-login.png) | Login | v0 |
-| [`v0-cadastro.png`](v0-cadastro.png) | Cadastro (igual na v1) | v0 e v1 |
-| [`v1-login-campos-vazios.png`](v1-login-campos-vazios.png) | Login com campo vazio | v1 |
-| [`v1-login-erro.png`](v1-login-erro.png) | Login com dados errados | v1 |
-| [`v1-login-sucesso.png`](v1-login-sucesso.png) | Login com `root` / `toor` | v1 |
+| [`v0.0.0-login.png`](v0.0.0-login.png) | Login | v0.0.0 |
+| [`v0.0.0-cadastro.png`](v0.0.0-cadastro.png) | Cadastro (igual na v0.1.0) | v0.0.0 e v0.1.0 |
+| [`v0.1.0-login-campos-vazios.png`](v0.1.0-login-campos-vazios.png) | Login com campo vazio | v0.1.0 |
+| [`v0.1.0-login-erro.png`](v0.1.0-login-erro.png) | Login com dados errados | v0.1.0 |
+| [`v0.1.0-login-sucesso.png`](v0.1.0-login-sucesso.png) | Login com `root` / `toor` | v0.1.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 As imagens foram tiradas do aplicativo em execução. Elas usam o visual padrão do JavaFX, sem CSS.
 
-## Comparação v0 e v1
+## Comparação v0.0.0 e v0.1.0
 
-A v1 mantém o desenho da v0. A única mudança visual é a mensagem abaixo dos botões.
+A v0.1.0 mantém o desenho da v0.0.0. A única mudança visual é a mensagem abaixo dos botões.
 
-| v0 | v1 |
+| v0.0.0 | v0.1.0 |
 | --- | --- |
-| ![Login v0](v0-login.png) | ![Login v1 com sucesso](v1-login-sucesso.png) |
+| ![Login v0.0.0](v0.0.0-login.png) | ![Login v0.1.0 com sucesso](v0.1.0-login-sucesso.png) |
 
-### Mensagens da v1
+### Mensagens da v0.1.0
 
 | Campo vazio | Dados errados | `root` / `toor` |
 | --- | --- | --- |
-| ![Campo vazio](v1-login-campos-vazios.png) | ![Dados errados](v1-login-erro.png) | ![Sucesso](v1-login-sucesso.png) |
+| ![Campo vazio](v0.1.0-login-campos-vazios.png) | ![Dados errados](v0.1.0-login-erro.png) | ![Sucesso](v0.1.0-login-sucesso.png) |
 
 ## Como utilizar
 

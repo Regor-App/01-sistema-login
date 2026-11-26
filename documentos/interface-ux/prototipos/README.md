@@ -4,7 +4,7 @@ Pasta preparada para estudos do comportamento e da navegação entre telas.
 
 ## Conteúdo atual
 
-- [`fluxo-navegacao-v1.md`](fluxo-navegacao-v1.md): fluxo entre as telas de login e cadastro na versão 1, com as mensagens do login.
+- [`fluxo-navegacao-v0.1.0.md`](fluxo-navegacao-v0.1.0.md): fluxo entre as telas de login e cadastro na versão v0.1.0, com as mensagens do login.
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 ## Como utilizar

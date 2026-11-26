@@ -1,6 +1,6 @@
-# Diagrama de classes — v1
+# Diagrama de classes — v0.1.0
 
-Classes do sistema de login na versão 1.
+Classes do sistema de login na versão v0.1.0.
 
 ```mermaid
 classDiagram
