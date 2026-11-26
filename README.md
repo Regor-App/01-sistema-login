@@ -4,7 +4,13 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX, FXML e Maven**. A versão atual possui telas de login e cadastro e uma autenticação didática com credenciais fixas.
 
-**Status:** em desenvolvimento.
+**Status:** v.0.0.0 - Em desenvolvimento
+
+### O que já está funcionando (v0.0.0)
+- Estrutura inicial do projeto em Java 21 com JavaFX e Maven
+- Tela de Login("TelaLogin")
+- Tela de Cadastro("TelaCadastro")
+- Navegação entre as telas login e cadastro via "LoginApp"
 
 ## Objetivo
 
