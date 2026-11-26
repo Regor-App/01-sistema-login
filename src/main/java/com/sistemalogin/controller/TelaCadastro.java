@@ -1,4 +1,6 @@
-package com.example.demo;
+package com.sistemalogin.controller;
+
+import com.sistemalogin.LoginApp;
 
 import javafx.geometry.Insets;
 import javafx.scene.Parent;

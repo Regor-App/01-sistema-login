@@ -13,6 +13,6 @@ Organiza os estudos das telas de login e seleção de módulos.
 
 ## Como utilizar
 
-A proposta do projeto utiliza Java Swing. Separe wireframes, mockups e protótipos para distinguir estrutura, aparência e navegação.
+O projeto utiliza JavaFX. Separe wireframes, mockups e protótipos para distinguir estrutura, aparência e navegação.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../README.md)

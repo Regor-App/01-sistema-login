@@ -1,4 +1,7 @@
-package com.example.demo;
+package com.sistemalogin;
+
+import com.sistemalogin.controller.TelaCadastro;
+import com.sistemalogin.controller.TelaLogin;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
