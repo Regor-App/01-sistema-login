@@ -2,9 +2,9 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login e cadastro e uma autenticação didática com credenciais fixas.
+O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login e cadastro, com cadastro de contas guardadas na memória.
 
-**Status:** v0.1.0 - Em desenvolvimento
+**Status:** v0.2.0 - Em desenvolvimento
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -19,6 +19,12 @@ O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no 
 - Mensagem de resultado na tela de login
 - Documentação: diagrama de classes, fluxo de navegação e imagens das telas em [`documentos/`](documentos/README.md)
 
+### O que entrou na v0.2.0
+- Classes `Usuario` e `RepositorioUsuarios` no pacote `com.sistemalogin.model`
+- Cadastro que guarda a conta, com validação de campos vazios e de e-mail repetido
+- Login que aceita as contas cadastradas (o `root` / `toor` continua funcionando)
+- Mensagens de resultado na tela de cadastro
+
 ## Objetivo
 
 Este repositório reúne o módulo responsável pela entrada no sistema. Nesta etapa, o foco é manter uma estrutura organizada, documentada e simples de demonstrar em sala.
@@ -29,13 +35,14 @@ Ao iniciar a aplicação, o usuário encontra a tela de login.
 
 - Campos vazios exibem uma mensagem de validação.
 - Credenciais inválidas exibem **Usuário ou senha incorretos**.
-- As credenciais válidas da versão didática são:
+- Entram as contas criadas na tela de cadastro e a conta de demonstração:
   - **Usuário:** `root`
   - **Senha:** `toor`
-- O botão de cadastro abre a tela de cadastro.
+- O botão de cadastro abre a tela de cadastro. Campos vazios e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
+- As contas ficam guardadas na memória: ao fechar o app, as contas criadas somem.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
-A autenticação atual é propositalmente simples e utiliza uma condição `if`, conforme o escopo desta versão acadêmica.
+A autenticação atual é propositalmente simples: as contas ficam numa lista (`ArrayList`) e a senha é guardada sem criptografia, conforme o escopo desta versão acadêmica.
 
 ## Estrutura
 
@@ -57,6 +64,8 @@ Entre os arquivos atuais estão:
 - `Launcher.java`: chama o `LoginApp`
 - `controller/TelaLogin.java`: tela de login e validação do acesso
 - `controller/TelaCadastro.java`: tela de cadastro
+- `model/Usuario.java`: dados de uma conta (nome, e-mail e senha)
+- `model/RepositorioUsuarios.java`: lista de contas, com cadastro e conferência do login
 - `module-info.java`: módulo `com.sistemalogin`
 
 Os arquivos `login.fxml`, `cadastro.fxml` e `login.css` em `src/main/resources` são de uma versão anterior e não são usados pelo código atual.
