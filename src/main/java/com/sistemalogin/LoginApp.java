@@ -2,6 +2,7 @@ package com.sistemalogin;
 
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaLogin;
+import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
@@ -46,6 +47,11 @@ public class LoginApp extends Application {
     public void mostrarTelaCadastro() {
         TelaCadastro telaCadastro = new TelaCadastro(this);
         trocarTela(telaCadastro.getLayout());
+    }
+
+    public void mostrarTelaSenhaAlterada() {
+        TelaSenhaAlterada tela = new TelaSenhaAlterada(this);
+        trocarTela(tela.getLayout());
     }
 
     // Monta a página em duas metades e liga o arquivo login.css
