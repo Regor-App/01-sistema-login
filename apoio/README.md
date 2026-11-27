@@ -7,7 +7,7 @@ Reúne materiais de estudo e consulta para o sistema de login.
 | Subpasta | Finalidade |
 | --- | --- |
 | [`documentos/`](documentos/README.md) | Pasta preparada para enunciados, critérios de avaliação e materiais da disciplina. |
-| [`referencias/`](referencias/README.md) | Pasta preparada para fontes sobre Java, Swing, autenticação e POO. |
+| [`referencias/`](referencias/README.md) | Pasta preparada para fontes sobre Java, JavaFX, autenticação e POO. |
 | [`tutoriais/`](tutoriais/README.md) | Pasta preparada para guias de configuração e uso do ambiente de desenvolvimento. |
 | [`videos/`](videos/README.md) | Pasta preparada para vídeos de estudo e demonstrações do sistema de login. |
 

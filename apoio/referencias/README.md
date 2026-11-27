@@ -1,6 +1,6 @@
 # Referências
 
-Pasta preparada para fontes sobre Java, Swing, autenticação e POO.
+Pasta preparada para fontes sobre Java, JavaFX, autenticação e POO.
 
 ## Conteúdo atual
 

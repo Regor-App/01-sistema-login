@@ -8,7 +8,7 @@ Pasta preparada para guias de configuração e uso do ambiente de desenvolviment
 
 ## Como utilizar
 
-Documente pré-requisitos, passos e resultados esperados para Java, NetBeans e Git, conforme a proposta do README principal.
+Documente pré-requisitos, passos e resultados esperados para Java 21, JavaFX, Maven, IntelliJ IDEA e Git, conforme o README principal.
 
 Esta pasta estava reservada com `.gitkeep`; os materiais ainda precisam ser adicionados.
 

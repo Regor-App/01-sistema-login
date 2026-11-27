@@ -1,6 +1,6 @@
 # Ícones
 
-Pasta preparada para ícones de login, seleção de módulos e saída.
+Pasta preparada para ícones das telas (por exemplo, mostrar e ocultar senha).
 
 ## Conteúdo atual
 
@@ -8,8 +8,8 @@ Pasta preparada para ícones de login, seleção de módulos e saída.
 
 ## Como utilizar
 
-Use nomes descritivos e um padrão visual consistente. Configure o carregamento dos recursos quando o código for adicionado.
+Use nomes descritivos e um padrão visual consistente. Para o app mostrar um ícone, ele precisa ser copiado para `src/main/resources`.
 
-Esta pasta estava reservada com `.gitkeep`; os materiais ainda precisam ser adicionados.
+A pasta ainda está vazia: as telas da v0.3.0 não usam ícones.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../README.md)
