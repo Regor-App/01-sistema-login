@@ -1,49 +1,49 @@
 # Wireframes
 
-Desenhos a lápis das telas, feitos à mão.
+Desenhos a lápis das telas, feitos à mão. Cada versão do design tem um número (v0, v1, v2...), separado da versão do sistema.
 
-| Arquivos | O que é | Versão do sistema |
-| --- | --- | --- |
-| `javafx-*.jpg` | Tela antiga, com o visual padrão do JavaFX (antes de existir um design) | v0.0.0 a v0.2.0 |
-| `design-v0-*.jpg` | **Design v0**: o primeiro design, um rascunho em preto, branco e cinza, formato notebook | v0.3.0 |
+| Design | Arquivos | Como as telas são | Versão do sistema |
+| --- | --- | --- | --- |
+| **v0** | `design-v0-*.jpg` | Visual padrão do JavaFX: janela pequena, campos e botões um embaixo do outro | v0.0.0 a v0.2.0 |
+| **v1** | `design-v1-*.jpg` | Rascunho em preto, branco e cinza, formato notebook: formulário à esquerda e imagem à direita | v0.3.0 |
 
-Os próximos designs serão `design-v1-*.jpg`, `design-v2-*.jpg`... até chegar ao design final.
+Os próximos designs serão `design-v2-*.jpg`, `design-v3-*.jpg`... até chegar ao design final.
 
-## Tela antiga (JavaFX)
+## Design v0
 
 Nessa época o sistema só tinha login e cadastro.
 
 | Arquivo | Tela |
 | --- | --- |
-| [`javafx-login.jpg`](javafx-login.jpg) | Fazer Login |
-| [`javafx-cadastro.jpg`](javafx-cadastro.jpg) | Criar Conta |
+| [`design-v0-login.jpg`](design-v0-login.jpg) | Fazer Login |
+| [`design-v0-cadastro.jpg`](design-v0-cadastro.jpg) | Criar Conta |
 
 | Fazer Login | Criar Conta |
 | --- | --- |
-| ![Fazer Login](javafx-login.jpg) | ![Criar Conta](javafx-cadastro.jpg) |
+| ![Fazer Login](design-v0-login.jpg) | ![Criar Conta](design-v0-cadastro.jpg) |
 
-## Design v0
+## Design v1
 
 Cada tela tem o formulário na metade esquerda e o espaço da imagem (o X) na metade direita. A recuperação de senha começa neste design.
 
 | Arquivo | Tela |
 | --- | --- |
-| [`design-v0-login.jpg`](design-v0-login.jpg) | Entrar |
-| [`design-v0-cadastro.jpg`](design-v0-cadastro.jpg) | Criar conta |
-| [`design-v0-esqueceu-senha.jpg`](design-v0-esqueceu-senha.jpg) | Esqueceu a senha? |
-| [`design-v0-codigo.jpg`](design-v0-codigo.jpg) | Digite o código |
-| [`design-v0-nova-senha.jpg`](design-v0-nova-senha.jpg) | Criar nova senha |
-| [`design-v0-senha-alterada.jpg`](design-v0-senha-alterada.jpg) | Senha alterada! |
+| [`design-v1-login.jpg`](design-v1-login.jpg) | Entrar |
+| [`design-v1-cadastro.jpg`](design-v1-cadastro.jpg) | Criar conta |
+| [`design-v1-esqueceu-senha.jpg`](design-v1-esqueceu-senha.jpg) | Esqueceu a senha? |
+| [`design-v1-codigo.jpg`](design-v1-codigo.jpg) | Digite o código |
+| [`design-v1-nova-senha.jpg`](design-v1-nova-senha.jpg) | Criar nova senha |
+| [`design-v1-senha-alterada.jpg`](design-v1-senha-alterada.jpg) | Senha alterada! |
 
 | Entrar | Criar conta | Esqueceu a senha? |
 | --- | --- | --- |
-| ![Entrar](design-v0-login.jpg) | ![Criar conta](design-v0-cadastro.jpg) | ![Esqueceu a senha](design-v0-esqueceu-senha.jpg) |
+| ![Entrar](design-v1-login.jpg) | ![Criar conta](design-v1-cadastro.jpg) | ![Esqueceu a senha](design-v1-esqueceu-senha.jpg) |
 
 | Digite o código | Criar nova senha | Senha alterada! |
 | --- | --- | --- |
-| ![Digite o código](design-v0-codigo.jpg) | ![Criar nova senha](design-v0-nova-senha.jpg) | ![Senha alterada](design-v0-senha-alterada.jpg) |
+| ![Digite o código](design-v1-codigo.jpg) | ![Criar nova senha](design-v1-nova-senha.jpg) | ![Senha alterada](design-v1-senha-alterada.jpg) |
 
-As mesmas telas, tiradas do app, estão em [`mockups/`](../mockups/README.md) (`v0.0.0-*.png` para a tela antiga e `v0.3.0-*.png` para o design v0).
+As mesmas telas, tiradas do app, estão em [`mockups/`](../mockups/README.md) (`v0.0.0-*.png` para o design v0 e `v0.3.0-*.png` para o design v1).
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
