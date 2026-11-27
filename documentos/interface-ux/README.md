@@ -6,20 +6,20 @@ Organiza os estudos das telas do sistema de login: login, cadastro e recuperaç�
 
 | Subpasta | Finalidade |
 | --- | --- |
-| [`wireframes/`](wireframes/README.md) | Desenhos à mão de cada versão do design (`design-vN-*.jpg`). |
+| [`wireframes/`](wireframes/README.md) | Desenhos a lápis das telas, por versão do sistema (`vX.Y.Z-*.jpg`). |
 | [`mockups/`](mockups/README.md) | Imagens das telas tiradas do app em execução, por versão do sistema (`v0.X.0-*.png`). |
 | [`prototipos/`](prototipos/README.md) | Fluxogramas da navegação entre as telas, por versão do sistema. |
 
-## Versões do design
+## Evolução do design
 
-O design tem numeração própria, separada da versão do sistema, igual aos logos em [`recursos/imagens/logos/`](../../recursos/imagens/logos/README.md).
+Os desenhos e as imagens usam o número da versão do sistema em que a tela ficou daquele jeito.
 
-| Design | Como é | Versão do sistema | Desenho | Telas no app |
-| --- | --- | --- | --- | --- |
-| — | Visual padrão do JavaFX, sem CSS | v0.0.0 a v0.2.0 | — | `mockups/v0.0.0-*` a `v0.2.0-*` |
-| **v0** | Rascunho em preto, branco e cinza, formato notebook | v0.3.0 | [`wireframes/design-v0-*.jpg`](wireframes/README.md) | [`mockups/v0.3.0-*`](mockups/README.md) |
+| Versão do sistema | Como as telas são | Desenho a lápis | Telas no app |
+| --- | --- | --- | --- |
+| v0.0.0 a v0.2.0 | Visual padrão do JavaFX, sem CSS: janela pequena, só login e cadastro | [`wireframes/v0.0.0-*.jpg`](wireframes/README.md) | [`mockups/v0.0.0-*` a `v0.2.0-*`](mockups/README.md) |
+| v0.3.0 | Rascunho em preto, branco e cinza, formato notebook, com a recuperação de senha | [`wireframes/v0.3.0-*.jpg`](wireframes/README.md) | [`mockups/v0.3.0-*`](mockups/README.md) |
 
-Cada novo desenho ganha o próximo número (v1, v2...) até chegar ao design final, previsto para a versão v1.0.0 do sistema.
+A cada versão o design chega mais perto do design final, previsto para a versão v1.0.0 do sistema.
 
 ## Como utilizar
 

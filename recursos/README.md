@@ -15,6 +15,6 @@ Reúne os arquivos de imagem do sistema de login, como os logos do Regor.
 
 Use as subpastas `icones` e `imagens` para os elementos gráficos do projeto.
 
-As telas ainda não mostram imagens: o espaço da imagem, na metade direita, é um fundo cinza no design v0. Para o app mostrar uma imagem, ela precisa ser copiada para `src/main/resources`.
+As telas ainda não mostram imagens: o espaço da imagem, na metade direita, é um fundo cinza no rascunho da v0.3.0. Para o app mostrar uma imagem, ela precisa ser copiada para `src/main/resources`.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../README.md)

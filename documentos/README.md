@@ -14,7 +14,7 @@ Reúne a documentação técnica e os estudos de interface do sistema de login.
 - [Diagrama de classes v0.3.0](uml/diagrama-classes-v0.3.0.md)
 - [Fluxograma de navegação v0.3.0](interface-ux/prototipos/fluxo-navegacao-v0.3.0.md)
 - [Imagens das telas v0.3.0](interface-ux/mockups/README.md)
-- [Desenhos do design v0](interface-ux/wireframes/README.md)
+- [Desenhos a lápis das telas](interface-ux/wireframes/README.md)
 
 ## Como utilizar
 
