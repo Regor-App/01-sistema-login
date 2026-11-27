@@ -1,6 +1,6 @@
 # Diagramas UML
 
-Pasta preparada para modelos de classes, casos de uso, sequência ou atividades do sistema.
+Diagramas de classes de cada versão do sistema. Os diagramas usam Mermaid e aparecem desenhados no GitHub.
 
 ## Conteúdo atual
 

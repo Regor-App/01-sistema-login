@@ -1,17 +1,23 @@
 # Documentação do sistema
 
-Reúne documentação técnica, estudos de interface e apresentações do sistema de login.
+Reúne a documentação técnica e os estudos de interface do sistema de login.
 
 ## Conteúdo atual
 
 | Subpasta | Finalidade |
 | --- | --- |
-| [`interface-ux/`](interface-ux/README.md) | Organiza os estudos das telas de login e seleção de módulos. |
-| [`uml/`](uml/README.md) | Pasta preparada para modelos de classes, casos de uso, sequência ou atividades do sistema. |
+| [`interface-ux/`](interface-ux/README.md) | Desenhos do design (wireframes), imagens das telas (mockups) e fluxogramas de navegação (protótipos). |
+| [`uml/`](uml/README.md) | Diagramas de classes de cada versão do sistema. |
 
+## Documentos da versão atual (v0.3.0)
+
+- [Diagrama de classes v0.3.0](uml/diagrama-classes-v0.3.0.md)
+- [Fluxograma de navegação v0.3.0](interface-ux/prototipos/fluxo-navegacao-v0.3.0.md)
+- [Imagens das telas v0.3.0](interface-ux/mockups/README.md)
+- [Desenhos do design v0](interface-ux/wireframes/README.md)
 
 ## Como utilizar
 
-Separe UML, diagramas gerais, estudos de interface e apresentações nas respectivas subpastas.
+Separe diagramas UML e estudos de interface nas respectivas subpastas. Identifique a versão no nome de cada arquivo.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../README.md)

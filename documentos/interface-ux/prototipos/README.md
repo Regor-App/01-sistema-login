@@ -1,6 +1,6 @@
 # Protótipos
 
-Pasta preparada para estudos do comportamento e da navegação entre telas.
+Fluxogramas da navegação entre as telas, um para cada versão do sistema. Os fluxogramas usam Mermaid e aparecem desenhados no GitHub.
 
 ## Conteúdo atual
 
@@ -12,6 +12,6 @@ Pasta preparada para estudos do comportamento e da navegação entre telas.
 
 ## Como utilizar
 
-Documente os caminhos de login, escolha de módulo e saída. Um protótipo descreve o fluxo planejado, sem substituir a implementação.
+Documente os caminhos entre as telas: login, cadastro e recuperação de senha. Um protótipo descreve o fluxo planejado, sem substituir a implementação.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../../README.md)

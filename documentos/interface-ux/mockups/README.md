@@ -1,6 +1,6 @@
 # Mockups
 
-Pasta preparada para imagens detalhadas da aparência das telas.
+Imagens das telas tiradas do app em execução, separadas pela versão do sistema (`v0.X.0-*.png`).
 
 ## Conteúdo atual
 
@@ -48,9 +48,11 @@ O desenho das telas não mudou. A tela de cadastro ganhou uma mensagem abaixo do
 | --- | --- | --- |
 | ![Conta criada](v0.2.0-cadastro-sucesso.png) | ![E-mail repetido](v0.2.0-cadastro-email-repetido.png) | ![Login com a conta nova](v0.2.0-login-conta-nova.png) |
 
-## Novidades da v0.3.0: rascunho do design
+## Novidades da v0.3.0: design v0 (rascunho)
 
-Primeira versão do design, feita do zero, no formato notebook (janela de 1100 x 700). É um rascunho em preto, branco e cinza: a página tem duas metades, com o formulário à esquerda e o espaço da imagem à direita. A cada versão o design chega mais perto do design final, previsto para a v1.0.0.
+Primeira versão do design (**design v0**), feita do zero, no formato notebook (janela de 1100 x 700). É um rascunho em preto, branco e cinza: a página tem duas metades, com o formulário à esquerda e o espaço da imagem à direita. A cada versão o design chega mais perto do design final, previsto para a v1.0.0.
+
+O desenho à mão deste design está em [`wireframes/`](../wireframes/README.md) (`design-v0-*.jpg`).
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |
