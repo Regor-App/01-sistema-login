@@ -39,10 +39,10 @@ public class TelaLogin {
             String usuario = campoEmail.getText().trim();
             String senha = campoSenha.getText();
 
-            // Versão simples: usuário e senha fixos, conferidos com if
+            // Confere a conta na lista de usuários cadastrados
             if (usuario.isEmpty() || senha.isEmpty()) {
                 mensagem.setText("Preencha todos os campos.");
-            } else if (usuario.equals("root") && senha.equals("toor")) {
+            } else if (app.getRepositorio().autenticar(usuario, senha) != null) {
                 mensagem.setText("Login realizado com sucesso!");
             } else {
                 mensagem.setText("Usuário ou senha incorretos.");
