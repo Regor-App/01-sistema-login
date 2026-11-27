@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.3.0 - Em desenvolvimento
+**Status:** v0.3.1 - Em desenvolvimento · **Design:** v0 (rascunho)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -37,6 +37,22 @@ O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no 
 
 O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 
+### O que entrou na v0.3.1
+- Numeração própria para o design, igual aos logos: o rascunho da v0.3.0 é o **design v0**
+- Desenhos à mão renomeados para `design-v0-*.jpg` em [`documentos/interface-ux/wireframes/`](documentos/interface-ux/wireframes/README.md)
+- READMEs das pastas atualizados (documentos, interface-ux, mockups, protótipos, UML, recursos e apoio)
+- O código não mudou
+
+## Versões do design
+
+O design tem numeração própria, separada da versão do sistema.
+
+| Design | Versão do sistema | Desenho à mão | Telas no app |
+| --- | --- | --- | --- |
+| v0: rascunho em preto, branco e cinza (notebook) | v0.3.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+
+Até a v0.2.0 as telas usam o visual padrão do JavaFX, sem design próprio. Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
+
 ## Objetivo
 
 Este repositório reúne o módulo responsável pela entrada no sistema. Nesta etapa, o foco é manter uma estrutura organizada, documentada e simples de demonstrar em sala.
@@ -63,8 +79,8 @@ A autenticação atual é propositalmente simples: as contas ficam numa lista (`
 | --- | --- |
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
 | [`src/`](src/README.md) | Código-fonte Java e o CSS das telas. Os arquivos FXML em `resources` são de uma versão anterior. |
-| [`documentos/`](documentos/README.md) | Materiais de documentação e estudos de interface. |
-| [`recursos/`](recursos/README.md) | Área de apoio para imagens e ícones do projeto. |
+| [`documentos/`](documentos/README.md) | Diagramas de classes, fluxogramas de navegação, desenhos do design e imagens das telas. |
+| [`recursos/`](recursos/README.md) | Logos do Regor e pasta para ícones. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
 
 ## Código atual
@@ -85,6 +101,13 @@ Entre os arquivos atuais estão:
 - `module-info.java`: módulo `com.sistemalogin`
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arquivos `login.fxml` e `cadastro.fxml` são de uma versão anterior e não são usados pelo código atual.
+
+## Documentação da versão atual
+
+- [Diagrama de classes v0.3.0](documentos/uml/diagrama-classes-v0.3.0.md)
+- [Fluxograma de navegação v0.3.0](documentos/interface-ux/prototipos/fluxo-navegacao-v0.3.0.md)
+- [Imagens das telas](documentos/interface-ux/mockups/README.md)
+- [Desenhos do design v0](documentos/interface-ux/wireframes/README.md)
 
 ## Como executar
 
