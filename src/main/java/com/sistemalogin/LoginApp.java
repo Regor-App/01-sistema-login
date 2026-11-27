@@ -2,6 +2,7 @@ package com.sistemalogin;
 
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaLogin;
+import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -11,6 +12,9 @@ public class LoginApp extends Application {
 
     private Stage stage;
 
+    // Lista de contas, a mesma para as duas telas
+    private RepositorioUsuarios repositorio = new RepositorioUsuarios();
+
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
@@ -19,6 +23,10 @@ public class LoginApp extends Application {
         // Abre o sistema direto na tela de login
         mostrarTelaLogin();
         this.stage.show();
+    }
+
+    public RepositorioUsuarios getRepositorio() {
+        return repositorio;
     }
 
     public void mostrarTelaLogin() {
