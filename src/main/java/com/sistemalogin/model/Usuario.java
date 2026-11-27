@@ -26,4 +26,9 @@ public class Usuario {
     public String getSenha() {
         return senha;
     }
+
+    // Usado na recuperação de senha, para trocar a senha antiga pela nova
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
 }
