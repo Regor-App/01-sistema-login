@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.3.1 - Em desenvolvimento · **Design:** v0 (rascunho)
+**Status:** v0.3.2 - Em desenvolvimento
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -43,15 +43,20 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - READMEs das pastas atualizados (documentos, interface-ux, mockups, protótipos, UML, recursos e apoio)
 - O código não mudou
 
-## Versões do design
+### O que entrou na v0.3.2
+- Os desenhos voltam a usar o número da versão do sistema, igual às imagens de `mockups` (sem numeração própria do design)
+- Desenhos a lápis das telas da v0.0.0: `v0.0.0-login.jpg` e `v0.0.0-cadastro.jpg`
+- Fotos novas e mais nítidas de "Esqueceu a senha?", "Criar nova senha" e "Senha alterada!"
+- O código não mudou
 
-O design tem numeração própria, separada da versão do sistema.
+## Evolução do design
 
-| Design | Versão do sistema | Desenho à mão | Telas no app |
+| Versão do sistema | Como as telas são | Desenho a lápis | Telas no app |
 | --- | --- | --- | --- |
-| v0: rascunho em preto, branco e cinza (notebook) | v0.3.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v0.0.0 a v0.2.0 | Visual padrão do JavaFX (janela pequena) | [`v0.0.0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v0.3.0 | Rascunho em preto, branco e cinza (notebook) | [`v0.3.0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
 
-Até a v0.2.0 as telas usam o visual padrão do JavaFX, sem design próprio. Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
+Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
 ## Objetivo
 
@@ -107,7 +112,7 @@ O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arqu
 - [Diagrama de classes v0.3.0](documentos/uml/diagrama-classes-v0.3.0.md)
 - [Fluxograma de navegação v0.3.0](documentos/interface-ux/prototipos/fluxo-navegacao-v0.3.0.md)
 - [Imagens das telas](documentos/interface-ux/mockups/README.md)
-- [Desenhos do design v0](documentos/interface-ux/wireframes/README.md)
+- [Desenhos a lápis das telas](documentos/interface-ux/wireframes/README.md)
 
 ## Como executar
 
