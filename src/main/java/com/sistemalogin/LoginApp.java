@@ -5,20 +5,29 @@ import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class LoginApp extends Application {
 
+    // Tamanho da janela (formato notebook), o mesmo para todas as telas
+    private static final int LARGURA = 1100;
+    private static final int ALTURA = 700;
+
     private Stage stage;
 
-    // Lista de contas, a mesma para as duas telas
+    // Lista de contas, a mesma para todas as telas
     private RepositorioUsuarios repositorio = new RepositorioUsuarios();
 
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
-        this.stage.setTitle("Sistema de Acesso");
+        this.stage.setTitle("Regor");
 
         // Abre o sistema direto na tela de login
         mostrarTelaLogin();
@@ -31,13 +40,38 @@ public class LoginApp extends Application {
 
     public void mostrarTelaLogin() {
         TelaLogin telaLogin = new TelaLogin(this);
-        Scene scene = new Scene(telaLogin.getLayout(), 300, 250);
-        stage.setScene(scene);
+        trocarTela(telaLogin.getLayout());
     }
 
     public void mostrarTelaCadastro() {
         TelaCadastro telaCadastro = new TelaCadastro(this);
-        Scene scene = new Scene(telaCadastro.getLayout(), 300, 300);
+        trocarTela(telaCadastro.getLayout());
+    }
+
+    // Monta a página em duas metades e liga o arquivo login.css
+    private void trocarTela(Parent formulario) {
+        // Metade da esquerda: o formulário da tela, centralizado
+        StackPane ladoFormulario = new StackPane(formulario);
+        ladoFormulario.getStyleClass().add("lado-formulario");
+
+        // Metade da direita: lugar da imagem. No rascunho, só um fundo cinza
+        Label marca = new Label("regor.");
+        marca.getStyleClass().add("marca");
+        StackPane ladoImagem = new StackPane(marca);
+        ladoImagem.getStyleClass().add("lado-imagem");
+
+        // As duas metades crescem igual quando a janela muda de tamanho
+        ladoFormulario.setPrefWidth(LARGURA / 2.0);
+        ladoImagem.setPrefWidth(LARGURA / 2.0);
+        HBox.setHgrow(ladoFormulario, Priority.ALWAYS);
+        HBox.setHgrow(ladoImagem, Priority.ALWAYS);
+
+        HBox pagina = new HBox(ladoFormulario, ladoImagem);
+        pagina.getStyleClass().add("pagina");
+
+        Scene scene = new Scene(pagina, LARGURA, ALTURA);
+        String css = getClass().getResource("css/login.css").toExternalForm();
+        scene.getStylesheets().add(css);
         stage.setScene(scene);
     }
 
