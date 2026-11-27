@@ -1,52 +1,54 @@
 # Wireframes
 
-Desenhos a lápis das telas, feitos à mão. Cada arquivo tem o número da versão do sistema em que a tela ficou daquele jeito, igual às imagens de [`mockups/`](../mockups/README.md).
+Desenhos a lápis das telas, feitos à mão.
 
-| Versão do sistema | Como as telas são | Arquivos |
+| Arquivos | O que é | Versão do sistema |
 | --- | --- | --- |
-| v0.0.0 (igual até a v0.2.0) | Visual padrão do JavaFX: janela pequena, campos e botões um embaixo do outro | `v0.0.0-*.jpg` |
-| v0.3.0 | Rascunho em preto, branco e cinza, formato notebook: formulário à esquerda e imagem à direita | `v0.3.0-*.jpg` |
+| `javafx-*.jpg` | Tela antiga, com o visual padrão do JavaFX (antes de existir um design) | v0.0.0 a v0.2.0 |
+| `design-v0-*.jpg` | **Design v0**: o primeiro design, um rascunho em preto, branco e cinza, formato notebook | v0.3.0 |
 
-Uma tela só aparece a partir da versão em que foi criada. A recuperação de senha, por exemplo, começa na v0.3.0.
+Os próximos designs serão `design-v1-*.jpg`, `design-v2-*.jpg`... até chegar ao design final.
 
-## v0.0.0
+## Tela antiga (JavaFX)
 
-Nessa versão o sistema só tinha login e cadastro.
+Nessa época o sistema só tinha login e cadastro.
 
 | Arquivo | Tela |
 | --- | --- |
-| [`v0.0.0-login.jpg`](v0.0.0-login.jpg) | Fazer Login |
-| [`v0.0.0-cadastro.jpg`](v0.0.0-cadastro.jpg) | Criar Conta |
+| [`javafx-login.jpg`](javafx-login.jpg) | Fazer Login |
+| [`javafx-cadastro.jpg`](javafx-cadastro.jpg) | Criar Conta |
 
 | Fazer Login | Criar Conta |
 | --- | --- |
-| ![Fazer Login](v0.0.0-login.jpg) | ![Criar Conta](v0.0.0-cadastro.jpg) |
+| ![Fazer Login](javafx-login.jpg) | ![Criar Conta](javafx-cadastro.jpg) |
 
-## v0.3.0
+## Design v0
 
-Cada tela tem o formulário na metade esquerda e o espaço da imagem (o X) na metade direita.
+Cada tela tem o formulário na metade esquerda e o espaço da imagem (o X) na metade direita. A recuperação de senha começa neste design.
 
 | Arquivo | Tela |
 | --- | --- |
-| [`v0.3.0-login.jpg`](v0.3.0-login.jpg) | Entrar |
-| [`v0.3.0-cadastro.jpg`](v0.3.0-cadastro.jpg) | Criar conta |
-| [`v0.3.0-esqueceu-senha.jpg`](v0.3.0-esqueceu-senha.jpg) | Esqueceu a senha? |
-| [`v0.3.0-codigo.jpg`](v0.3.0-codigo.jpg) | Digite o código |
-| [`v0.3.0-nova-senha.jpg`](v0.3.0-nova-senha.jpg) | Criar nova senha |
-| [`v0.3.0-senha-alterada.jpg`](v0.3.0-senha-alterada.jpg) | Senha alterada! |
+| [`design-v0-login.jpg`](design-v0-login.jpg) | Entrar |
+| [`design-v0-cadastro.jpg`](design-v0-cadastro.jpg) | Criar conta |
+| [`design-v0-esqueceu-senha.jpg`](design-v0-esqueceu-senha.jpg) | Esqueceu a senha? |
+| [`design-v0-codigo.jpg`](design-v0-codigo.jpg) | Digite o código |
+| [`design-v0-nova-senha.jpg`](design-v0-nova-senha.jpg) | Criar nova senha |
+| [`design-v0-senha-alterada.jpg`](design-v0-senha-alterada.jpg) | Senha alterada! |
 
 | Entrar | Criar conta | Esqueceu a senha? |
 | --- | --- | --- |
-| ![Entrar](v0.3.0-login.jpg) | ![Criar conta](v0.3.0-cadastro.jpg) | ![Esqueceu a senha](v0.3.0-esqueceu-senha.jpg) |
+| ![Entrar](design-v0-login.jpg) | ![Criar conta](design-v0-cadastro.jpg) | ![Esqueceu a senha](design-v0-esqueceu-senha.jpg) |
 
 | Digite o código | Criar nova senha | Senha alterada! |
 | --- | --- | --- |
-| ![Digite o código](v0.3.0-codigo.jpg) | ![Criar nova senha](v0.3.0-nova-senha.jpg) | ![Senha alterada](v0.3.0-senha-alterada.jpg) |
+| ![Digite o código](design-v0-codigo.jpg) | ![Criar nova senha](design-v0-nova-senha.jpg) | ![Senha alterada](design-v0-senha-alterada.jpg) |
+
+As mesmas telas, tiradas do app, estão em [`mockups/`](../mockups/README.md) (`v0.0.0-*.png` para a tela antiga e `v0.3.0-*.png` para o design v0).
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 ## Como utilizar
 
-Desenhe a posição de campos, mensagens e botões antes de detalhar cores e acabamento visual. Salve cada tela com o nome `vX.Y.Z-tela.jpg`, usando a versão do sistema que vai ter aquele visual.
+Desenhe a posição de campos, mensagens e botões antes de detalhar cores e acabamento visual. Salve cada tela com o nome `design-vN-tela.jpg`.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../../README.md)
