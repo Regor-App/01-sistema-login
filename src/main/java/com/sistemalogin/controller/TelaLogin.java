@@ -2,6 +2,7 @@ package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
 
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -47,6 +48,12 @@ public class TelaLogin extends Tela {
             }
         });
 
+        // Link "Esqueceu a senha?", à direita, embaixo do campo de senha
+        Button btnEsqueci = criarLink("Esqueceu a senha?");
+        btnEsqueci.setOnAction(e -> app.mostrarTelaEsqueciSenha());
+        HBox linhaEsqueci = new HBox(btnEsqueci);
+        linhaEsqueci.setAlignment(Pos.CENTER_RIGHT);
+
         Button btnIrCadastro = criarLink("Cadastre-se");
         // Chama o método do LoginApp para trocar a tela
         btnIrCadastro.setOnAction(e -> app.mostrarTelaCadastro());
@@ -57,6 +64,7 @@ public class TelaLogin extends Tela {
         VBox formulario = new VBox(14,
                 criarGrupo("E-mail", campoEmail),
                 criarGrupo("Senha", campoSenha),
+                linhaEsqueci,
                 btnEntrar,
                 mensagem);
 
