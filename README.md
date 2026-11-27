@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.3.2 - Em desenvolvimento
+**Status:** v0.3.3 - Em desenvolvimento · **Design:** v0 (rascunho)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -49,12 +49,20 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Fotos novas e mais nítidas de "Esqueceu a senha?", "Criar nova senha" e "Senha alterada!"
 - O código não mudou
 
+### O que entrou na v0.3.3
+- Nomes finais dos desenhos: o rascunho das 6 telas é o **design v0** (`design-v0-*.jpg`), e os desenhos da tela antiga do JavaFX são `javafx-login.jpg` e `javafx-cadastro.jpg`
+- O código não mudou
+
 ## Evolução do design
 
-| Versão do sistema | Como as telas são | Desenho a lápis | Telas no app |
-| --- | --- | --- | --- |
-| v0.0.0 a v0.2.0 | Visual padrão do JavaFX (janela pequena) | [`v0.0.0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
-| v0.3.0 | Rascunho em preto, branco e cinza (notebook) | [`v0.3.0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
+
+| Design | Como as telas são | Versão do sistema | Desenho a lápis | Telas no app |
+| --- | --- | --- | --- | --- |
+| — (tela antiga) | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`javafx-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v0 | Rascunho em preto, branco e cinza (notebook) | v0.3.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+
+O próximo desenho será o design v1.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
