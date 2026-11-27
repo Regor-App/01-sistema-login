@@ -2,37 +2,35 @@ package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
 
-import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-public class TelaLogin {
-
-    private LoginApp app;
+public class TelaLogin extends Tela {
 
     public TelaLogin(LoginApp app) {
-        this.app = app;
+        super(app); // guarda o app na classe Tela
     }
 
+    @Override
     public Parent getLayout() {
-        VBox layout = new VBox(10);
-        layout.setPadding(new Insets(20));
+        Label titulo = criarTitulo("Entrar");
+        Label subtitulo = criarSubtitulo("Que bom ver você de novo.");
 
-        Label titulo = new Label("Fazer Login");
         TextField campoEmail = new TextField();
-        campoEmail.setPromptText("E-mail");
+        campoEmail.setPromptText("voce@exemplo.com");
 
         PasswordField campoSenha = new PasswordField();
-        campoSenha.setPromptText("Senha");
+        campoSenha.setPromptText("Digite sua senha");
 
         // Mostra o resultado do login na tela
-        Label mensagem = new Label();
+        Label mensagem = criarMensagem();
 
-        Button btnEntrar = new Button("Entrar");
+        Button btnEntrar = criarBotaoPrincipal("Entrar");
         btnEntrar.setOnAction(e -> {
             System.out.println("Tentando logar com: " + campoEmail.getText());
 
@@ -49,11 +47,19 @@ public class TelaLogin {
             }
         });
 
-        Button btnIrCadastro = new Button("Não tem conta? Cadastre-se");
+        Button btnIrCadastro = criarLink("Cadastre-se");
         // Chama o método do LoginApp para trocar a tela
         btnIrCadastro.setOnAction(e -> app.mostrarTelaCadastro());
+        HBox linhaCadastro = criarLinhaLink("Ainda não tem conta?", btnIrCadastro);
 
-        layout.getChildren().addAll(titulo, campoEmail, campoSenha, btnEntrar, btnIrCadastro, mensagem);
-        return layout;
+        VBox cabecalho = new VBox(6, titulo, subtitulo);
+
+        VBox formulario = new VBox(14,
+                criarGrupo("E-mail", campoEmail),
+                criarGrupo("Senha", campoSenha),
+                btnEntrar,
+                mensagem);
+
+        return criarColuna(cabecalho, formulario, linhaCadastro);
     }
 }
