@@ -1,6 +1,7 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.Usuario;
 
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
@@ -32,17 +33,31 @@ public class TelaCadastro {
         PasswordField campoSenha = new PasswordField();
         campoSenha.setPromptText("Senha");
 
+        // Mostra o resultado do cadastro na tela
+        Label mensagem = new Label();
+
         Button btnSalvar = new Button("Cadastrar");
         btnSalvar.setOnAction(e -> {
-            System.out.println("Usuário cadastrado: " + campoNome.getText());
-            // Após cadastrar, já volta para o login
-            app.mostrarTelaLogin();
+            String nome = campoNome.getText().trim();
+            String email = campoEmail.getText().trim();
+            String senha = campoSenha.getText();
+
+            if (nome.isEmpty() || email.isEmpty() || senha.isEmpty()) {
+                mensagem.setText("Preencha todos os campos.");
+            } else if (app.getRepositorio().cadastrar(new Usuario(nome, email, senha))) {
+                mensagem.setText("Conta criada! Volte para o login.");
+                campoNome.clear();
+                campoEmail.clear();
+                campoSenha.clear();
+            } else {
+                mensagem.setText("Já existe uma conta com este e-mail.");
+            }
         });
 
         Button btnVoltar = new Button("Voltar para Login");
         btnVoltar.setOnAction(e -> app.mostrarTelaLogin());
 
-        layout.getChildren().addAll(titulo, campoNome, campoEmail, campoSenha, btnSalvar, btnVoltar);
+        layout.getChildren().addAll(titulo, campoNome, campoEmail, campoSenha, btnSalvar, btnVoltar, mensagem);
         return layout;
     }
 }
