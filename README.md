@@ -2,9 +2,9 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login e cadastro, com cadastro de contas guardadas na memória.
+O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.2.0 - Em desenvolvimento
+**Status:** v0.3.0 - Em desenvolvimento
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -25,6 +25,18 @@ O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no 
 - Login que aceita as contas cadastradas (o `root` / `toor` continua funcionando)
 - Mensagens de resultado na tela de cadastro
 
+### O que entrou na v0.3.0
+- Rascunho do design, feito do zero, no formato notebook (janela de 1100 x 700)
+- Página em duas metades: formulário à esquerda e espaço da imagem à direita (por enquanto, um fundo cinza)
+- O arquivo `login.css` foi refeito e agora é usado pelas telas
+- Classe abstrata `Tela`, base de todas as telas: cria título, campos, botões e links com as classes do CSS
+- Campo **Confirmar senha** no cadastro, com a mensagem **As senhas não são iguais.**
+- Recuperação de senha em 3 passos: **Esqueceu a senha?**, **Digite o código** e **Criar nova senha**, mais a tela **Senha alterada!**
+- Classe `RecuperacaoSenha`, que sorteia o código de 6 dígitos e troca a senha da conta
+- Imagens das telas em [`documentos/interface-ux/mockups/`](documentos/interface-ux/mockups/README.md)
+
+O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
+
 ## Objetivo
 
 Este repositório reúne o módulo responsável pela entrada no sistema. Nesta etapa, o foco é manter uma estrutura organizada, documentada e simples de demonstrar em sala.
@@ -38,7 +50,8 @@ Ao iniciar a aplicação, o usuário encontra a tela de login.
 - Entram as contas criadas na tela de cadastro e a conta de demonstração:
   - **Usuário:** `root`
   - **Senha:** `toor`
-- O botão de cadastro abre a tela de cadastro. Campos vazios e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Cadastre-se** abre a tela de cadastro. Campos vazios, senhas diferentes nos campos **Senha** e **Confirmar senha** e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Esqueceu a senha?** abre a recuperação de senha. O app sorteia um código de 6 dígitos. Como o app ainda não manda e-mail, o código aparece na própria tela. Depois do código certo, a pessoa escolhe a nova senha.
 - As contas ficam guardadas na memória: ao fechar o app, as contas criadas somem.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
@@ -49,7 +62,7 @@ A autenticação atual é propositalmente simples: as contas ficam numa lista (`
 | Caminho | Finalidade |
 | --- | --- |
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
-| [`src/`](src/README.md) | Código-fonte Java. Os arquivos FXML/CSS em `resources` são de uma versão anterior. |
+| [`src/`](src/README.md) | Código-fonte Java e o CSS das telas. Os arquivos FXML em `resources` são de uma versão anterior. |
 | [`documentos/`](documentos/README.md) | Materiais de documentação e estudos de interface. |
 | [`recursos/`](recursos/README.md) | Área de apoio para imagens e ícones do projeto. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
@@ -62,13 +75,16 @@ Entre os arquivos atuais estão:
 
 - `LoginApp.java`: inicia a aplicação e troca entre as telas
 - `Launcher.java`: chama o `LoginApp`
+- `controller/Tela.java`: classe abstrata, base de todas as telas
 - `controller/TelaLogin.java`: tela de login e validação do acesso
 - `controller/TelaCadastro.java`: tela de cadastro
+- `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
 - `model/Usuario.java`: dados de uma conta (nome, e-mail e senha)
 - `model/RepositorioUsuarios.java`: lista de contas, com cadastro e conferência do login
+- `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
 - `module-info.java`: módulo `com.sistemalogin`
 
-Os arquivos `login.fxml`, `cadastro.fxml` e `login.css` em `src/main/resources` são de uma versão anterior e não são usados pelo código atual.
+O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arquivos `login.fxml` e `cadastro.fxml` são de uma versão anterior e não são usados pelo código atual.
 
 ## Como executar
 
