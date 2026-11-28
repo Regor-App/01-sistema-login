@@ -6,12 +6,12 @@ Imagens de cada versão do design, separadas em uma pasta por tela. Os designs v
 
 | Pasta | Tela | Designs |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0, v1, v2, v3 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0, v1, v2, v3 |
-| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v1, v2, v3 |
-| [`codigo/`](codigo/README.md) | Digite o código | v1, v2, v3 |
-| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v1, v2, v3 |
-| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v1, v2, v3 |
+| [`login/`](login/README.md) | Entrar | v0, v1, v2, v3, v4 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0, v1, v2, v3, v4 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v1, v2, v3, v4 |
+| [`codigo/`](codigo/README.md) | Digite o código | v1, v2, v3, v4 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v1, v2, v3, v4 |
+| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v1, v2, v3, v4 |
 
 Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `design-v1.jpg`...
 
@@ -23,8 +23,9 @@ Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `desig
 | **v1** | Rascunho a lápis, formato notebook | v0.3.0 |
 | **v2** | Preto, branco e cinza, como ficou no app | v0.3.0 |
 | **v3** | Cores do Regor e imagem na metade direita | v0.4.0 |
+| **v4** | Proposta: verde-petróleo e coral, ilustrações, olho na senha (ainda não está no app) | — (proposta) |
 
-Os próximos designs serão `design-v4.jpg`, `design-v5.jpg`... dentro da pasta de cada tela, até chegar ao design final.
+Os próximos designs serão `design-v5.jpg`, `design-v6.jpg`... dentro da pasta de cada tela, até chegar ao design final.
 
 ## Design v0
 
@@ -69,6 +70,18 @@ O mesmo layout do design v2, com as cores do Regor (fundo claro, botão e links 
 | Digite o código | Criar nova senha | Senha alterada! |
 | --- | --- | --- |
 | ![Digite o código](codigo/design-v3.jpg) | ![Criar nova senha](nova-senha/design-v3.jpg) | ![Senha alterada](senha-alterada/design-v3.jpg) |
+
+## Design v4
+
+Proposta de design novo, feita depois da v0.4.0. **Ainda não está no app**: o app continua com o design v3. As cores mudam para verde-petróleo (`#12353A`) e coral (`#C2412D`), com a fonte Plus Jakarta Sans e o logo "regor." no canto. A foto do Regor dá lugar a uma ilustração diferente em cada tela. Entram ideias novas: olho para mostrar a senha, "Manter conectado", data de nascimento e aceite dos termos no cadastro, barra com os 3 passos da recuperação de senha, código em 6 quadrados e barra de força da nova senha.
+
+| Entrar | Criar conta | Esqueceu a senha? |
+| --- | --- | --- |
+| ![Entrar](login/design-v4.jpg) | ![Criar conta](cadastro/design-v4.jpg) | ![Esqueceu a senha](esqueceu-senha/design-v4.jpg) |
+
+| Digite o código | Criar nova senha | Senha alterada! |
+| --- | --- | --- |
+| ![Digite o código](codigo/design-v4.jpg) | ![Criar nova senha](nova-senha/design-v4.jpg) | ![Senha alterada](senha-alterada/design-v4.jpg) |
 
 Mais telas tiradas do app, com mensagens de erro, estão em [`mockups/`](../mockups/README.md) (uma pasta por tela: `v0.0.0*.png` a `v0.2.0*.png` para o design v0, `v0.3.0*.png` para o design v2 e `v0.4.0*.png` para o design v3).
 
