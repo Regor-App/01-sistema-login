@@ -9,7 +9,7 @@ Reúne materiais de estudo e consulta para o sistema de login.
 | [`documentos/`](documentos/README.md) | Pasta preparada para enunciados, critérios de avaliação e materiais da disciplina. |
 | [`referencias/`](referencias/README.md) | Pasta preparada para fontes sobre Java, JavaFX, autenticação e POO. |
 | [`tutoriais/`](tutoriais/README.md) | Pasta preparada para guias de configuração e uso do ambiente de desenvolvimento. |
-| [`videos/`](videos/README.md) | Pasta preparada para vídeos de estudo e demonstrações do sistema de login. |
+| [`videos/`](videos/README.md) | Vídeos para estudar o que o código usa: POO, ArrayList, JavaFX, CSS, Maven e Git. |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
