@@ -1,5 +1,4 @@
 package com.sistemalogin;
-
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaCodigo;
 import com.sistemalogin.controller.TelaEsqueciSenha;
@@ -17,6 +16,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class LoginApp extends Application {
 
@@ -80,15 +83,39 @@ public class LoginApp extends Application {
         StackPane ladoFormulario = new StackPane(formulario);
         ladoFormulario.getStyleClass().add("lado-formulario");
 
-        // Metade da direita: lugar da imagem. No rascunho, só um fundo cinza
-        Label marca = new Label("regor.");
-        marca.getStyleClass().add("marca");
-        StackPane ladoImagem = new StackPane(marca);
+        // Metade da direita: imagem da Regor cobrindo o painel sem esmagar o formulário
+        StackPane ladoImagem = new StackPane();
         ladoImagem.getStyleClass().add("lado-imagem");
 
-        // As duas metades crescem igual quando a janela muda de tamanho
-        ladoFormulario.setPrefWidth(LARGURA / 2.0);
-        ladoImagem.setPrefWidth(LARGURA / 2.0);
+        Path caminhoImagem = Path.of("01-sistema-login-main", "src", "main", "resources", "perfil-regor.jpg");
+
+        if (Files.exists(caminhoImagem)) {
+            Image imagem = new Image(caminhoImagem.toUri().toString());
+            ImageView imageView = new ImageView(imagem);
+            imageView.setPreserveRatio(false);
+            imageView.setSmooth(true);
+            imageView.setManaged(false);
+
+            imageView.fitWidthProperty().bind(ladoImagem.widthProperty());
+            imageView.fitHeightProperty().bind(ladoImagem.heightProperty());
+            imageView.setLayoutX(0);
+            imageView.setLayoutY(0);
+
+            javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
+            clip.widthProperty().bind(ladoImagem.widthProperty());
+            clip.heightProperty().bind(ladoImagem.heightProperty());
+            ladoImagem.setClip(clip);
+
+            ladoImagem.getChildren().add(imageView);
+        } else {
+            Label marca = new Label("regor.");
+            marca.getStyleClass().add("marca");
+            ladoImagem.getChildren().add(marca);
+        }
+
+        ladoFormulario.setMinWidth(0);
+        ladoImagem.setMinWidth(0);
+
         HBox.setHgrow(ladoFormulario, Priority.ALWAYS);
         HBox.setHgrow(ladoImagem, Priority.ALWAYS);
 
@@ -96,6 +123,11 @@ public class LoginApp extends Application {
         pagina.getStyleClass().add("pagina");
 
         Scene scene = new Scene(pagina, LARGURA, ALTURA);
+
+        // Faz cada metade ocupar sempre 50% da largura atual (janela normal ou full screen)
+        ladoFormulario.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
+        ladoImagem.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
+
         String css = getClass().getResource("css/login.css").toExternalForm();
         scene.getStylesheets().add(css);
         stage.setScene(scene);

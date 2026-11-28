@@ -1,29 +1,30 @@
 /*
  * Visual das telas de login e cadastro.
  *
- * v0.3.0: rascunho do design, feito do zero, para notebook.
- * Só usa preto, branco e cinza. As cores do Regor entram nas próximas versões.
+ * v0.3.4: rascunho do design, feito do zero, para notebook.
+ * Já com a identidade visual do Regor.
  */
 
 /* PÁGINA: duas metades, formulário à esquerda e imagem à direita */
 
 .pagina {
-    -fx-background-color: #ffffff;
+    -fx-background-color: #FAF7F5;
     -fx-font-family: "Arial";
 }
 
 .lado-formulario {
     -fx-padding: 40px;
+    -fx-background-color: #FAF7F5;
 }
 
 .lado-imagem {
-    -fx-background-color: #eeeeee;
+    -fx-background-color: #FBEAE6;
 }
 
 .marca {
     -fx-font-size: 56px;
     -fx-font-weight: bold;
-    -fx-text-fill: #cccccc;
+    -fx-text-fill: #2B2120;
 }
 
 /* TÍTULO */
@@ -31,12 +32,12 @@
 .titulo {
     -fx-font-size: 36px;
     -fx-font-weight: bold;
-    -fx-text-fill: #222222;
+    -fx-text-fill: #2B2120;
 }
 
 .subtitulo {
     -fx-font-size: 14px;
-    -fx-text-fill: #666666;
+    -fx-text-fill: #7D7877;
 }
 
 /* RÓTULO EM CIMA DO CAMPO */
@@ -44,25 +45,26 @@
 .label-campo {
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-text-fill: #444444;
+    -fx-text-fill: #2B2120;
 }
 
 /* CAMPOS */
 
 .campo {
     -fx-pref-height: 40px;
-    -fx-background-color: #ffffff;
-    -fx-border-color: #999999;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DFD9D7;
     -fx-border-width: 1px;
     -fx-border-radius: 4px;
     -fx-background-radius: 4px;
     -fx-padding: 0 10 0 10;
     -fx-font-size: 14px;
-    -fx-prompt-text-fill: #aaaaaa;
+    -fx-text-fill: #2B2120;
+    -fx-prompt-text-fill: #A6A1A0;
 }
 
 .campo:focused {
-    -fx-border-color: #222222;
+    -fx-border-color: #C83E37;
     -fx-border-width: 2px;
 }
 
@@ -71,16 +73,16 @@
 .botao-principal {
     -fx-pref-height: 42px;
     -fx-max-width: infinity;
-    -fx-background-color: #222222;
+    -fx-background-color: #C83E37;
     -fx-background-radius: 4px;
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: #FFFFFF;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
 
 .botao-principal:hover {
-    -fx-background-color: #444444;
+    -fx-background-color: #A9322C;
 }
 
 /* LINK (Cadastre-se, Entrar, Esqueceu a senha?) */
@@ -88,7 +90,7 @@
 .botao-link {
     -fx-background-color: transparent;
     -fx-padding: 0;
-    -fx-text-fill: #222222;
+    -fx-text-fill: #C83E37;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-underline: true;
@@ -97,14 +99,14 @@
 
 .texto-link {
     -fx-font-size: 13px;
-    -fx-text-fill: #666666;
+    -fx-text-fill: #7D7877;
 }
 
 /* MENSAGEM DE RESULTADO */
 
 .mensagem {
     -fx-font-size: 13px;
-    -fx-text-fill: #444444;
+    -fx-text-fill: #7D7877;
 }
 
 /* ETAPA DA RECUPERAÇÃO DE SENHA (01/03, 02/03...) */
@@ -112,15 +114,16 @@
 .etapa {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #888888;
+    -fx-text-fill: #A6A1A0;
 }
 
 /* AVISO EM CAIXA CINZA (código de recuperação) */
 
 .aviso {
-    -fx-background-color: #f2f2f2;
+    -fx-background-color: #FBEAE6;
+    -fx-border-color: #E8A89A;
     -fx-background-radius: 4px;
     -fx-padding: 10px;
     -fx-font-size: 13px;
-    -fx-text-fill: #444444;
+    -fx-text-fill: #2B2120;
 }
