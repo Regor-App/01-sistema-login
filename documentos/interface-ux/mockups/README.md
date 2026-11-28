@@ -55,11 +55,11 @@ O desenho das telas não mudou. A tela de cadastro ganhou uma mensagem abaixo do
 | --- | --- | --- |
 | ![Conta criada](v0.2.0-cadastro-sucesso.png) | ![E-mail repetido](v0.2.0-cadastro-email-repetido.png) | ![Login com a conta nova](v0.2.0-login-conta-nova.png) |
 
-## Novidades da v0.3.0: design v1 (rascunho)
+## Novidades da v0.3.0: design v2 (preto, branco e cinza)
 
 Primeira versão do design, feita do zero, no formato notebook (janela de 1100 x 700). É um rascunho em preto, branco e cinza: a página tem duas metades, com o formulário à esquerda e o espaço da imagem à direita. A cada versão o design chega mais perto do design final, previsto para a v1.0.0.
 
-Os desenhos à mão destas telas estão em [`wireframes/`](../wireframes/README.md) (`design-v1-*.jpg`). Os desenhos das telas da v0.0.0 também estão lá (`design-v0-*.jpg`).
+O rascunho a lápis destas telas (design v1) e as imagens do design v2 estão em [`wireframes/`](../wireframes/README.md) (`design-v1-*.jpg` e `design-v2-*.jpg`). Os desenhos das telas da v0.0.0 também estão lá (`design-v0-*.jpg`).
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |
@@ -71,9 +71,9 @@ Os desenhos à mão destas telas estão em [`wireframes/`](../wireframes/README.
 | --- | --- | --- | --- |
 | ![Esqueceu a senha](v0.3.0-esqueceu-senha.png) | ![Digite o código](v0.3.0-codigo.png) | ![Criar nova senha](v0.3.0-nova-senha.png) | ![Senha alterada](v0.3.0-senha-alterada.png) |
 
-## Novidades da v0.4.0: cores do Regor
+## Novidades da v0.4.0: design v3 (cores do Regor)
 
-O desenho das telas é o mesmo da v0.3.0 (design v1). Mudaram as cores: fundo claro, textos escuros e botão, links e campo selecionado em vermelho. A metade direita ganhou a imagem do Regor, que cobre o espaço todo sem esticar.
+O layout das telas é o mesmo da v0.3.0 (design v2). Mudaram as cores: fundo claro, textos escuros e botão, links e campo selecionado em vermelho. A metade direita ganhou a imagem do Regor, que cobre o espaço todo sem esticar.
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |

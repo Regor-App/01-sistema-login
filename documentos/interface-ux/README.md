@@ -14,10 +14,12 @@ Organiza os estudos das telas do sistema de login: login, cadastro e recuperaç�
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema. As imagens do app, em `mockups`, usam a versão do sistema.
 
-| Design | Como as telas são | Versão do sistema | Desenho a lápis | Telas no app |
+| Design | Como as telas são | Versão do sistema | Imagens do design | Telas no app |
 | --- | --- | --- | --- | --- |
 | **v0** | Visual padrão do JavaFX, sem CSS: janela pequena, só login e cadastro | v0.0.0 a v0.2.0 | [`wireframes/design-v0-*.jpg`](wireframes/README.md) | [`mockups/v0.0.0-*` a `v0.2.0-*`](mockups/README.md) |
-| **v1** | Rascunho em preto, branco e cinza, formato notebook, com a recuperação de senha. Na v0.4.0 ganhou as cores do Regor e a imagem | v0.3.0 e v0.4.0 | [`wireframes/design-v1-*.jpg`](wireframes/README.md) | [`mockups/v0.3.0-*` e `v0.4.0-*`](mockups/README.md) |
+| **v1** | Rascunho a lápis, formato notebook, com a recuperação de senha | v0.3.0 | [`wireframes/design-v1-*.jpg`](wireframes/README.md) | — |
+| **v2** | Telas em preto, branco e cinza, como ficaram no app | v0.3.0 | [`wireframes/design-v2-*.jpg`](wireframes/README.md) | [`mockups/v0.3.0-*`](mockups/README.md) |
+| **v3** | Cores do Regor e a imagem do Regor na metade direita | v0.4.0 | [`wireframes/design-v3-*.jpg`](wireframes/README.md) | [`mockups/v0.4.0-*`](mockups/README.md) |
 
 A cada versão o design chega mais perto do design final, previsto para a versão v1.0.0 do sistema.
 

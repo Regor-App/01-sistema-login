@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.4.0 - Em desenvolvimento · **Design:** v1 (rascunho)
+**Status:** v0.4.0 - Em desenvolvimento · **Design:** v3 (cores do Regor)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -66,12 +66,14 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
 
-| Design | Como as telas são | Versão do sistema | Desenho a lápis | Telas no app |
+| Design | Como as telas são | Versão do sistema | Imagens do design | Telas no app |
 | --- | --- | --- | --- | --- |
 | v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
-| v1 | Rascunho em preto, branco e cinza (notebook); cores do Regor e imagem desde a v0.4.0 | v0.3.0 e v0.4.0 | [`design-v1-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png` e `v0.4.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v1 | Rascunho a lápis (notebook) | v0.3.0 | [`design-v1-*.jpg`](documentos/interface-ux/wireframes/README.md) | — |
+| v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`design-v2-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`design-v3-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.4.0-*.png`](documentos/interface-ux/mockups/README.md) |
 
-O próximo desenho será o design v2.
+O próximo design será o design v4.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
