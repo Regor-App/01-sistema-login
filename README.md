@@ -68,10 +68,10 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 
 | Design | Como as telas são | Versão do sistema | Imagens do design | Telas no app |
 | --- | --- | --- | --- | --- |
-| v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
-| v1 | Rascunho a lápis (notebook) | v0.3.0 | [`design-v1-*.jpg`](documentos/interface-ux/wireframes/README.md) | — |
-| v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`design-v2-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
-| v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`design-v3-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.4.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`*/design-v0.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v1 | Rascunho a lápis (notebook) | v0.3.0 | [`*/design-v1.jpg`](documentos/interface-ux/wireframes/README.md) | — |
+| v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.4.0-*.png`](documentos/interface-ux/mockups/README.md) |
 
 O próximo design será o design v4.
 

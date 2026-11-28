@@ -59,7 +59,7 @@ O desenho das telas não mudou. A tela de cadastro ganhou uma mensagem abaixo do
 
 Primeira versão do design, feita do zero, no formato notebook (janela de 1100 x 700). É um rascunho em preto, branco e cinza: a página tem duas metades, com o formulário à esquerda e o espaço da imagem à direita. A cada versão o design chega mais perto do design final, previsto para a v1.0.0.
 
-O rascunho a lápis destas telas (design v1) e as imagens do design v2 estão em [`wireframes/`](../wireframes/README.md) (`design-v1-*.jpg` e `design-v2-*.jpg`). Os desenhos das telas da v0.0.0 também estão lá (`design-v0-*.jpg`).
+O rascunho a lápis destas telas (design v1) e as imagens do design v2 estão em [`wireframes/`](../wireframes/README.md) (`design-v1.jpg` e `design-v2.jpg` na pasta de cada tela). Os desenhos das telas da v0.0.0 também estão lá (`design-v0.jpg`).
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |
