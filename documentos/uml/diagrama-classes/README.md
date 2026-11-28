@@ -1,0 +1,14 @@
+# Diagramas de classes
+
+Um diagrama de classes para cada versão do sistema, em Mermaid (aparece desenhado no GitHub). Cada arquivo tem o nome da versão do sistema.
+
+| Arquivo | O que mostra |
+| --- | --- |
+| [`v0.0.0.md`](v0.0.0.md) | Diagrama de classes da versão original v0.0.0 (pacote `com.example.demo`). |
+| [`v0.1.0.md`](v0.1.0.md) | Diagrama de classes da versão v0.1.0 (`LoginApp`, `Launcher`, `TelaLogin`, `TelaCadastro`). |
+| [`v0.2.0.md`](v0.2.0.md) | Diagrama de classes da versão v0.2.0, com `Usuario` e `RepositorioUsuarios`. |
+| [`v0.3.0.md`](v0.3.0.md) | Diagrama de classes da versão v0.3.0, com a classe `Tela` e a recuperação de senha. Vale também para a v0.4.0, que não criou nem mudou classes (só o visual). |
+
+Para uma versão nova, crie `v0.X.0.md` nesta pasta.
+
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../README.md)

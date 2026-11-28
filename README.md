@@ -130,8 +130,8 @@ O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arqu
 
 As classes e a navegação são as mesmas da v0.3.0; a v0.4.0 mudou só o visual.
 
-- [Diagrama de classes v0.3.0](documentos/uml/diagrama-classes-v0.3.0.md) (vale para a v0.4.0)
-- [Fluxograma de navegação v0.3.0](documentos/interface-ux/prototipos/fluxo-navegacao-v0.3.0.md) (vale para a v0.4.0)
+- [Diagrama de classes v0.3.0](documentos/uml/diagrama-classes/v0.3.0.md) (vale para a v0.4.0)
+- [Fluxograma de navegação v0.3.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.3.0.md) (vale para a v0.4.0)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
