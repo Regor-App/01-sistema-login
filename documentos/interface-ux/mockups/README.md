@@ -21,6 +21,13 @@ Imagens das telas tiradas do app em execução, separadas pela versão do sistem
 | [`v0.3.0-codigo.png`](v0.3.0-codigo.png) | Digite o código (passo 2) | v0.3.0 |
 | [`v0.3.0-nova-senha.png`](v0.3.0-nova-senha.png) | Criar nova senha (passo 3) | v0.3.0 |
 | [`v0.3.0-senha-alterada.png`](v0.3.0-senha-alterada.png) | Senha alterada | v0.3.0 |
+| [`v0.4.0-login.png`](v0.4.0-login.png) | Login | v0.4.0 |
+| [`v0.4.0-cadastro.png`](v0.4.0-cadastro.png) | Cadastro | v0.4.0 |
+| [`v0.4.0-cadastro-senhas-diferentes.png`](v0.4.0-cadastro-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.4.0 |
+| [`v0.4.0-esqueceu-senha.png`](v0.4.0-esqueceu-senha.png) | Esqueceu a senha (passo 1) | v0.4.0 |
+| [`v0.4.0-codigo.png`](v0.4.0-codigo.png) | Digite o código (passo 2) | v0.4.0 |
+| [`v0.4.0-nova-senha.png`](v0.4.0-nova-senha.png) | Criar nova senha (passo 3) | v0.4.0 |
+| [`v0.4.0-senha-alterada.png`](v0.4.0-senha-alterada.png) | Senha alterada | v0.4.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -63,6 +70,20 @@ Os desenhos à mão destas telas estão em [`wireframes/`](../wireframes/README.
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
 | ![Esqueceu a senha](v0.3.0-esqueceu-senha.png) | ![Digite o código](v0.3.0-codigo.png) | ![Criar nova senha](v0.3.0-nova-senha.png) | ![Senha alterada](v0.3.0-senha-alterada.png) |
+
+## Novidades da v0.4.0: cores do Regor
+
+O desenho das telas é o mesmo da v0.3.0 (design v1). Mudaram as cores: fundo claro, textos escuros e botão, links e campo selecionado em vermelho. A metade direita ganhou a imagem do Regor, que cobre o espaço todo sem esticar.
+
+| Login | Cadastro | Senhas diferentes |
+| --- | --- | --- |
+| ![Login v0.4.0](v0.4.0-login.png) | ![Cadastro v0.4.0](v0.4.0-cadastro.png) | ![Senhas diferentes](v0.4.0-cadastro-senhas-diferentes.png) |
+
+### Recuperação de senha
+
+| 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
+| --- | --- | --- | --- |
+| ![Esqueceu a senha](v0.4.0-esqueceu-senha.png) | ![Digite o código](v0.4.0-codigo.png) | ![Criar nova senha](v0.4.0-nova-senha.png) | ![Senha alterada](v0.4.0-senha-alterada.png) |
 
 ## Como utilizar
 
