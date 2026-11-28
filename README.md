@@ -69,7 +69,7 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | Design | Como as telas são | Versão do sistema | Desenho a lápis | Telas no app |
 | --- | --- | --- | --- | --- |
 | v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`design-v0-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.0.0-*.png` a `v0.2.0-*.png`](documentos/interface-ux/mockups/README.md) |
-| v1 | Rascunho em preto, branco e cinza (notebook) | v0.3.0 | [`design-v1-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png`](documentos/interface-ux/mockups/README.md) |
+| v1 | Rascunho em preto, branco e cinza (notebook); cores do Regor e imagem desde a v0.4.0 | v0.3.0 e v0.4.0 | [`design-v1-*.jpg`](documentos/interface-ux/wireframes/README.md) | [`v0.3.0-*.png` e `v0.4.0-*.png`](documentos/interface-ux/mockups/README.md) |
 
 O próximo desenho será o design v2.
 
