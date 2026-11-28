@@ -102,7 +102,7 @@ A autenticação atual é propositalmente simples: as contas ficam numa lista (`
 | Caminho | Finalidade |
 | --- | --- |
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
-| [`src/`](src/README.md) | Código-fonte Java e o CSS das telas. Os arquivos FXML em `resources` são de uma versão anterior. |
+| [`src/`](src/README.md) | Código-fonte Java, o CSS das telas e a imagem do lado direito. Os arquivos FXML em `resources` são de uma versão anterior. |
 | [`documentos/`](documentos/README.md) | Diagramas de classes, fluxogramas de navegação, desenhos do design e imagens das telas. |
 | [`recursos/`](recursos/README.md) | Logos do Regor e pasta para ícones. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
