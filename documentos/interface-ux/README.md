@@ -20,7 +20,8 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | **v1** | Rascunho a lápis, formato notebook, com a recuperação de senha | v0.3.0 | [`wireframes/*/design-v1.jpg`](wireframes/README.md) | — |
 | **v2** | Telas em preto, branco e cinza, como ficaram no app | v0.3.0 | [`wireframes/*/design-v2.jpg`](wireframes/README.md) | [`mockups/*/v0.3.0*`](mockups/README.md) |
 | **v3** | Cores do Regor e a imagem do Regor na metade direita | v0.4.0 | [`wireframes/*/design-v3.jpg`](wireframes/README.md) | [`mockups/*/v0.4.0*`](mockups/README.md) |
-| **v4** | Proposta: verde-petróleo e coral, ilustrações, olho na senha. Ainda não está no app | — | [`wireframes/*/design-v4.jpg`](wireframes/README.md) | — |
+| **v4** | Proposta: verde-petróleo e coral, ilustrações, olho na senha. Ainda não está no app | — | [`wireframes/*/design-v4.png`](wireframes/README.md) | — |
+| **v5** | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel. Ainda não está no app | — | [`wireframes/*/design-v5.png`](wireframes/README.md) | — |
 
 A cada versão o design chega mais perto do design final, previsto para a versão v1.0.0 do sistema.
 

@@ -72,9 +72,10 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v1 | Rascunho a lápis (notebook) | v0.3.0 | [`*/design-v1.jpg`](documentos/interface-ux/wireframes/README.md) | — |
 | v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.3.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v4 | Proposta: verde-petróleo e coral, ilustrações, olho na senha (ainda não está no app) | — | [`*/design-v4.jpg`](documentos/interface-ux/wireframes/README.md) | — |
+| v4 | Proposta: verde-petróleo e coral, ilustrações, olho na senha (ainda não está no app) | — | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | — |
+| v5 | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel (ainda não está no app) | — | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | — |
 
-O design v4 é uma proposta: o app continua com o design v3 até ele ser passado para o código.
+Os designs v4 e v5 são propostas: o app continua com o design v3 até um deles ser passado para o código.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
