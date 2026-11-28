@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.3.3 - Em desenvolvimento · **Design:** v1 (rascunho)
+**Status:** v0.4.0 - Em desenvolvimento · **Design:** v1 (rascunho)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -56,6 +56,11 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 ### Depois da v0.3.3 (sem versão nova)
 - O visual padrão do JavaFX passou a ser o **design v0** (`design-v0-login.jpg` e `design-v0-cadastro.jpg`), e o rascunho das 6 telas passou a ser o **design v1** (`design-v1-*.jpg`)
 - O código não mudou
+
+### O que entrou na v0.4.0
+- Cores do Regor nas telas (`login.css`): fundo claro, botão e links em vermelho
+- Imagem do Regor na metade direita (`src/main/resources/com/sistemalogin/imagens/perfil-regor.jpg`), sem esticar quando a janela muda de tamanho
+- As duas metades da tela ficam sempre com 50% da largura
 
 ## Evolução do design
 
