@@ -26,12 +26,6 @@
     -fx-background-repeat: no-repeat;
 }
 
-.marca {
-    -fx-font-size: 56px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2B2120;
-}
-
 /* TÍTULO */
 
 .titulo {
