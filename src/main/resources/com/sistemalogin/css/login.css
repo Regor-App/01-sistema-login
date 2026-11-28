@@ -1,8 +1,8 @@
 /*
  * Visual das telas de login e cadastro.
  *
- * v0.3.4: rascunho do design, feito do zero, para notebook.
- * Já com a identidade visual do Regor.
+ * v0.3.0: rascunho do design, feito do zero, para notebook.
+ * v0.4.0: cores do Regor e a imagem do lado direito.
  */
 
 /* PÁGINA: duas metades, formulário à esquerda e imagem à direita */
@@ -19,6 +19,11 @@
 
 .lado-imagem {
     -fx-background-color: #FBEAE6;
+    /* cover: a imagem cobre a metade toda sem esticar (corta as sobras) */
+    -fx-background-image: url("../imagens/perfil-regor.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
 }
 
 .marca {

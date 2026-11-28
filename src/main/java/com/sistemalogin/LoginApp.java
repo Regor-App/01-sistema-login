@@ -1,4 +1,5 @@
 package com.sistemalogin;
+
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaCodigo;
 import com.sistemalogin.controller.TelaEsqueciSenha;
@@ -11,15 +12,10 @@ import com.sistemalogin.model.RepositorioUsuarios;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 public class LoginApp extends Application {
 
@@ -83,36 +79,11 @@ public class LoginApp extends Application {
         StackPane ladoFormulario = new StackPane(formulario);
         ladoFormulario.getStyleClass().add("lado-formulario");
 
-        // Metade da direita: imagem da Regor cobrindo o painel sem esmagar o formulário
+        // Metade da direita: a imagem do Regor (fica no login.css, em .lado-imagem)
         StackPane ladoImagem = new StackPane();
         ladoImagem.getStyleClass().add("lado-imagem");
 
-        Path caminhoImagem = Path.of("01-sistema-login-main", "src", "main", "resources", "perfil-regor.jpg");
-
-        if (Files.exists(caminhoImagem)) {
-            Image imagem = new Image(caminhoImagem.toUri().toString());
-            ImageView imageView = new ImageView(imagem);
-            imageView.setPreserveRatio(false);
-            imageView.setSmooth(true);
-            imageView.setManaged(false);
-
-            imageView.fitWidthProperty().bind(ladoImagem.widthProperty());
-            imageView.fitHeightProperty().bind(ladoImagem.heightProperty());
-            imageView.setLayoutX(0);
-            imageView.setLayoutY(0);
-
-            javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
-            clip.widthProperty().bind(ladoImagem.widthProperty());
-            clip.heightProperty().bind(ladoImagem.heightProperty());
-            ladoImagem.setClip(clip);
-
-            ladoImagem.getChildren().add(imageView);
-        } else {
-            Label marca = new Label("regor.");
-            marca.getStyleClass().add("marca");
-            ladoImagem.getChildren().add(marca);
-        }
-
+        // Deixa as metades encolherem quando a janela fica pequena
         ladoFormulario.setMinWidth(0);
         ladoImagem.setMinWidth(0);
 
