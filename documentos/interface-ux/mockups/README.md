@@ -1,33 +1,44 @@
 # Mockups
 
-Imagens das telas tiradas do app em execução, separadas pela versão do sistema (`v0.X.0-*.png`).
+Imagens das telas tiradas do app em execução, separadas em uma pasta por tela. Cada arquivo tem o nome da versão do sistema (`v0.3.0.png`), às vezes com o estado da tela (`v0.1.0-erro.png`).
 
-## Conteúdo atual
+## Pastas
+
+| Pasta | Tela | Versões |
+| --- | --- | --- |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0 |
+| [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0 |
+| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0 |
+
+## Todas as imagens
 
 | Arquivo | Tela | Versão |
 | --- | --- | --- |
-| [`v0.0.0-login.png`](v0.0.0-login.png) | Login | v0.0.0 |
-| [`v0.0.0-cadastro.png`](v0.0.0-cadastro.png) | Cadastro (igual na v0.1.0) | v0.0.0 e v0.1.0 |
-| [`v0.1.0-login-campos-vazios.png`](v0.1.0-login-campos-vazios.png) | Login com campo vazio | v0.1.0 |
-| [`v0.1.0-login-erro.png`](v0.1.0-login-erro.png) | Login com dados errados | v0.1.0 |
-| [`v0.1.0-login-sucesso.png`](v0.1.0-login-sucesso.png) | Login com `root` / `toor` | v0.1.0 |
-| [`v0.2.0-cadastro-sucesso.png`](v0.2.0-cadastro-sucesso.png) | Cadastro com conta criada | v0.2.0 |
-| [`v0.2.0-cadastro-email-repetido.png`](v0.2.0-cadastro-email-repetido.png) | Cadastro com e-mail já usado | v0.2.0 |
-| [`v0.2.0-login-conta-nova.png`](v0.2.0-login-conta-nova.png) | Login com a conta criada | v0.2.0 |
-| [`v0.3.0-login.png`](v0.3.0-login.png) | Login | v0.3.0 |
-| [`v0.3.0-cadastro.png`](v0.3.0-cadastro.png) | Cadastro | v0.3.0 |
-| [`v0.3.0-cadastro-senhas-diferentes.png`](v0.3.0-cadastro-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.3.0 |
-| [`v0.3.0-esqueceu-senha.png`](v0.3.0-esqueceu-senha.png) | Esqueceu a senha (passo 1) | v0.3.0 |
-| [`v0.3.0-codigo.png`](v0.3.0-codigo.png) | Digite o código (passo 2) | v0.3.0 |
-| [`v0.3.0-nova-senha.png`](v0.3.0-nova-senha.png) | Criar nova senha (passo 3) | v0.3.0 |
-| [`v0.3.0-senha-alterada.png`](v0.3.0-senha-alterada.png) | Senha alterada | v0.3.0 |
-| [`v0.4.0-login.png`](v0.4.0-login.png) | Login | v0.4.0 |
-| [`v0.4.0-cadastro.png`](v0.4.0-cadastro.png) | Cadastro | v0.4.0 |
-| [`v0.4.0-cadastro-senhas-diferentes.png`](v0.4.0-cadastro-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.4.0 |
-| [`v0.4.0-esqueceu-senha.png`](v0.4.0-esqueceu-senha.png) | Esqueceu a senha (passo 1) | v0.4.0 |
-| [`v0.4.0-codigo.png`](v0.4.0-codigo.png) | Digite o código (passo 2) | v0.4.0 |
-| [`v0.4.0-nova-senha.png`](v0.4.0-nova-senha.png) | Criar nova senha (passo 3) | v0.4.0 |
-| [`v0.4.0-senha-alterada.png`](v0.4.0-senha-alterada.png) | Senha alterada | v0.4.0 |
+| [`login/v0.0.0.png`](login/v0.0.0.png) | Login | v0.0.0 |
+| [`cadastro/v0.0.0.png`](cadastro/v0.0.0.png) | Cadastro (igual na v0.1.0) | v0.0.0 e v0.1.0 |
+| [`login/v0.1.0-campos-vazios.png`](login/v0.1.0-campos-vazios.png) | Login com campo vazio | v0.1.0 |
+| [`login/v0.1.0-erro.png`](login/v0.1.0-erro.png) | Login com dados errados | v0.1.0 |
+| [`login/v0.1.0-sucesso.png`](login/v0.1.0-sucesso.png) | Login com `root` / `toor` | v0.1.0 |
+| [`cadastro/v0.2.0-sucesso.png`](cadastro/v0.2.0-sucesso.png) | Cadastro com conta criada | v0.2.0 |
+| [`cadastro/v0.2.0-email-repetido.png`](cadastro/v0.2.0-email-repetido.png) | Cadastro com e-mail já usado | v0.2.0 |
+| [`login/v0.2.0-conta-nova.png`](login/v0.2.0-conta-nova.png) | Login com a conta criada | v0.2.0 |
+| [`login/v0.3.0.png`](login/v0.3.0.png) | Login | v0.3.0 |
+| [`cadastro/v0.3.0.png`](cadastro/v0.3.0.png) | Cadastro | v0.3.0 |
+| [`cadastro/v0.3.0-senhas-diferentes.png`](cadastro/v0.3.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.3.0 |
+| [`esqueceu-senha/v0.3.0.png`](esqueceu-senha/v0.3.0.png) | Esqueceu a senha (passo 1) | v0.3.0 |
+| [`codigo/v0.3.0.png`](codigo/v0.3.0.png) | Digite o código (passo 2) | v0.3.0 |
+| [`nova-senha/v0.3.0.png`](nova-senha/v0.3.0.png) | Criar nova senha (passo 3) | v0.3.0 |
+| [`senha-alterada/v0.3.0.png`](senha-alterada/v0.3.0.png) | Senha alterada | v0.3.0 |
+| [`login/v0.4.0.png`](login/v0.4.0.png) | Login | v0.4.0 |
+| [`cadastro/v0.4.0.png`](cadastro/v0.4.0.png) | Cadastro | v0.4.0 |
+| [`cadastro/v0.4.0-senhas-diferentes.png`](cadastro/v0.4.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.4.0 |
+| [`esqueceu-senha/v0.4.0.png`](esqueceu-senha/v0.4.0.png) | Esqueceu a senha (passo 1) | v0.4.0 |
+| [`codigo/v0.4.0.png`](codigo/v0.4.0.png) | Digite o código (passo 2) | v0.4.0 |
+| [`nova-senha/v0.4.0.png`](nova-senha/v0.4.0.png) | Criar nova senha (passo 3) | v0.4.0 |
+| [`senha-alterada/v0.4.0.png`](senha-alterada/v0.4.0.png) | Senha alterada | v0.4.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -39,13 +50,13 @@ A v0.1.0 mantém o desenho da v0.0.0. A única mudança visual é a mensagem aba
 
 | v0.0.0 | v0.1.0 |
 | --- | --- |
-| ![Login v0.0.0](v0.0.0-login.png) | ![Login v0.1.0 com sucesso](v0.1.0-login-sucesso.png) |
+| ![Login v0.0.0](login/v0.0.0.png) | ![Login v0.1.0 com sucesso](login/v0.1.0-sucesso.png) |
 
 ### Mensagens da v0.1.0
 
 | Campo vazio | Dados errados | `root` / `toor` |
 | --- | --- | --- |
-| ![Campo vazio](v0.1.0-login-campos-vazios.png) | ![Dados errados](v0.1.0-login-erro.png) | ![Sucesso](v0.1.0-login-sucesso.png) |
+| ![Campo vazio](login/v0.1.0-campos-vazios.png) | ![Dados errados](login/v0.1.0-erro.png) | ![Sucesso](login/v0.1.0-sucesso.png) |
 
 ## Novidades da v0.2.0
 
@@ -53,7 +64,7 @@ O desenho das telas não mudou. A tela de cadastro ganhou uma mensagem abaixo do
 
 | Conta criada | E-mail repetido | Login com a conta nova |
 | --- | --- | --- |
-| ![Conta criada](v0.2.0-cadastro-sucesso.png) | ![E-mail repetido](v0.2.0-cadastro-email-repetido.png) | ![Login com a conta nova](v0.2.0-login-conta-nova.png) |
+| ![Conta criada](cadastro/v0.2.0-sucesso.png) | ![E-mail repetido](cadastro/v0.2.0-email-repetido.png) | ![Login com a conta nova](login/v0.2.0-conta-nova.png) |
 
 ## Novidades da v0.3.0: design v2 (preto, branco e cinza)
 
@@ -63,13 +74,13 @@ O rascunho a lápis destas telas (design v1) e as imagens do design v2 estão em
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |
-| ![Login v0.3.0](v0.3.0-login.png) | ![Cadastro v0.3.0](v0.3.0-cadastro.png) | ![Senhas diferentes](v0.3.0-cadastro-senhas-diferentes.png) |
+| ![Login v0.3.0](login/v0.3.0.png) | ![Cadastro v0.3.0](cadastro/v0.3.0.png) | ![Senhas diferentes](cadastro/v0.3.0-senhas-diferentes.png) |
 
 ### Recuperação de senha
 
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
-| ![Esqueceu a senha](v0.3.0-esqueceu-senha.png) | ![Digite o código](v0.3.0-codigo.png) | ![Criar nova senha](v0.3.0-nova-senha.png) | ![Senha alterada](v0.3.0-senha-alterada.png) |
+| ![Esqueceu a senha](esqueceu-senha/v0.3.0.png) | ![Digite o código](codigo/v0.3.0.png) | ![Criar nova senha](nova-senha/v0.3.0.png) | ![Senha alterada](senha-alterada/v0.3.0.png) |
 
 ## Novidades da v0.4.0: design v3 (cores do Regor)
 
@@ -77,16 +88,16 @@ O layout das telas é o mesmo da v0.3.0 (design v2). Mudaram as cores: fundo cla
 
 | Login | Cadastro | Senhas diferentes |
 | --- | --- | --- |
-| ![Login v0.4.0](v0.4.0-login.png) | ![Cadastro v0.4.0](v0.4.0-cadastro.png) | ![Senhas diferentes](v0.4.0-cadastro-senhas-diferentes.png) |
+| ![Login v0.4.0](login/v0.4.0.png) | ![Cadastro v0.4.0](cadastro/v0.4.0.png) | ![Senhas diferentes](cadastro/v0.4.0-senhas-diferentes.png) |
 
 ### Recuperação de senha
 
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
-| ![Esqueceu a senha](v0.4.0-esqueceu-senha.png) | ![Digite o código](v0.4.0-codigo.png) | ![Criar nova senha](v0.4.0-nova-senha.png) | ![Senha alterada](v0.4.0-senha-alterada.png) |
+| ![Esqueceu a senha](esqueceu-senha/v0.4.0.png) | ![Digite o código](codigo/v0.4.0.png) | ![Criar nova senha](nova-senha/v0.4.0.png) | ![Senha alterada](senha-alterada/v0.4.0.png) |
 
 ## Como utilizar
 
-Registre cores, tipografia, botões e estados visuais. Identifique tela e versão em cada arquivo.
+Salve cada print na pasta da tela, com o nome da versão do sistema (`v0.5.0.png`). Para um estado da tela, como erro ou sucesso, acrescente o nome do estado (`v0.5.0-erro.png`).
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../../README.md)

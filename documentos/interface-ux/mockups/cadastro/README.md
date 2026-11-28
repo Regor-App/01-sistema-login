@@ -1,0 +1,29 @@
+# cadastro
+
+Prints da tela **Criar conta** tirados do app, da versão mais antiga para a mais nova.
+
+| Arquivo | Como a tela está | Versão do sistema |
+| --- | --- | --- |
+| [`v0.0.0.png`](v0.0.0.png) | Cadastro (igual na v0.1.0) | v0.0.0 e v0.1.0 |
+| [`v0.2.0-sucesso.png`](v0.2.0-sucesso.png) | Cadastro com conta criada | v0.2.0 |
+| [`v0.2.0-email-repetido.png`](v0.2.0-email-repetido.png) | Cadastro com e-mail já usado | v0.2.0 |
+| [`v0.3.0.png`](v0.3.0.png) | Cadastro | v0.3.0 |
+| [`v0.3.0-senhas-diferentes.png`](v0.3.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.3.0 |
+| [`v0.4.0.png`](v0.4.0.png) | Cadastro | v0.4.0 |
+| [`v0.4.0-senhas-diferentes.png`](v0.4.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.4.0 |
+
+| v0.0.0 | v0.2.0-sucesso | v0.2.0-email-repetido |
+| --- | --- | --- |
+| ![Cadastro (igual na v0.1.0)](v0.0.0.png) | ![Cadastro com conta criada](v0.2.0-sucesso.png) | ![Cadastro com e-mail já usado](v0.2.0-email-repetido.png) |
+
+| v0.3.0 | v0.3.0-senhas-diferentes | v0.4.0 |
+| --- | --- | --- |
+| ![Cadastro](v0.3.0.png) | ![Cadastro com senhas diferentes](v0.3.0-senhas-diferentes.png) | ![Cadastro](v0.4.0.png) |
+
+| v0.4.0-senhas-diferentes |
+| --- |
+| ![Cadastro com senhas diferentes](v0.4.0-senhas-diferentes.png) |
+
+A explicação de cada versão está no [README de `mockups`](../README.md).
+
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)

@@ -1,0 +1,29 @@
+# login
+
+Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nova.
+
+| Arquivo | Como a tela está | Versão do sistema |
+| --- | --- | --- |
+| [`v0.0.0.png`](v0.0.0.png) | Login | v0.0.0 |
+| [`v0.1.0-campos-vazios.png`](v0.1.0-campos-vazios.png) | Login com campo vazio | v0.1.0 |
+| [`v0.1.0-erro.png`](v0.1.0-erro.png) | Login com dados errados | v0.1.0 |
+| [`v0.1.0-sucesso.png`](v0.1.0-sucesso.png) | Login com `root` / `toor` | v0.1.0 |
+| [`v0.2.0-conta-nova.png`](v0.2.0-conta-nova.png) | Login com a conta criada | v0.2.0 |
+| [`v0.3.0.png`](v0.3.0.png) | Login | v0.3.0 |
+| [`v0.4.0.png`](v0.4.0.png) | Login | v0.4.0 |
+
+| v0.0.0 | v0.1.0-campos-vazios | v0.1.0-erro |
+| --- | --- | --- |
+| ![Login](v0.0.0.png) | ![Login com campo vazio](v0.1.0-campos-vazios.png) | ![Login com dados errados](v0.1.0-erro.png) |
+
+| v0.1.0-sucesso | v0.2.0-conta-nova | v0.3.0 |
+| --- | --- | --- |
+| ![Login com root / toor](v0.1.0-sucesso.png) | ![Login com a conta criada](v0.2.0-conta-nova.png) | ![Login](v0.3.0.png) |
+
+| v0.4.0 |
+| --- |
+| ![Login](v0.4.0.png) |
+
+A explicação de cada versão está no [README de `mockups`](../README.md).
+
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)

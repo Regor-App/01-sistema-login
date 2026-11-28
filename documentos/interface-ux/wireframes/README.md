@@ -70,7 +70,7 @@ O mesmo layout do design v2, com as cores do Regor (fundo claro, botão e links 
 | --- | --- | --- |
 | ![Digite o código](codigo/design-v3.jpg) | ![Criar nova senha](nova-senha/design-v3.jpg) | ![Senha alterada](senha-alterada/design-v3.jpg) |
 
-Mais telas tiradas do app, com mensagens de erro, estão em [`mockups/`](../mockups/README.md) (`v0.0.0-*.png` a `v0.2.0-*.png` para o design v0, `v0.3.0-*.png` para o design v2 e `v0.4.0-*.png` para o design v3).
+Mais telas tiradas do app, com mensagens de erro, estão em [`mockups/`](../mockups/README.md) (uma pasta por tela: `v0.0.0*.png` a `v0.2.0*.png` para o design v0, `v0.3.0*.png` para o design v2 e `v0.4.0*.png` para o design v3).
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
