@@ -7,10 +7,10 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | Pasta | Tela | Versões |
 | --- | --- | --- |
 | [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1 |
 | [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0 |
 | [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0 |
-| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1 |
 | [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0 |
 
 ## Todas as imagens
@@ -46,6 +46,8 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`codigo/v0.5.0.png`](codigo/v0.5.0.png) | Digite o código (passo 2) | v0.5.0 |
 | [`nova-senha/v0.5.0.png`](nova-senha/v0.5.0.png) | Criar nova senha (passo 3) | v0.5.0 |
 | [`senha-alterada/v0.5.0.png`](senha-alterada/v0.5.0.png) | Senha alterada | v0.5.0 |
+| [`cadastro/v0.5.1-senha-curta.png`](cadastro/v0.5.1-senha-curta.png) | Cadastro com senha curta | v0.5.1 |
+| [`nova-senha/v0.5.1-senha-curta.png`](nova-senha/v0.5.1-senha-curta.png) | Nova senha curta (passo 3) | v0.5.1 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -116,6 +118,14 @@ O app passou a usar o design v4: verde-petróleo e coral, logo "regor." no canto
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
 | ![Esqueceu a senha](esqueceu-senha/v0.5.0.png) | ![Digite o código](codigo/v0.5.0.png) | ![Criar nova senha](nova-senha/v0.5.0.png) | ![Senha alterada](senha-alterada/v0.5.0.png) |
+
+## Novidades da v0.5.1: validações
+
+O visual é o mesmo da v0.5.0. O cadastro e a nova senha passaram a conferir os campos: nome de usuário de 3 a 32 letras, números, ponto ou `_`, e-mail com `@` e ponto, data de nascimento entre 1900 e hoje e senha com pelo menos 8 caracteres. Embaixo da senha aparece a dica "Mínimo de 8 caracteres.".
+
+| Cadastro com senha curta | Nova senha curta |
+| --- | --- |
+| ![Cadastro com senha curta](cadastro/v0.5.1-senha-curta.png) | ![Nova senha curta](nova-senha/v0.5.1-senha-curta.png) |
 
 ## Como utilizar
 

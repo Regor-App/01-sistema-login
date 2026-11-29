@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.5.0 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
+**Status:** v0.5.1 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -70,6 +70,11 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - `Usuario` com nome completo, nome de usuário, e-mail, data de nascimento e senha (sem `id`: o `id` fica só no servidor)
 - Login pelo **e-mail** ou pelo **nome de usuário**; o cadastro não deixa repetir nenhum dos dois
 
+### O que entrou na v0.5.1
+- Classe `Validacao`, com as regras dos campos num lugar só
+- Cadastro confere o nome de usuário (3 a 32 letras, números, ponto ou `_`, sem espaços), o e-mail (com `@` e ponto) e a data de nascimento (entre 1900 e hoje)
+- Senha com pelo menos 8 caracteres no cadastro e na nova senha, com a dica "Mínimo de 8 caracteres."
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -101,7 +106,7 @@ Ao iniciar a aplicação, o usuário encontra a tela de login.
 - Entram as contas criadas na tela de cadastro e a conta de demonstração:
   - **Usuário:** `root`
   - **Senha:** `toor`
-- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, data inválida, senhas diferentes, nome de usuário já usado e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres, senhas diferentes, nome de usuário já usado e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
 - O link **Esqueceu a senha?** abre a recuperação de senha. O app sorteia um código de 6 dígitos. Como o app ainda não manda e-mail, o código aparece na própria tela. Depois do código certo, a pessoa escolhe a nova senha.
 - As contas ficam guardadas na memória: ao fechar o app, as contas criadas somem.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
@@ -135,14 +140,15 @@ Entre os arquivos atuais estão:
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
 - `model/RepositorioUsuarios.java`: lista de contas, com cadastro e conferência do login
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
+- `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha e data de nascimento)
 - `module-info.java`: módulo `com.sistemalogin`
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arquivos `login.fxml` e `cadastro.fxml` são de uma versão anterior e não são usados pelo código atual.
 
-## Documentação da versão atual (v0.5.0)
+## Documentação da versão atual (v0.5.1)
 
-- [Diagrama de classes v0.5.0](documentos/uml/diagrama-classes/v0.5.0.md)
-- [Fluxograma de navegação v0.5.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.0.md)
+- [Diagrama de classes v0.5.1](documentos/uml/diagrama-classes/v0.5.1.md)
+- [Fluxograma de navegação v0.5.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.1.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
