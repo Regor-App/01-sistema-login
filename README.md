@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.4.0 - Em desenvolvimento · **Design:** v3 (cores do Regor)
+**Status:** v0.5.0 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -62,6 +62,14 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Imagem do Regor na metade direita (`src/main/resources/com/sistemalogin/imagens/perfil-regor.jpg`), sem esticar quando a janela muda de tamanho
 - As duas metades da tela ficam sempre com 50% da largura
 
+### O que entrou na v0.5.0
+- Visual do **design v4**: verde-petróleo e coral, logo "regor." no canto e uma ilustração diferente em cada tela (no lugar da foto do Regor)
+- Olho para mostrar e esconder a senha (classe `CampoSenha`)
+- Código de recuperação em 6 quadrados (classe `CampoCodigo`) e barra com os 3 passos da recuperação
+- Cadastro com **nome de usuário** e **data de nascimento**, iguais às colunas `username` e `birth_date` do banco do servidor
+- `Usuario` com nome completo, nome de usuário, e-mail, data de nascimento e senha (sem `id`: o `id` fica só no servidor)
+- Login pelo **e-mail** ou pelo **nome de usuário**; o cadastro não deixa repetir nenhum dos dois
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -72,10 +80,10 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v1 | Rascunho a lápis (notebook) | v0.3.0 | [`*/design-v1.jpg`](documentos/interface-ux/wireframes/README.md) | — |
 | v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.3.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v4 | Proposta: verde-petróleo e coral, ilustrações, olho na senha (ainda não está no app) | — | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | — |
+| v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v5 | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel (ainda não está no app) | — | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | — |
 
-Os designs v4 e v5 são propostas: o app continua com o design v3 até um deles ser passado para o código.
+O design v4 entrou no app na v0.5.0. O design v5 (azul) continua como proposta.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
@@ -89,10 +97,11 @@ Ao iniciar a aplicação, o usuário encontra a tela de login.
 
 - Campos vazios exibem uma mensagem de validação.
 - Credenciais inválidas exibem **Usuário ou senha incorretos**.
+- Dá para entrar com o e-mail ou com o nome de usuário. O olho no campo de senha mostra o que foi digitado.
 - Entram as contas criadas na tela de cadastro e a conta de demonstração:
   - **Usuário:** `root`
   - **Senha:** `toor`
-- O link **Cadastre-se** abre a tela de cadastro. Campos vazios, senhas diferentes nos campos **Senha** e **Confirmar senha** e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, data inválida, senhas diferentes, nome de usuário já usado e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
 - O link **Esqueceu a senha?** abre a recuperação de senha. O app sorteia um código de 6 dígitos. Como o app ainda não manda e-mail, o código aparece na própria tela. Depois do código certo, a pessoa escolhe a nova senha.
 - As contas ficam guardadas na memória: ao fechar o app, as contas criadas somem.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
@@ -121,19 +130,19 @@ Entre os arquivos atuais estão:
 - `controller/TelaLogin.java`: tela de login e validação do acesso
 - `controller/TelaCadastro.java`: tela de cadastro
 - `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
-- `model/Usuario.java`: dados de uma conta (nome, e-mail e senha)
+- `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
+- `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
+- `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
 - `model/RepositorioUsuarios.java`: lista de contas, com cadastro e conferência do login
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
 - `module-info.java`: módulo `com.sistemalogin`
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arquivos `login.fxml` e `cadastro.fxml` são de uma versão anterior e não são usados pelo código atual.
 
-## Documentação da versão atual (v0.4.0)
+## Documentação da versão atual (v0.5.0)
 
-As classes e a navegação são as mesmas da v0.3.0; a v0.4.0 mudou só o visual.
-
-- [Diagrama de classes v0.3.0](documentos/uml/diagrama-classes/v0.3.0.md) (vale para a v0.4.0)
-- [Fluxograma de navegação v0.3.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.3.0.md) (vale para a v0.4.0)
+- [Diagrama de classes v0.5.0](documentos/uml/diagrama-classes/v0.5.0.md)
+- [Fluxograma de navegação v0.5.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.0.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 

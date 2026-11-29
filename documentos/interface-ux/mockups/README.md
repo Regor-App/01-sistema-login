@@ -6,12 +6,12 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 
 | Pasta | Tela | Versões |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0 |
-| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0 |
-| [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0 |
-| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0 |
-| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0 |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0 |
+| [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0 |
+| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0 |
 
 ## Todas as imagens
 
@@ -39,6 +39,13 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`codigo/v0.4.0.png`](codigo/v0.4.0.png) | Digite o código (passo 2) | v0.4.0 |
 | [`nova-senha/v0.4.0.png`](nova-senha/v0.4.0.png) | Criar nova senha (passo 3) | v0.4.0 |
 | [`senha-alterada/v0.4.0.png`](senha-alterada/v0.4.0.png) | Senha alterada | v0.4.0 |
+| [`login/v0.5.0.png`](login/v0.5.0.png) | Login com e-mail ou nome de usuário | v0.5.0 |
+| [`cadastro/v0.5.0.png`](cadastro/v0.5.0.png) | Cadastro com nome de usuário e data de nascimento | v0.5.0 |
+| [`cadastro/v0.5.0-senhas-diferentes.png`](cadastro/v0.5.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.5.0 |
+| [`esqueceu-senha/v0.5.0.png`](esqueceu-senha/v0.5.0.png) | Esqueceu a senha (passo 1) | v0.5.0 |
+| [`codigo/v0.5.0.png`](codigo/v0.5.0.png) | Digite o código (passo 2) | v0.5.0 |
+| [`nova-senha/v0.5.0.png`](nova-senha/v0.5.0.png) | Criar nova senha (passo 3) | v0.5.0 |
+| [`senha-alterada/v0.5.0.png`](senha-alterada/v0.5.0.png) | Senha alterada | v0.5.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -95,6 +102,20 @@ O layout das telas é o mesmo da v0.3.0 (design v2). Mudaram as cores: fundo cla
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
 | ![Esqueceu a senha](esqueceu-senha/v0.4.0.png) | ![Digite o código](codigo/v0.4.0.png) | ![Criar nova senha](nova-senha/v0.4.0.png) | ![Senha alterada](senha-alterada/v0.4.0.png) |
+
+## Novidades da v0.5.0: design v4 (verde-petróleo e coral)
+
+O app passou a usar o design v4: verde-petróleo e coral, logo "regor." no canto, uma ilustração diferente em cada tela, olho para mostrar a senha, barra com os 3 passos da recuperação e código em 6 quadrados. O login aceita e-mail ou nome de usuário, e o cadastro ganhou nome de usuário e data de nascimento.
+
+| Login | Cadastro | Senhas diferentes |
+| --- | --- | --- |
+| ![Login v0.5.0](login/v0.5.0.png) | ![Cadastro v0.5.0](cadastro/v0.5.0.png) | ![Senhas diferentes](cadastro/v0.5.0-senhas-diferentes.png) |
+
+### Recuperação de senha
+
+| 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
+| --- | --- | --- | --- |
+| ![Esqueceu a senha](esqueceu-senha/v0.5.0.png) | ![Digite o código](codigo/v0.5.0.png) | ![Criar nova senha](nova-senha/v0.5.0.png) | ![Senha alterada](senha-alterada/v0.5.0.png) |
 
 ## Como utilizar
 

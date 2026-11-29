@@ -8,8 +8,8 @@ Esta pasta contém o código-fonte do módulo de login.
 - `main/java/com/sistemalogin/`: `LoginApp`, que inicia a aplicação, monta a página em duas metades e troca as telas, e `Launcher`, que chama o `LoginApp`.
 - `main/java/com/sistemalogin/controller/`: a classe abstrata `Tela` e as telas que herdam dela: `TelaLogin`, `TelaCadastro`, `TelaEsqueciSenha`, `TelaCodigo`, `TelaNovaSenha` e `TelaSenhaAlterada`.
 - `main/java/com/sistemalogin/model/`: `Usuario`, com os dados de uma conta, `RepositorioUsuarios`, que guarda a lista de contas, e `RecuperacaoSenha`, que guarda o código de recuperação.
-- `main/resources/com/sistemalogin/css/login.css`: visual das telas (rascunho do design da v0.3.0, com as cores do Regor desde a v0.4.0).
-- `main/resources/com/sistemalogin/imagens/`: imagens usadas pelas telas (a imagem do lado direito).
+- `main/resources/com/sistemalogin/css/login.css`: visual das telas (design v4 desde a v0.5.0).
+- `main/resources/com/sistemalogin/imagens/`: ilustrações da metade direita, uma por tela (`ilustracao-*.png`).
 - `main/resources/com/sistemalogin/view/`: arquivos FXML de uma versão anterior. Não são usados por este código.
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 

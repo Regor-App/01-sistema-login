@@ -23,7 +23,7 @@ Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `desig
 | **v1** | Rascunho a lápis, formato notebook | v0.3.0 |
 | **v2** | Preto, branco e cinza, como ficou no app | v0.3.0 |
 | **v3** | Cores do Regor e imagem na metade direita | v0.4.0 |
-| **v4** | Proposta: verde-petróleo e coral, ilustrações, olho na senha (ainda não está no app) | — (proposta) |
+| **v4** | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 |
 | **v5** | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel (ainda não está no app) | — (proposta) |
 
 Os próximos designs serão `design-v6.png`, `design-v7.png`... dentro da pasta de cada tela, até chegar ao design final.
@@ -76,7 +76,7 @@ O mesmo layout do design v2, com as cores do Regor (fundo claro, botão e links 
 
 ## Design v4
 
-Proposta de design novo, feita depois da v0.4.0. **Ainda não está no app**: o app continua com o design v3. As cores mudam para verde-petróleo (`#12353A`) e coral (`#C2412D`), com a fonte Plus Jakarta Sans e o logo "regor." no canto. A foto do Regor dá lugar a uma ilustração diferente em cada tela. Entram ideias novas: olho para mostrar a senha, barra com os 3 passos da recuperação de senha, código em 6 quadrados e barra de força da nova senha.
+Design que entrou no app na **v0.5.0**. No app, o cadastro também pede nome de usuário e data de nascimento, que não aparecem nestas imagens. As cores mudam para verde-petróleo (`#12353A`) e coral (`#C2412D`), com a fonte Plus Jakarta Sans e o logo "regor." no canto. A foto do Regor dá lugar a uma ilustração diferente em cada tela. Entram ideias novas: olho para mostrar a senha, barra com os 3 passos da recuperação de senha, código em 6 quadrados e barra de força da nova senha.
 
 | Entrar | Criar conta | Esqueceu a senha? |
 | --- | --- | --- |
