@@ -2,6 +2,7 @@ package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
 import com.sistemalogin.model.RecuperacaoSenha;
+import com.sistemalogin.model.Validacao;
 
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -42,6 +43,8 @@ public class TelaNovaSenha extends Tela {
 
             if (senha.isEmpty() || confirmar.isEmpty()) {
                 mensagem.setText("Preencha todos os campos.");
+            } else if (!Validacao.senhaValida(senha)) {
+                mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
             } else {
@@ -58,6 +61,7 @@ public class TelaNovaSenha extends Tela {
 
         VBox formulario = new VBox(14,
                 criarGrupo("Nova senha", campoSenha),
+                criarDica("Mínimo de " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres."),
                 criarGrupo("Confirmar nova senha", campoConfirmar),
                 btnAlterar,
                 mensagem);

@@ -182,6 +182,11 @@
     -fx-text-fill: #56696B;
 }
 
+.dica {
+    -fx-font-size: 12px;
+    -fx-text-fill: #56696B;
+}
+
 .mensagem {
     -fx-font-size: 13px;
     -fx-text-fill: #56696B;

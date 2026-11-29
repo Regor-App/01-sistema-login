@@ -2,6 +2,7 @@ package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
 import com.sistemalogin.model.Usuario;
+import com.sistemalogin.model.Validacao;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -70,8 +71,16 @@ public class TelaCadastro extends Tela {
 
             LocalDate dataNascimento = lerData(textoData);
 
-            if (dataNascimento == null) {
+            if (!Validacao.usernameValido(username)) {
+                mensagem.setText("Nome de usuário inválido: use de 3 a 32 letras, números, ponto ou _, sem espaços.");
+            } else if (!Validacao.emailValido(email)) {
+                mensagem.setText("E-mail inválido.");
+            } else if (dataNascimento == null) {
                 mensagem.setText("Data de nascimento inválida. Use dd/mm/aaaa.");
+            } else if (!Validacao.dataNascimentoValida(dataNascimento)) {
+                mensagem.setText("A data de nascimento não pode ser no futuro nem antes de 1900.");
+            } else if (!Validacao.senhaValida(senha)) {
+                mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
             } else if (app.getRepositorio().buscarPorUsername(username) != null) {
@@ -106,6 +115,7 @@ public class TelaCadastro extends Tela {
                 criarLinhaDupla(
                         criarGrupo("Senha", campoSenha),
                         criarGrupo("Confirmar senha", campoConfirmar)),
+                criarDica("Mínimo de " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres."),
                 btnSalvar,
                 mensagem);
 

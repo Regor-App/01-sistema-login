@@ -45,6 +45,13 @@ public abstract class Tela {
         return subtitulo;
     }
 
+    protected Label criarDica(String texto) {
+        Label dica = new Label(texto);
+        dica.getStyleClass().add("dica");
+        dica.setWrapText(true);
+        return dica;
+    }
+
     protected Label criarMensagem() {
         Label mensagem = new Label();
         mensagem.getStyleClass().add("mensagem");
