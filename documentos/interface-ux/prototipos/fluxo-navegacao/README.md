@@ -8,6 +8,7 @@ Um fluxograma da navegação entre as telas para cada versão do sistema, em Mer
 | [`v0.1.0.md`](v0.1.0.md) | Fluxo entre as telas de login e cadastro na versão v0.1.0, com as mensagens do login. |
 | [`v0.2.0.md`](v0.2.0.md) | Fluxo da versão v0.2.0, com o cadastro que guarda a conta. |
 | [`v0.3.0.md`](v0.3.0.md) | Fluxo da versão v0.3.0, com Confirmar senha e a recuperação de senha. Vale também para a v0.4.0, que tem as mesmas telas e os mesmos caminhos. |
+| [`v0.5.0.md`](v0.5.0.md) | Fluxo da versão v0.5.0: login por e-mail ou nome de usuário e cadastro com nome de usuário e data de nascimento. |
 
 Para uma versão nova, crie `v0.X.0.md` nesta pasta.
 
