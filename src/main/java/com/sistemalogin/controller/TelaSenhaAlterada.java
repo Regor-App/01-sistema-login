@@ -5,11 +5,9 @@ import com.sistemalogin.LoginApp;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-/**
- * Última tela da recuperação de senha: avisa que deu certo.
- */
 public class TelaSenhaAlterada extends Tela {
 
     public TelaSenhaAlterada(LoginApp app) {
@@ -17,17 +15,24 @@ public class TelaSenhaAlterada extends Tela {
     }
 
     @Override
+    public String getIlustracao() {
+        return "senha-alterada";
+    }
+
+    @Override
     public Parent getLayout() {
+        StackPane icone = criarIconeConcluido();
+
         Label etapa = new Label("Concluído");
         etapa.getStyleClass().add("etapa");
 
         Label titulo = criarTitulo("Senha alterada!");
-        Label subtitulo = criarSubtitulo("Sua senha foi atualizada. Use a nova senha para entrar no regor.");
+        Label subtitulo = criarSubtitulo("Sua senha foi atualizada. Use a nova senha para entrar no Regor.");
 
         Button btnIrLogin = criarBotaoPrincipal("Ir para o login");
         btnIrLogin.setOnAction(e -> app.mostrarTelaLogin());
 
-        VBox cabecalho = new VBox(6, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(10, icone, etapa, titulo, subtitulo);
         VBox formulario = new VBox(14, btnIrLogin);
 
         return criarColuna(cabecalho, formulario);

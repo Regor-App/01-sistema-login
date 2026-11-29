@@ -11,9 +11,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/**
- * Passo 1 da recuperação de senha: a pessoa informa o e-mail da conta.
- */
 public class TelaEsqueciSenha extends Tela {
 
     public TelaEsqueciSenha(LoginApp app) {
@@ -21,9 +18,13 @@ public class TelaEsqueciSenha extends Tela {
     }
 
     @Override
+    public String getIlustracao() {
+        return "esqueceu-senha";
+    }
+
+    @Override
     public Parent getLayout() {
-        Label etapa = new Label("01/03");
-        etapa.getStyleClass().add("etapa");
+        HBox etapa = criarEtapa(1);
 
         Label titulo = criarTitulo("Esqueceu a senha?");
         Label subtitulo = criarSubtitulo("Informe seu e-mail para receber um código de recuperação.");
@@ -43,7 +44,6 @@ public class TelaEsqueciSenha extends Tela {
             } else if (usuario == null) {
                 mensagem.setText("Não existe conta com este e-mail.");
             } else {
-                // Cria a recuperação (com o código sorteado) e vai para o passo 2
                 app.mostrarTelaCodigo(new RecuperacaoSenha(usuario));
             }
         });
@@ -52,7 +52,7 @@ public class TelaEsqueciSenha extends Tela {
         btnVoltar.setOnAction(e -> app.mostrarTelaLogin());
         HBox linhaLogin = criarLinhaLink("Lembrou a senha?", btnVoltar);
 
-        VBox cabecalho = new VBox(6, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 criarGrupo("E-mail", campoEmail),

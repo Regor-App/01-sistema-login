@@ -1,33 +1,43 @@
 package com.sistemalogin.model;
 
-/**
- * Representa uma conta do sistema.
- */
+import java.time.LocalDate;
+
 public class Usuario {
 
-    private String nome;
+    private String nomeCompleto;
+    private String username;
     private String email;
+    private LocalDate dataNascimento;
     private String senha;
 
-    public Usuario(String nome, String email, String senha) {
-        this.nome = nome;
+    public Usuario(String nomeCompleto, String username, String email, LocalDate dataNascimento, String senha) {
+        this.nomeCompleto = nomeCompleto;
+        this.username = username;
         this.email = email;
+        this.dataNascimento = dataNascimento;
         this.senha = senha;
     }
 
-    public String getNome() {
-        return nome;
+    public String getNomeCompleto() {
+        return nomeCompleto;
+    }
+
+    public String getUsername() {
+        return username;
     }
 
     public String getEmail() {
         return email;
     }
 
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
+    }
+
     public String getSenha() {
         return senha;
     }
 
-    // Usado na recuperação de senha, para trocar a senha antiga pela nova
     public void setSenha(String senha) {
         this.senha = senha;
     }

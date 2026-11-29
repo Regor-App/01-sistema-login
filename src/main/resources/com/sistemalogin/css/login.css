@@ -1,79 +1,159 @@
-/*
- * Visual das telas de login e cadastro.
- *
- * v0.3.0: rascunho do design, feito do zero, para notebook.
- * v0.4.0: cores do Regor e a imagem do lado direito.
- */
-
-/* PÁGINA: duas metades, formulário à esquerda e imagem à direita */
-
 .pagina {
-    -fx-background-color: #FAF7F5;
-    -fx-font-family: "Arial";
+    -fx-background-color: #FFFFFF;
+    -fx-font-family: "Segoe UI";
 }
 
 .lado-formulario {
-    -fx-padding: 40px;
-    -fx-background-color: #FAF7F5;
+    -fx-padding: 36px 64px 36px 64px;
+    -fx-background-color: #FFFFFF;
 }
 
 .lado-imagem {
-    -fx-background-color: #FBEAE6;
-    /* cover: a imagem cobre a metade toda sem esticar (corta as sobras) */
-    -fx-background-image: url("../imagens/perfil-regor.jpg");
+    -fx-background-color: #12353A;
     -fx-background-size: cover;
     -fx-background-position: center;
     -fx-background-repeat: no-repeat;
 }
 
-/* TÍTULO */
+.ilustracao-login {
+    -fx-background-image: url("../imagens/ilustracao-login.png");
+}
+
+.ilustracao-cadastro {
+    -fx-background-image: url("../imagens/ilustracao-cadastro.png");
+}
+
+.ilustracao-esqueceu-senha {
+    -fx-background-image: url("../imagens/ilustracao-esqueceu-senha.png");
+}
+
+.ilustracao-codigo {
+    -fx-background-image: url("../imagens/ilustracao-codigo.png");
+}
+
+.ilustracao-nova-senha {
+    -fx-background-image: url("../imagens/ilustracao-nova-senha.png");
+}
+
+.ilustracao-senha-alterada {
+    -fx-background-image: url("../imagens/ilustracao-senha-alterada.png");
+}
+
+.logo-circulo-escuro {
+    -fx-fill: #12353A;
+}
+
+.logo-circulo-claro {
+    -fx-fill: #C2412D;
+    -fx-opacity: 0.9;
+}
+
+.logo-texto {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12353A;
+}
+
+.logo-ponto {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C2412D;
+}
 
 .titulo {
     -fx-font-size: 36px;
     -fx-font-weight: bold;
-    -fx-text-fill: #2B2120;
+    -fx-text-fill: #12353A;
 }
 
 .subtitulo {
-    -fx-font-size: 14px;
-    -fx-text-fill: #7D7877;
+    -fx-font-size: 15px;
+    -fx-text-fill: #56696B;
 }
-
-/* RÓTULO EM CIMA DO CAMPO */
 
 .label-campo {
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-text-fill: #2B2120;
+    -fx-text-fill: #12353A;
 }
 
-/* CAMPOS */
-
 .campo {
-    -fx-pref-height: 40px;
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #DFD9D7;
-    -fx-border-width: 1px;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 0 10 0 10;
+    -fx-pref-height: 44px;
+    -fx-background-color: #F7FAF9;
+    -fx-border-color: #CFDCDA;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 0 14 0 14;
     -fx-font-size: 14px;
-    -fx-text-fill: #2B2120;
-    -fx-prompt-text-fill: #A6A1A0;
+    -fx-text-fill: #12353A;
+    -fx-prompt-text-fill: #7A8A8C;
 }
 
 .campo:focused {
-    -fx-border-color: #C83E37;
-    -fx-border-width: 2px;
+    -fx-border-color: #12353A;
+    -fx-background-color: #FFFFFF;
 }
 
-/* BOTÃO PRINCIPAL (Entrar, Cadastrar, Enviar código...) */
+.campo-senha .campo {
+    -fx-padding: 0 48 0 14;
+}
+
+.botao-olho {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.icone-linha {
+    -fx-fill: transparent;
+    -fx-stroke: #56696B;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.botao-olho:hover .icone-linha {
+    -fx-stroke: #12353A;
+}
+
+.date-picker.campo {
+    -fx-padding: 0;
+}
+
+.date-picker.campo > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0 14 0 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #12353A;
+    -fx-prompt-text-fill: #7A8A8C;
+}
+
+.date-picker.campo > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 14 0 6;
+}
+
+.date-picker.campo > .arrow-button > .arrow {
+    -fx-background-color: #56696B;
+}
+
+.campo-digito {
+    -fx-pref-height: 56px;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
 
 .botao-principal {
-    -fx-pref-height: 42px;
+    -fx-pref-height: 50px;
     -fx-max-width: infinity;
-    -fx-background-color: #C83E37;
-    -fx-background-radius: 4px;
+    -fx-background-color: #C2412D;
+    -fx-background-radius: 12px;
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
@@ -81,48 +161,76 @@
 }
 
 .botao-principal:hover {
-    -fx-background-color: #A9322C;
+    -fx-background-color: #A8332D;
 }
-
-/* LINK (Cadastre-se, Entrar, Esqueceu a senha?) */
 
 .botao-link {
     -fx-background-color: transparent;
     -fx-padding: 0;
-    -fx-text-fill: #C83E37;
-    -fx-font-size: 13px;
+    -fx-text-fill: #B23A27;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-underline: true;
     -fx-cursor: hand;
 }
 
-.texto-link {
-    -fx-font-size: 13px;
-    -fx-text-fill: #7D7877;
+.botao-link:hover {
+    -fx-underline: true;
 }
 
-/* MENSAGEM DE RESULTADO */
+.texto-link {
+    -fx-font-size: 14px;
+    -fx-text-fill: #56696B;
+}
 
 .mensagem {
     -fx-font-size: 13px;
-    -fx-text-fill: #7D7877;
+    -fx-text-fill: #56696B;
 }
-
-/* ETAPA DA RECUPERAÇÃO DE SENHA (01/03, 02/03...) */
 
 .etapa {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #A6A1A0;
+    -fx-text-fill: #56696B;
 }
 
-/* AVISO EM CAIXA CINZA (código de recuperação) */
+.barra-etapa,
+.barra-etapa-ativa {
+    -fx-pref-width: 36px;
+    -fx-pref-height: 6px;
+    -fx-background-radius: 3px;
+    -fx-background-color: #DAE7E4;
+}
+
+.barra-etapa-ativa {
+    -fx-background-color: #C2412D;
+}
 
 .aviso {
-    -fx-background-color: #FBEAE6;
-    -fx-border-color: #E8A89A;
-    -fx-background-radius: 4px;
-    -fx-padding: 10px;
+    -fx-background-color: #FDF1EB;
+    -fx-border-color: #F3CDBB;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 12px 14px 12px 14px;
     -fx-font-size: 13px;
-    -fx-text-fill: #2B2120;
+    -fx-text-fill: #12353A;
+}
+
+.circulo-concluido {
+    -fx-min-width: 72px;
+    -fx-min-height: 72px;
+    -fx-pref-width: 72px;
+    -fx-pref-height: 72px;
+    -fx-background-color: #E3F0ED;
+    -fx-background-radius: 36px;
+}
+
+.icone-certo {
+    -fx-fill: transparent;
+    -fx-stroke: #12353A;
+    -fx-stroke-width: 2.6;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 1.5;
+    -fx-scale-y: 1.5;
 }

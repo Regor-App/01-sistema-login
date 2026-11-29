@@ -6,13 +6,9 @@ import com.sistemalogin.model.RecuperacaoSenha;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
-/**
- * Passo 2 da recuperação de senha: a pessoa digita o código de 6 dígitos.
- */
 public class TelaCodigo extends Tela {
 
     private RecuperacaoSenha recuperacao;
@@ -23,29 +19,31 @@ public class TelaCodigo extends Tela {
     }
 
     @Override
+    public String getIlustracao() {
+        return "codigo";
+    }
+
+    @Override
     public Parent getLayout() {
-        Label etapa = new Label("02/03");
-        etapa.getStyleClass().add("etapa");
+        HBox etapa = criarEtapa(2);
 
         String email = recuperacao.getUsuario().getEmail();
         Label titulo = criarTitulo("Digite o código");
         Label subtitulo = criarSubtitulo("Digite o código de 6 dígitos da conta " + email + ".");
 
-        // O app ainda não manda e-mail, então o código aparece aqui
         Label aviso = new Label("Por enquanto o app não manda e-mail. Seu código é "
                 + recuperacao.getCodigo() + ".");
         aviso.getStyleClass().add("aviso");
         aviso.setWrapText(true);
         aviso.setMaxWidth(Double.MAX_VALUE);
 
-        TextField campoCodigo = new TextField();
-        campoCodigo.setPromptText("000000");
+        CampoCodigo campoCodigo = new CampoCodigo();
 
         Label mensagem = criarMensagem();
 
         Button btnVerificar = criarBotaoPrincipal("Verificar código");
         btnVerificar.setOnAction(e -> {
-            String digitado = campoCodigo.getText().trim();
+            String digitado = campoCodigo.getText();
 
             if (digitado.isEmpty()) {
                 mensagem.setText("Digite o código.");
@@ -56,13 +54,12 @@ public class TelaCodigo extends Tela {
             }
         });
 
-        // Sorteia um código novo para a mesma conta
         Button btnReenviar = criarLink("Reenviar código");
         btnReenviar.setOnAction(e ->
                 app.mostrarTelaCodigo(new RecuperacaoSenha(recuperacao.getUsuario())));
         HBox linhaReenviar = criarLinhaLink("Não recebeu?", btnReenviar);
 
-        VBox cabecalho = new VBox(6, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 aviso,

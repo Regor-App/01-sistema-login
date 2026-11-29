@@ -1,5 +1,6 @@
 package com.sistemalogin;
 
+import com.sistemalogin.controller.Tela;
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaCodigo;
 import com.sistemalogin.controller.TelaEsqueciSenha;
@@ -10,22 +11,24 @@ import com.sistemalogin.model.RecuperacaoSenha;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
-import javafx.scene.Parent;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 public class LoginApp extends Application {
 
-    // Tamanho da janela (formato notebook), o mesmo para todas as telas
     private static final int LARGURA = 1100;
     private static final int ALTURA = 700;
 
     private Stage stage;
 
-    // Lista de contas, a mesma para todas as telas
     private RepositorioUsuarios repositorio = new RepositorioUsuarios();
 
     @Override
@@ -33,7 +36,6 @@ public class LoginApp extends Application {
         this.stage = primaryStage;
         this.stage.setTitle("Regor");
 
-        // Abre o sistema direto na tela de login
         mostrarTelaLogin();
         this.stage.show();
     }
@@ -43,47 +45,39 @@ public class LoginApp extends Application {
     }
 
     public void mostrarTelaLogin() {
-        TelaLogin telaLogin = new TelaLogin(this);
-        trocarTela(telaLogin.getLayout());
+        trocarTela(new TelaLogin(this));
     }
 
     public void mostrarTelaCadastro() {
-        TelaCadastro telaCadastro = new TelaCadastro(this);
-        trocarTela(telaCadastro.getLayout());
+        trocarTela(new TelaCadastro(this));
     }
 
-    // Recuperação de senha: esqueci a senha, código, nova senha e senha alterada
     public void mostrarTelaEsqueciSenha() {
-        TelaEsqueciSenha tela = new TelaEsqueciSenha(this);
-        trocarTela(tela.getLayout());
+        trocarTela(new TelaEsqueciSenha(this));
     }
 
     public void mostrarTelaCodigo(RecuperacaoSenha recuperacao) {
-        TelaCodigo tela = new TelaCodigo(this, recuperacao);
-        trocarTela(tela.getLayout());
+        trocarTela(new TelaCodigo(this, recuperacao));
     }
 
     public void mostrarTelaNovaSenha(RecuperacaoSenha recuperacao) {
-        TelaNovaSenha tela = new TelaNovaSenha(this, recuperacao);
-        trocarTela(tela.getLayout());
+        trocarTela(new TelaNovaSenha(this, recuperacao));
     }
 
     public void mostrarTelaSenhaAlterada() {
-        TelaSenhaAlterada tela = new TelaSenhaAlterada(this);
-        trocarTela(tela.getLayout());
+        trocarTela(new TelaSenhaAlterada(this));
     }
 
-    // Monta a página em duas metades e liga o arquivo login.css
-    private void trocarTela(Parent formulario) {
-        // Metade da esquerda: o formulário da tela, centralizado
-        StackPane ladoFormulario = new StackPane(formulario);
+    private void trocarTela(Tela tela) {
+        HBox logo = criarLogo();
+        StackPane.setAlignment(logo, Pos.TOP_LEFT);
+
+        StackPane ladoFormulario = new StackPane(tela.getLayout(), logo);
         ladoFormulario.getStyleClass().add("lado-formulario");
 
-        // Metade da direita: a imagem do Regor (fica no login.css, em .lado-imagem)
         StackPane ladoImagem = new StackPane();
-        ladoImagem.getStyleClass().add("lado-imagem");
+        ladoImagem.getStyleClass().addAll("lado-imagem", "ilustracao-" + tela.getIlustracao());
 
-        // Deixa as metades encolherem quando a janela fica pequena
         ladoFormulario.setMinWidth(0);
         ladoImagem.setMinWidth(0);
 
@@ -95,13 +89,32 @@ public class LoginApp extends Application {
 
         Scene scene = new Scene(pagina, LARGURA, ALTURA);
 
-        // Faz cada metade ocupar sempre 50% da largura atual (janela normal ou full screen)
         ladoFormulario.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
         ladoImagem.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
 
         String css = getClass().getResource("css/login.css").toExternalForm();
         scene.getStylesheets().add(css);
         stage.setScene(scene);
+    }
+
+    private HBox criarLogo() {
+        Circle esquerda = new Circle(11, 15, 9);
+        esquerda.getStyleClass().add("logo-circulo-escuro");
+        Circle direita = new Circle(19, 15, 9);
+        direita.getStyleClass().add("logo-circulo-claro");
+
+        Label nome = new Label("regor");
+        nome.getStyleClass().add("logo-texto");
+        Label ponto = new Label(".");
+        ponto.getStyleClass().add("logo-ponto");
+
+        HBox palavra = new HBox(nome, ponto);
+        HBox logo = new HBox(10, new Group(esquerda, direita), palavra);
+        logo.setAlignment(Pos.CENTER_LEFT);
+        logo.setMaxSize(HBox.USE_PREF_SIZE, HBox.USE_PREF_SIZE);
+        logo.setMouseTransparent(true);
+        StackPane.setMargin(logo, new Insets(0));
+        return logo;
     }
 
     public static void main(String[] args) {

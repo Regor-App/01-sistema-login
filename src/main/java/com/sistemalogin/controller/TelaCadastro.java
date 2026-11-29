@@ -3,18 +3,32 @@ package com.sistemalogin.controller;
 import com.sistemalogin.LoginApp;
 import com.sistemalogin.model.Usuario;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.util.StringConverter;
 
 public class TelaCadastro extends Tela {
 
+    private static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+
     public TelaCadastro(LoginApp app) {
-        super(app); // guarda o app na classe Tela
+        super(app);
+    }
+
+    @Override
+    public String getIlustracao() {
+        return "cadastro";
     }
 
     @Override
@@ -25,37 +39,55 @@ public class TelaCadastro extends Tela {
         TextField campoNome = new TextField();
         campoNome.setPromptText("Seu nome");
 
+        TextField campoUsername = new TextField();
+        campoUsername.setPromptText("seu_usuario");
+
         TextField campoEmail = new TextField();
         campoEmail.setPromptText("voce@exemplo.com");
 
-        PasswordField campoSenha = new PasswordField();
-        campoSenha.setPromptText("Crie uma senha");
+        DatePicker campoData = criarCampoData();
 
-        PasswordField campoConfirmar = new PasswordField();
-        campoConfirmar.setPromptText("Digite a senha de novo");
+        CampoSenha campoSenha = new CampoSenha("Crie uma senha");
 
-        // Mostra o resultado do cadastro na tela
+        CampoSenha campoConfirmar = new CampoSenha("Digite de novo");
+
         Label mensagem = criarMensagem();
 
         Button btnSalvar = criarBotaoPrincipal("Cadastrar");
         btnSalvar.setOnAction(e -> {
             String nome = campoNome.getText().trim();
+            String username = campoUsername.getText().trim();
             String email = campoEmail.getText().trim();
+            String textoData = campoData.getEditor().getText().trim();
             String senha = campoSenha.getText();
             String confirmar = campoConfirmar.getText();
 
-            if (nome.isEmpty() || email.isEmpty() || senha.isEmpty() || confirmar.isEmpty()) {
+            if (nome.isEmpty() || username.isEmpty() || email.isEmpty() || textoData.isEmpty()
+                    || senha.isEmpty() || confirmar.isEmpty()) {
                 mensagem.setText("Preencha todos os campos.");
+                return;
+            }
+
+            LocalDate dataNascimento = lerData(textoData);
+
+            if (dataNascimento == null) {
+                mensagem.setText("Data de nascimento inválida. Use dd/mm/aaaa.");
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
-            } else if (app.getRepositorio().cadastrar(new Usuario(nome, email, senha))) {
+            } else if (app.getRepositorio().buscarPorUsername(username) != null) {
+                mensagem.setText("Este nome de usuário já está em uso.");
+            } else if (app.getRepositorio().buscarPorEmail(email) != null) {
+                mensagem.setText("Já existe uma conta com este e-mail.");
+            } else {
+                app.getRepositorio().cadastrar(new Usuario(nome, username, email, dataNascimento, senha));
                 mensagem.setText("Conta criada! Volte para o login.");
                 campoNome.clear();
+                campoUsername.clear();
                 campoEmail.clear();
+                campoData.setValue(null);
+                campoData.getEditor().clear();
                 campoSenha.clear();
                 campoConfirmar.clear();
-            } else {
-                mensagem.setText("Já existe uma conta com este e-mail.");
             }
         });
 
@@ -65,14 +97,46 @@ public class TelaCadastro extends Tela {
 
         VBox cabecalho = new VBox(6, titulo, subtitulo);
 
-        VBox formulario = new VBox(14,
+        VBox formulario = new VBox(12,
                 criarGrupo("Nome completo", campoNome),
+                criarLinhaDupla(
+                        criarGrupo("Nome de usuário", campoUsername),
+                        criarGrupo("Data de nascimento", campoData)),
                 criarGrupo("E-mail", campoEmail),
-                criarGrupo("Senha", campoSenha),
-                criarGrupo("Confirmar senha", campoConfirmar),
+                criarLinhaDupla(
+                        criarGrupo("Senha", campoSenha),
+                        criarGrupo("Confirmar senha", campoConfirmar)),
                 btnSalvar,
                 mensagem);
 
         return criarColuna(cabecalho, formulario, linhaLogin);
+    }
+
+    private DatePicker criarCampoData() {
+        DatePicker campo = new DatePicker();
+        campo.setPromptText("dd/mm/aaaa");
+        campo.setConverter(new StringConverter<LocalDate>() {
+            @Override
+            public String toString(LocalDate data) {
+                return data == null ? "" : FORMATO_DATA.format(data);
+            }
+
+            @Override
+            public LocalDate fromString(String texto) {
+                return lerData(texto);
+            }
+        });
+        return campo;
+    }
+
+    private LocalDate lerData(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(texto.trim(), FORMATO_DATA);
+        } catch (DateTimeParseException erro) {
+            return null;
+        }
     }
 }

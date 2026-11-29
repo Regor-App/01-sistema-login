@@ -3,39 +3,22 @@ package com.sistemalogin.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Guarda as contas cadastradas enquanto o app está aberto.
- *
- * As contas ficam numa lista na memória: ao fechar o app, elas somem.
- * O usuário root / toor é criado sempre que o app abre.
- */
 public class RepositorioUsuarios {
 
     private List<Usuario> usuarios = new ArrayList<>();
 
     public RepositorioUsuarios() {
-        // Usuário de demonstração, usado desde a v0.1.0
-        usuarios.add(new Usuario("Administrador", "root", "toor"));
+        usuarios.add(new Usuario("Administrador", "root", "root@regor.app", null, "toor"));
     }
 
-    /**
-     * Cadastra uma conta nova.
-     *
-     * @return true se cadastrou, false se o e-mail já existe
-     */
     public boolean cadastrar(Usuario novo) {
-        if (buscarPorEmail(novo.getEmail()) != null) {
+        if (buscarPorEmail(novo.getEmail()) != null || buscarPorUsername(novo.getUsername()) != null) {
             return false;
         }
         usuarios.add(novo);
         return true;
     }
 
-    /**
-     * Procura uma conta pelo e-mail, sem diferenciar maiúsculas e minúsculas.
-     *
-     * @return o usuário encontrado, ou null se não existir
-     */
     public Usuario buscarPorEmail(String email) {
         for (Usuario usuario : usuarios) {
             if (usuario.getEmail().equalsIgnoreCase(email)) {
@@ -45,13 +28,20 @@ public class RepositorioUsuarios {
         return null;
     }
 
-    /**
-     * Confere e-mail e senha.
-     *
-     * @return o usuário, se os dados estiverem certos, ou null se não estiverem
-     */
-    public Usuario autenticar(String email, String senha) {
-        Usuario usuario = buscarPorEmail(email);
+    public Usuario buscarPorUsername(String username) {
+        for (Usuario usuario : usuarios) {
+            if (usuario.getUsername().equalsIgnoreCase(username)) {
+                return usuario;
+            }
+        }
+        return null;
+    }
+
+    public Usuario autenticar(String login, String senha) {
+        Usuario usuario = buscarPorEmail(login);
+        if (usuario == null) {
+            usuario = buscarPorUsername(login);
+        }
 
         if (usuario != null && usuario.getSenha().equals(senha)) {
             return usuario;
