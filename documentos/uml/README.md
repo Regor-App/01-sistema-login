@@ -4,7 +4,7 @@ Diagramas de classes de cada versão do sistema. Os diagramas usam Mermaid e apa
 
 ## Conteúdo atual
 
-- [`diagrama-classes/`](diagrama-classes/README.md): diagramas de classes, um por versão do sistema (`v0.0.0.md` a `v0.5.1.md`). O da v0.3.0 vale também para a v0.4.0.
+- [`diagrama-classes/`](diagrama-classes/README.md): diagramas de classes, um por versão do sistema (`v0.0.0.md` a `v0.5.2.md`). O da v0.3.0 vale também para a v0.4.0.
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 ## Como utilizar
