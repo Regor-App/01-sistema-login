@@ -8,6 +8,7 @@ import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.controller.TelaNovaSenha;
 import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RecuperacaoSenha;
+import com.sistemalogin.model.RepositorioMemoria;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
@@ -29,7 +30,7 @@ public class LoginApp extends Application {
 
     private Stage stage;
 
-    private RepositorioUsuarios repositorio = new RepositorioUsuarios();
+    private RepositorioUsuarios repositorio = new RepositorioMemoria();
 
     @Override
     public void start(Stage primaryStage) {

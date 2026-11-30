@@ -30,8 +30,6 @@ public class TelaLogin extends Tela {
 
         Button btnEntrar = criarBotaoPrincipal("Entrar");
         btnEntrar.setOnAction(e -> {
-            System.out.println("Tentando logar com: " + campoLogin.getText());
-
             String login = campoLogin.getText().trim();
             String senha = campoSenha.getText();
 
