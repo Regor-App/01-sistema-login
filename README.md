@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.5.1 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
+**Status:** v0.5.2 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -75,6 +75,11 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Cadastro confere o nome de usuário (3 a 32 letras, números, ponto ou `_`, sem espaços), o e-mail (com `@` e ponto) e a data de nascimento (entre 1900 e hoje)
 - Senha com pelo menos 8 caracteres no cadastro e na nova senha, com a dica "Mínimo de 8 caracteres."
 
+### O que entrou na v0.5.2
+- `RepositorioUsuarios` virou **interface**, e a lista de contas na memória foi para a classe `RepositorioMemoria`. Assim, quando o servidor ficar pronto, basta trocar a classe que o `LoginApp` cria
+- Limpeza: saiu a mensagem de teste "Tentando logar com: ..." do console, os arquivos FXML antigos e a dependência `javafx.fxml`
+- O app funciona igual à v0.5.1
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -118,7 +123,7 @@ A autenticação atual é propositalmente simples: as contas ficam numa lista (`
 | Caminho | Finalidade |
 | --- | --- |
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
-| [`src/`](src/README.md) | Código-fonte Java, o CSS das telas e a imagem do lado direito. Os arquivos FXML em `resources` são de uma versão anterior. |
+| [`src/`](src/README.md) | Código-fonte Java, o CSS das telas e as ilustrações do lado direito. |
 | [`documentos/`](documentos/README.md) | Diagramas de classes, fluxogramas de navegação, desenhos do design e imagens das telas. |
 | [`recursos/`](recursos/README.md) | Logos do Regor e pasta para ícones. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
@@ -138,17 +143,18 @@ Entre os arquivos atuais estão:
 - `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
 - `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
-- `model/RepositorioUsuarios.java`: lista de contas, com cadastro e conferência do login
+- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, buscar e autenticar)
+- `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`)
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
 - `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha e data de nascimento)
 - `module-info.java`: módulo `com.sistemalogin`
 
-O arquivo `login.css` em `src/main/resources` define o visual das telas. Os arquivos `login.fxml` e `cadastro.fxml` são de uma versão anterior e não são usados pelo código atual.
+O arquivo `login.css` em `src/main/resources` define o visual das telas.
 
-## Documentação da versão atual (v0.5.1)
+## Documentação da versão atual (v0.5.2)
 
-- [Diagrama de classes v0.5.1](documentos/uml/diagrama-classes/v0.5.1.md)
-- [Fluxograma de navegação v0.5.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.1.md)
+- [Diagrama de classes v0.5.2](documentos/uml/diagrama-classes/v0.5.2.md)
+- [Fluxograma de navegação v0.5.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.1.md) (vale para a v0.5.2)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
