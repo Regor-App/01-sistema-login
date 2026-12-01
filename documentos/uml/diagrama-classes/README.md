@@ -11,6 +11,7 @@ Um diagrama de classes para cada versão do sistema, em Mermaid (aparece desenha
 | [`v0.5.0.md`](v0.5.0.md) | Diagrama de classes da versão v0.5.0: `Usuario` com nome de usuário e data de nascimento, e as classes novas `CampoSenha` e `CampoCodigo` do design v4. |
 | [`v0.5.1.md`](v0.5.1.md) | Diagrama de classes da versão v0.5.1, com a classe `Validacao`. |
 | [`v0.5.2.md`](v0.5.2.md) | Diagrama de classes da versão v0.5.2: `RepositorioUsuarios` vira interface e a lista na memória vai para `RepositorioMemoria`. |
+| [`v0.6.0.md`](v0.6.0.md) | Diagrama de classes da versão v0.6.0, com o design v5 (painel com os passos e link no canto). |
 
 Para uma versão nova, crie `v0.X.0.md` nesta pasta.
 
