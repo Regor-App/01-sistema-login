@@ -14,6 +14,8 @@ Prints da tela **Criar conta** tirados do app, da versão mais antiga para a mai
 | [`v0.5.0.png`](v0.5.0.png) | Cadastro com nome de usuário e data de nascimento | v0.5.0 |
 | [`v0.5.0-senhas-diferentes.png`](v0.5.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.5.0 |
 | [`v0.5.1-senha-curta.png`](v0.5.1-senha-curta.png) | Cadastro com senha curta | v0.5.1 |
+| [`v0.6.0.png`](v0.6.0.png) | Cadastro no design v5 | v0.6.0 |
+| [`v0.6.0-senhas-diferentes.png`](v0.6.0-senhas-diferentes.png) | Cadastro com senhas diferentes | v0.6.0 |
 
 | v0.0.0 | v0.2.0-sucesso | v0.2.0-email-repetido |
 | --- | --- | --- |
@@ -27,9 +29,9 @@ Prints da tela **Criar conta** tirados do app, da versão mais antiga para a mai
 | --- | --- | --- |
 | ![Cadastro com senhas diferentes](v0.4.0-senhas-diferentes.png) | ![Cadastro com nome de usuário e data de nascimento](v0.5.0.png) | ![Cadastro com senhas diferentes](v0.5.0-senhas-diferentes.png) |
 
-| v0.5.1-senha-curta |
-| --- |
-| ![Cadastro com senha curta](v0.5.1-senha-curta.png) |
+| v0.5.1-senha-curta | v0.6.0 | v0.6.0-senhas-diferentes |
+| --- | --- | --- |
+| ![Cadastro com senha curta](v0.5.1-senha-curta.png) | ![Cadastro no design v5](v0.6.0.png) | ![Cadastro com senhas diferentes](v0.6.0-senhas-diferentes.png) |
 
 A explicação de cada versão está no [README de `mockups`](../README.md).
 

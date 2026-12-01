@@ -24,7 +24,7 @@ Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `desig
 | **v2** | Preto, branco e cinza, como ficou no app | v0.3.0 |
 | **v3** | Cores do Regor e imagem na metade direita | v0.4.0 |
 | **v4** | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 |
-| **v5** | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel (ainda não está no app) | — (proposta) |
+| **v5** | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 |
 
 Os próximos designs serão `design-v6.png`, `design-v7.png`... dentro da pasta de cada tela, até chegar ao design final.
 
@@ -88,7 +88,7 @@ Design que entrou no app na **v0.5.0**. No app, o cadastro também pede nome de 
 
 ## Design v5
 
-Outra proposta, também feita depois da v0.4.0 e **ainda fora do app**. Muda a cor e o formato. As cores são azul-marinho (`#0F2A4A`) no texto e no painel da direita, azul (`#1D5FD1`) nos botões e links, e amarelo (`#F5B841`) só nos detalhes. O formato: os campos não têm caixa, só uma linha embaixo, com o nome em letras maiúsculas pequenas; os botões são bem arredondados e têm uma seta; o link de troca ("Cadastre-se", "Entrar", "Voltar para o login") fica no canto de cima; nas telas de recuperação, o painel da direita mostra os 3 passos em lista; o código fica em 6 dígitos grandes sobre uma linha; e a tela de senha alterada fica centralizada.
+Design que entrou no app na **v0.6.0**. No app, o cadastro também pede nome de usuário e data de nascimento, que não aparecem nestas imagens. Muda a cor e o formato. As cores são azul-marinho (`#0F2A4A`) no texto e no painel da direita, azul (`#1D5FD1`) nos botões e links, e amarelo (`#F5B841`) só nos detalhes. O formato: os campos não têm caixa, só uma linha embaixo, com o nome em letras maiúsculas pequenas; os botões são bem arredondados e têm uma seta; o link de troca ("Cadastre-se", "Entrar", "Voltar para o login") fica no canto de cima; nas telas de recuperação, o painel da direita mostra os 3 passos em lista; o código fica em 6 dígitos grandes sobre uma linha; e a tela de senha alterada fica centralizada.
 
 | Entrar | Criar conta | Esqueceu a senha? |
 | --- | --- | --- |

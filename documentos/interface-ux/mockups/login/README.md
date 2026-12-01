@@ -12,6 +12,7 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | [`v0.3.0.png`](v0.3.0.png) | Login | v0.3.0 |
 | [`v0.4.0.png`](v0.4.0.png) | Login | v0.4.0 |
 | [`v0.5.0.png`](v0.5.0.png) | Login com e-mail ou nome de usuário | v0.5.0 |
+| [`v0.6.0.png`](v0.6.0.png) | Login no design v5 | v0.6.0 |
 
 | v0.0.0 | v0.1.0-campos-vazios | v0.1.0-erro |
 | --- | --- | --- |
@@ -21,9 +22,9 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | --- | --- | --- |
 | ![Login com root / toor](v0.1.0-sucesso.png) | ![Login com a conta criada](v0.2.0-conta-nova.png) | ![Login](v0.3.0.png) |
 
-| v0.4.0 | v0.5.0 |
-| --- | --- |
-| ![Login](v0.4.0.png) | ![Login com e-mail ou nome de usuário](v0.5.0.png) |
+| v0.4.0 | v0.5.0 | v0.6.0 |
+| --- | --- | --- |
+| ![Login](v0.4.0.png) | ![Login com e-mail ou nome de usuário](v0.5.0.png) | ![Login no design v5](v0.6.0.png) |
 
 A explicação de cada versão está no [README de `mockups`](../README.md).
 

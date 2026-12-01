@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
 
-**Status:** v0.5.2 - Em desenvolvimento · **Design:** v4 (verde-petróleo e coral)
+**Status:** v0.6.0 - Em desenvolvimento · **Design:** v5 (azul)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -80,6 +80,13 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Limpeza: saiu a mensagem de teste "Tentando logar com: ..." do console, os arquivos FXML antigos e a dependência `javafx.fxml`
 - O app funciona igual à v0.5.1
 
+### O que entrou na v0.6.0
+- Visual do **design v5** (azul): azul-marinho e azul, campos só com uma linha embaixo, botões arredondados com seta
+- Link de troca de tela no canto de cima: **Cadastre-se**, **Entrar** e **Voltar para o login**
+- Painel azul do lado direito com o logo "regor." e, na recuperação de senha, os 3 passos (o atual em amarelo, os feitos com ✓)
+- A tela do código ganhou **Voltar para o login**, e o **Reenviar código** fica ao lado do botão
+- A janela fica dividida em 60% para o formulário e 40% para o painel
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -91,9 +98,9 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.3.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v5 | Proposta em azul, com formato novo: campos só com uma linha, botões arredondados e passos da recuperação no painel (ainda não está no app) | — | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | — |
+| v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/README.md) |
 
-O design v4 entrou no app na v0.5.0. O design v5 (azul) continua como proposta.
+O design v4 entrou no app na v0.5.0 e o design v5 (azul), na v0.6.0. O próximo, o design v6, será o design final.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
@@ -151,10 +158,10 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas.
 
-## Documentação da versão atual (v0.5.2)
+## Documentação da versão atual (v0.6.0)
 
-- [Diagrama de classes v0.5.2](documentos/uml/diagrama-classes/v0.5.2.md)
-- [Fluxograma de navegação v0.5.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.5.1.md) (vale para a v0.5.2)
+- [Diagrama de classes v0.6.0](documentos/uml/diagrama-classes/v0.6.0.md)
+- [Fluxograma de navegação v0.6.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.6.0.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
