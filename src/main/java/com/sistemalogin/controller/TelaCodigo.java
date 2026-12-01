@@ -6,7 +6,9 @@ import com.sistemalogin.model.RecuperacaoSenha;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 public class TelaCodigo extends Tela {
@@ -19,13 +21,18 @@ public class TelaCodigo extends Tela {
     }
 
     @Override
+    public int getPassoDoPainel() {
+        return 2;
+    }
+
+    @Override
     public String getIlustracao() {
         return "codigo";
     }
 
     @Override
     public Parent getLayout() {
-        HBox etapa = criarEtapa(2);
+        Label etapa = criarEtapa(2);
 
         String email = recuperacao.getUsuario().getEmail();
         Label titulo = criarTitulo("Digite o código");
@@ -57,16 +64,18 @@ public class TelaCodigo extends Tela {
         Button btnReenviar = criarLink("Reenviar código");
         btnReenviar.setOnAction(e ->
                 app.mostrarTelaCodigo(new RecuperacaoSenha(recuperacao.getUsuario())));
-        HBox linhaReenviar = criarLinhaLink("Não recebeu?", btnReenviar);
+        HBox linhaBotoes = new HBox(20, btnVerificar, btnReenviar);
+        linhaBotoes.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(btnVerificar, Priority.ALWAYS);
 
         VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 aviso,
                 criarGrupo("Código de verificação", campoCodigo),
-                btnVerificar,
+                linhaBotoes,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, linhaReenviar);
+        return criarColuna(cabecalho, formulario, criarLinkVoltar());
     }
 }

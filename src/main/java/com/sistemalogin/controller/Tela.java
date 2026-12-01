@@ -3,8 +3,10 @@ package com.sistemalogin.controller;
 import com.sistemalogin.LoginApp;
 
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -16,7 +18,7 @@ import javafx.scene.shape.SVGPath;
 
 public abstract class Tela {
 
-    private static final double LARGURA_FORMULARIO = 400;
+    private static final double LARGURA_FORMULARIO = 420;
     private static final int TOTAL_DE_PASSOS = 3;
 
     protected LoginApp app;
@@ -29,6 +31,10 @@ public abstract class Tela {
 
     public String getIlustracao() {
         return "login";
+    }
+
+    public int getPassoDoPainel() {
+        return 0;
     }
 
     protected Label criarTitulo(String texto) {
@@ -60,18 +66,18 @@ public abstract class Tela {
     }
 
     protected VBox criarGrupo(String nome, Region campo) {
-        Label rotulo = new Label(nome);
+        Label rotulo = new Label(nome.toUpperCase());
         rotulo.getStyleClass().add("label-campo");
         if (campo instanceof Control) {
             campo.getStyleClass().add("campo");
         }
         campo.setMinWidth(0);
         campo.setMaxWidth(Double.MAX_VALUE);
-        return new VBox(6, rotulo, campo);
+        return new VBox(4, rotulo, campo);
     }
 
     protected HBox criarLinhaDupla(VBox grupoEsquerda, VBox grupoDireita) {
-        HBox linha = new HBox(12, grupoEsquerda, grupoDireita);
+        HBox linha = new HBox(28, grupoEsquerda, grupoDireita);
         HBox.setHgrow(grupoEsquerda, Priority.ALWAYS);
         HBox.setHgrow(grupoDireita, Priority.ALWAYS);
         grupoEsquerda.setPrefWidth(0);
@@ -79,19 +85,9 @@ public abstract class Tela {
         return linha;
     }
 
-    protected HBox criarEtapa(int passo) {
-        HBox barras = new HBox(6);
-        for (int i = 1; i <= TOTAL_DE_PASSOS; i++) {
-            Region barra = new Region();
-            barra.getStyleClass().add(i <= passo ? "barra-etapa-ativa" : "barra-etapa");
-            barras.getChildren().add(barra);
-        }
-
-        Label numero = new Label(String.format("%02d/%02d", passo, TOTAL_DE_PASSOS));
-        numero.getStyleClass().add("etapa");
-
-        HBox etapa = new HBox(12, barras, numero);
-        etapa.setAlignment(Pos.CENTER_LEFT);
+    protected Label criarEtapa(int passo) {
+        Label etapa = new Label("PASSO " + passo + " DE " + TOTAL_DE_PASSOS);
+        etapa.getStyleClass().add("etapa");
         return etapa;
     }
 
@@ -100,7 +96,11 @@ public abstract class Tela {
         certo.setContent("M5 12.5l4.5 4.5L19 7.5");
         certo.getStyleClass().add("icone-certo");
 
-        StackPane circulo = new StackPane(certo);
+        StackPane miolo = new StackPane(certo);
+        miolo.getStyleClass().add("circulo-concluido-miolo");
+        miolo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+
+        StackPane circulo = new StackPane(miolo);
         circulo.getStyleClass().add("circulo-concluido");
         circulo.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         return circulo;
@@ -109,12 +109,23 @@ public abstract class Tela {
     protected Button criarBotaoPrincipal(String texto) {
         Button botao = new Button(texto);
         botao.getStyleClass().add("botao-principal");
+        botao.setGraphic(criarSeta("M5 12h14M13 6l6 6-6 6"));
+        botao.setContentDisplay(ContentDisplay.RIGHT);
+        botao.setGraphicTextGap(10);
         return botao;
     }
 
     protected Button criarLink(String texto) {
         Button link = new Button(texto);
         link.getStyleClass().add("botao-link");
+        return link;
+    }
+
+    protected Button criarLinkVoltar() {
+        Button link = criarLink("Voltar para o login");
+        link.setGraphic(criarSeta("M19 12H5M11 6l-6 6 6 6"));
+        link.setGraphicTextGap(6);
+        link.setOnAction(e -> app.mostrarTelaLogin());
         return link;
     }
 
@@ -127,15 +138,34 @@ public abstract class Tela {
         return linha;
     }
 
-    protected VBox criarColuna(VBox cabecalho, VBox formulario) {
-        VBox coluna = new VBox(24, cabecalho, formulario);
+    protected VBox criarColunaSimples(VBox cabecalho, VBox formulario) {
+        VBox coluna = new VBox(28, cabecalho, formulario);
+        coluna.getStyleClass().add("coluna");
         coluna.setMaxSize(LARGURA_FORMULARIO, Region.USE_PREF_SIZE);
         return coluna;
     }
 
-    protected VBox criarColuna(VBox cabecalho, VBox formulario, HBox linhaDeBaixo) {
-        VBox coluna = criarColuna(cabecalho, formulario);
-        coluna.getChildren().add(linhaDeBaixo);
-        return coluna;
+    protected StackPane criarColuna(VBox cabecalho, VBox formulario) {
+        VBox coluna = criarColunaSimples(cabecalho, formulario);
+        StackPane pagina = new StackPane(coluna);
+        StackPane.setAlignment(coluna, Pos.CENTER_LEFT);
+        return pagina;
+    }
+
+    protected StackPane criarColuna(VBox cabecalho, VBox formulario, Node linkDoTopo) {
+        StackPane pagina = criarColuna(cabecalho, formulario);
+        if (linkDoTopo instanceof Region regiao) {
+            regiao.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        }
+        StackPane.setAlignment(linkDoTopo, Pos.TOP_RIGHT);
+        pagina.getChildren().add(linkDoTopo);
+        return pagina;
+    }
+
+    private SVGPath criarSeta(String caminho) {
+        SVGPath seta = new SVGPath();
+        seta.setContent(caminho);
+        seta.getStyleClass().add("icone-seta");
+        return seta;
     }
 }

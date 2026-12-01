@@ -8,7 +8,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class TelaEsqueciSenha extends Tela {
@@ -18,13 +17,18 @@ public class TelaEsqueciSenha extends Tela {
     }
 
     @Override
+    public int getPassoDoPainel() {
+        return 1;
+    }
+
+    @Override
     public String getIlustracao() {
         return "esqueceu-senha";
     }
 
     @Override
     public Parent getLayout() {
-        HBox etapa = criarEtapa(1);
+        Label etapa = criarEtapa(1);
 
         Label titulo = criarTitulo("Esqueceu a senha?");
         Label subtitulo = criarSubtitulo("Informe seu e-mail para receber um código de recuperação.");
@@ -48,9 +52,6 @@ public class TelaEsqueciSenha extends Tela {
             }
         });
 
-        Button btnVoltar = criarLink("Voltar para o login");
-        btnVoltar.setOnAction(e -> app.mostrarTelaLogin());
-        HBox linhaLogin = criarLinhaLink("Lembrou a senha?", btnVoltar);
 
         VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 
@@ -59,6 +60,6 @@ public class TelaEsqueciSenha extends Tela {
                 btnEnviar,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, linhaLogin);
+        return criarColuna(cabecalho, formulario, criarLinkVoltar());
     }
 }

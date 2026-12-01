@@ -12,21 +12,26 @@ import com.sistemalogin.model.RepositorioMemoria;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 
 public class LoginApp extends Application {
 
     private static final int LARGURA = 1100;
     private static final int ALTURA = 700;
+    private static final double PARTE_DO_FORMULARIO = 0.6;
+    private static final String[] PASSOS = {"Informar o e-mail", "Digitar o código", "Criar a nova senha"};
 
     private Stage stage;
 
@@ -70,13 +75,17 @@ public class LoginApp extends Application {
     }
 
     private void trocarTela(Tela tela) {
-        HBox logo = criarLogo();
-        StackPane.setAlignment(logo, Pos.TOP_LEFT);
-
-        StackPane ladoFormulario = new StackPane(tela.getLayout(), logo);
+        StackPane ladoFormulario = new StackPane(tela.getLayout());
         ladoFormulario.getStyleClass().add("lado-formulario");
 
-        StackPane ladoImagem = new StackPane();
+        Region espaco = new Region();
+        VBox.setVgrow(espaco, Priority.ALWAYS);
+        VBox conteudoDoPainel = new VBox(criarLogo(), espaco);
+        if (tela.getPassoDoPainel() > 0) {
+            conteudoDoPainel.getChildren().add(criarPassos(tela.getPassoDoPainel()));
+        }
+
+        StackPane ladoImagem = new StackPane(conteudoDoPainel);
         ladoImagem.getStyleClass().addAll("lado-imagem", "ilustracao-" + tela.getIlustracao());
 
         ladoFormulario.setMinWidth(0);
@@ -90,8 +99,8 @@ public class LoginApp extends Application {
 
         Scene scene = new Scene(pagina, LARGURA, ALTURA);
 
-        ladoFormulario.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
-        ladoImagem.prefWidthProperty().bind(scene.widthProperty().divide(2.0));
+        ladoFormulario.prefWidthProperty().bind(scene.widthProperty().multiply(PARTE_DO_FORMULARIO));
+        ladoImagem.prefWidthProperty().bind(scene.widthProperty().multiply(1 - PARTE_DO_FORMULARIO));
 
         String css = getClass().getResource("css/login.css").toExternalForm();
         scene.getStylesheets().add(css);
@@ -100,9 +109,9 @@ public class LoginApp extends Application {
 
     private HBox criarLogo() {
         Circle esquerda = new Circle(11, 15, 9);
-        esquerda.getStyleClass().add("logo-circulo-escuro");
+        esquerda.getStyleClass().add("logo-circulo-claro");
         Circle direita = new Circle(19, 15, 9);
-        direita.getStyleClass().add("logo-circulo-claro");
+        direita.getStyleClass().add("logo-circulo-azul");
 
         Label nome = new Label("regor");
         nome.getStyleClass().add("logo-texto");
@@ -112,10 +121,36 @@ public class LoginApp extends Application {
         HBox palavra = new HBox(nome, ponto);
         HBox logo = new HBox(10, new Group(esquerda, direita), palavra);
         logo.setAlignment(Pos.CENTER_LEFT);
-        logo.setMaxSize(HBox.USE_PREF_SIZE, HBox.USE_PREF_SIZE);
-        logo.setMouseTransparent(true);
-        StackPane.setMargin(logo, new Insets(0));
         return logo;
+    }
+
+    private VBox criarPassos(int passoAtual) {
+        VBox passos = new VBox(14);
+        passos.getStyleClass().add("passos");
+        for (int i = 1; i <= PASSOS.length; i++) {
+            Label nome = new Label(PASSOS[i - 1]);
+            Node bolinha;
+            if (i < passoAtual) {
+                SVGPath certo = new SVGPath();
+                certo.setContent("M5 12.5l4.5 4.5L19 7.5");
+                certo.getStyleClass().add("passo-certo");
+                bolinha = new StackPane(certo);
+                bolinha.getStyleClass().add("passo-feito");
+                nome.getStyleClass().add("passo-texto-feito");
+            } else if (i == passoAtual) {
+                bolinha = new StackPane(new Label(String.valueOf(i)));
+                bolinha.getStyleClass().add("passo-atual");
+                nome.getStyleClass().add("passo-texto-atual");
+            } else {
+                bolinha = new StackPane(new Label(String.valueOf(i)));
+                bolinha.getStyleClass().add("passo-proximo");
+                nome.getStyleClass().add("passo-texto-proximo");
+            }
+            HBox linha = new HBox(12, bolinha, nome);
+            linha.setAlignment(Pos.CENTER_LEFT);
+            passos.getChildren().add(linha);
+        }
+        return passos;
     }
 
     public static void main(String[] args) {

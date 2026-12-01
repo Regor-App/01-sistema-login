@@ -7,7 +7,6 @@ import com.sistemalogin.model.Validacao;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class TelaNovaSenha extends Tela {
@@ -20,13 +19,18 @@ public class TelaNovaSenha extends Tela {
     }
 
     @Override
+    public int getPassoDoPainel() {
+        return 3;
+    }
+
+    @Override
     public String getIlustracao() {
         return "nova-senha";
     }
 
     @Override
     public Parent getLayout() {
-        HBox etapa = criarEtapa(3);
+        Label etapa = criarEtapa(3);
 
         Label titulo = criarTitulo("Criar nova senha");
         Label subtitulo = criarSubtitulo("Escolha uma senha que você ainda não usou aqui.");
@@ -53,9 +57,6 @@ public class TelaNovaSenha extends Tela {
             }
         });
 
-        Button btnVoltar = criarLink("Voltar para o login");
-        btnVoltar.setOnAction(e -> app.mostrarTelaLogin());
-        HBox linhaLogin = criarLinhaLink("Lembrou a senha?", btnVoltar);
 
         VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 
@@ -66,6 +67,6 @@ public class TelaNovaSenha extends Tela {
                 btnAlterar,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, linhaLogin);
+        return criarColuna(cabecalho, formulario, criarLinkVoltar());
     }
 }
