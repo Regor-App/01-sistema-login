@@ -185,7 +185,7 @@ O arquivo `login.css` em `src/main/resources` define o visual das telas.
 ## Documentação da versão atual (v0.7.1)
 
 - [Diagrama de classes v0.7.1](documentos/uml/diagrama-classes/v0.7.1.md)
-- [Fluxograma de navegação v0.7.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.0.md) (vale para a v0.7.1)
+- [Fluxograma de navegação v0.7.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.1.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
