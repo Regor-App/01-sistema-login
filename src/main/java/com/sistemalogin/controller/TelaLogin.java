@@ -1,6 +1,7 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.ErroServidorException;
 
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
@@ -21,8 +22,8 @@ public class TelaLogin extends Tela {
         Label titulo = criarTitulo("Entrar");
         Label subtitulo = criarSubtitulo("Que bom ver você de novo.");
 
-        TextField campoLogin = new TextField();
-        campoLogin.setPromptText("voce@exemplo.com ou seu_usuario");
+        TextField campoUsername = new TextField();
+        campoUsername.setPromptText("seu_usuario");
 
         CampoSenha campoSenha = new CampoSenha("Digite sua senha");
 
@@ -30,15 +31,22 @@ public class TelaLogin extends Tela {
 
         Button btnEntrar = criarBotaoPrincipal("Entrar");
         btnEntrar.setOnAction(e -> {
-            String login = campoLogin.getText().trim();
+            String username = campoUsername.getText().trim();
             String senha = campoSenha.getText();
 
-            if (login.isEmpty() || senha.isEmpty()) {
+            if (username.isEmpty() || senha.isEmpty()) {
                 mensagem.setText("Preencha todos os campos.");
-            } else if (app.getRepositorio().autenticar(login, senha) != null) {
-                mensagem.setText("Login realizado com sucesso!");
-            } else {
-                mensagem.setText("Usuário ou senha incorretos.");
+                return;
+            }
+
+            try {
+                if (app.getRepositorio().autenticar(username, senha) != null) {
+                    mensagem.setText("Login realizado com sucesso!");
+                } else {
+                    mensagem.setText("Usuário ou senha incorretos.");
+                }
+            } catch (ErroServidorException erro) {
+                mensagem.setText(erro.getMessage());
             }
         });
 
@@ -54,7 +62,7 @@ public class TelaLogin extends Tela {
         VBox cabecalho = new VBox(6, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
-                criarGrupo("E-mail ou nome de usuário", campoLogin),
+                criarGrupo("Nome de usuário", campoUsername),
                 criarGrupo("Senha", campoSenha),
                 linhaEsqueci,
                 btnEntrar,

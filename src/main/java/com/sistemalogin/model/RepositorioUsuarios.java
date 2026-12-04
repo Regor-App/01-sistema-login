@@ -2,11 +2,9 @@ package com.sistemalogin.model;
 
 public interface RepositorioUsuarios {
 
-    boolean cadastrar(Usuario novo);
+    ResultadoCadastro cadastrar(Usuario novo);
+
+    Usuario autenticar(String username, String senha);
 
     Usuario buscarPorEmail(String email);
-
-    Usuario buscarPorUsername(String username);
-
-    Usuario autenticar(String login, String senha);
 }

@@ -8,7 +8,7 @@ import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.controller.TelaNovaSenha;
 import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RecuperacaoSenha;
-import com.sistemalogin.model.RepositorioMemoria;
+import com.sistemalogin.model.RepositorioServidor;
 import com.sistemalogin.model.RepositorioUsuarios;
 
 import javafx.application.Application;
@@ -32,10 +32,11 @@ public class LoginApp extends Application {
     private static final int ALTURA = 700;
     private static final double PARTE_DO_FORMULARIO = 0.6;
     private static final String[] PASSOS = {"Informar o e-mail", "Digitar o código", "Criar a nova senha"};
+    private static final String ENDERECO_SERVIDOR = "http://127.0.0.1:8081/api/auth";
 
     private Stage stage;
 
-    private RepositorioUsuarios repositorio = new RepositorioMemoria();
+    private RepositorioUsuarios repositorio = new RepositorioServidor(ENDERECO_SERVIDOR);
 
     @Override
     public void start(Stage primaryStage) {

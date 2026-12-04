@@ -1,6 +1,8 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.ErroServidorException;
+import com.sistemalogin.model.ResultadoCadastro;
 import com.sistemalogin.model.Usuario;
 import com.sistemalogin.model.Validacao;
 
@@ -83,20 +85,28 @@ public class TelaCadastro extends Tela {
                 mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
-            } else if (app.getRepositorio().buscarPorUsername(username) != null) {
-                mensagem.setText("Este nome de usuário já está em uso.");
-            } else if (app.getRepositorio().buscarPorEmail(email) != null) {
-                mensagem.setText("Já existe uma conta com este e-mail.");
             } else {
-                app.getRepositorio().cadastrar(new Usuario(nome, username, email, dataNascimento, senha));
-                mensagem.setText("Conta criada! Volte para o login.");
-                campoNome.clear();
-                campoUsername.clear();
-                campoEmail.clear();
-                campoData.setValue(null);
-                campoData.getEditor().clear();
-                campoSenha.clear();
-                campoConfirmar.clear();
+                try {
+                    ResultadoCadastro resultado = app.getRepositorio()
+                            .cadastrar(new Usuario(nome, username, email, dataNascimento, senha));
+
+                    if (resultado == ResultadoCadastro.USERNAME_EM_USO) {
+                        mensagem.setText("Este nome de usuário já está em uso.");
+                    } else if (resultado == ResultadoCadastro.EMAIL_EM_USO) {
+                        mensagem.setText("Já existe uma conta com este e-mail.");
+                    } else {
+                        mensagem.setText("Conta criada! Volte para o login.");
+                        campoNome.clear();
+                        campoUsername.clear();
+                        campoEmail.clear();
+                        campoData.setValue(null);
+                        campoData.getEditor().clear();
+                        campoSenha.clear();
+                        campoConfirmar.clear();
+                    }
+                } catch (ErroServidorException erro) {
+                    mensagem.setText(erro.getMessage());
+                }
             }
         });
 

@@ -1,6 +1,7 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.ErroServidorException;
 import com.sistemalogin.model.RecuperacaoSenha;
 import com.sistemalogin.model.Usuario;
 
@@ -41,17 +42,23 @@ public class TelaEsqueciSenha extends Tela {
         Button btnEnviar = criarBotaoPrincipal("Enviar código");
         btnEnviar.setOnAction(e -> {
             String email = campoEmail.getText().trim();
-            Usuario usuario = app.getRepositorio().buscarPorEmail(email);
 
             if (email.isEmpty()) {
                 mensagem.setText("Preencha o e-mail.");
-            } else if (usuario == null) {
-                mensagem.setText("Não existe conta com este e-mail.");
-            } else {
-                app.mostrarTelaCodigo(new RecuperacaoSenha(usuario));
+                return;
+            }
+
+            try {
+                Usuario usuario = app.getRepositorio().buscarPorEmail(email);
+                if (usuario == null) {
+                    mensagem.setText("Não existe conta com este e-mail.");
+                } else {
+                    app.mostrarTelaCodigo(new RecuperacaoSenha(usuario));
+                }
+            } catch (ErroServidorException erro) {
+                mensagem.setText(erro.getMessage());
             }
         });
-
 
         VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
 

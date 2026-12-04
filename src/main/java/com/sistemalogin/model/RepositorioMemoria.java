@@ -12,12 +12,24 @@ public class RepositorioMemoria implements RepositorioUsuarios {
     }
 
     @Override
-    public boolean cadastrar(Usuario novo) {
-        if (buscarPorEmail(novo.getEmail()) != null || buscarPorUsername(novo.getUsername()) != null) {
-            return false;
+    public ResultadoCadastro cadastrar(Usuario novo) {
+        if (buscarPorUsername(novo.getUsername()) != null) {
+            return ResultadoCadastro.USERNAME_EM_USO;
+        }
+        if (buscarPorEmail(novo.getEmail()) != null) {
+            return ResultadoCadastro.EMAIL_EM_USO;
         }
         usuarios.add(novo);
-        return true;
+        return ResultadoCadastro.CRIADO;
+    }
+
+    @Override
+    public Usuario autenticar(String username, String senha) {
+        Usuario usuario = buscarPorUsername(username);
+        if (usuario != null && usuario.getSenha().equals(senha)) {
+            return usuario;
+        }
+        return null;
     }
 
     @Override
@@ -30,25 +42,11 @@ public class RepositorioMemoria implements RepositorioUsuarios {
         return null;
     }
 
-    @Override
     public Usuario buscarPorUsername(String username) {
         for (Usuario usuario : usuarios) {
             if (usuario.getUsername().equalsIgnoreCase(username)) {
                 return usuario;
             }
-        }
-        return null;
-    }
-
-    @Override
-    public Usuario autenticar(String login, String senha) {
-        Usuario usuario = buscarPorEmail(login);
-        if (usuario == null) {
-            usuario = buscarPorUsername(login);
-        }
-
-        if (usuario != null && usuario.getSenha().equals(senha)) {
-            return usuario;
         }
         return null;
     }
