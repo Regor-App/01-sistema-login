@@ -2,6 +2,7 @@ package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
 
+import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -9,12 +10,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
+import javafx.util.Duration;
 
 public abstract class Tela {
 
@@ -73,7 +76,9 @@ public abstract class Tela {
         }
         campo.setMinWidth(0);
         campo.setMaxWidth(Double.MAX_VALUE);
-        return new VBox(4, rotulo, campo);
+        VBox grupo = new VBox(4, rotulo, campo);
+        grupo.addEventFilter(KeyEvent.KEY_TYPED, e -> grupo.getStyleClass().remove("erro"));
+        return grupo;
     }
 
     protected HBox criarLinhaDupla(VBox grupoEsquerda, VBox grupoDireita) {
@@ -160,6 +165,21 @@ public abstract class Tela {
         StackPane.setAlignment(linkDoTopo, Pos.TOP_RIGHT);
         pagina.getChildren().add(linkDoTopo);
         return pagina;
+    }
+
+    protected void marcarErro(Node campo) {
+        Parent grupo = campo.getParent();
+        if (grupo != null && !grupo.getStyleClass().contains("erro")) {
+            grupo.getStyleClass().add("erro");
+        }
+
+        TranslateTransition tremida = new TranslateTransition(Duration.millis(50), campo);
+        tremida.setFromX(0);
+        tremida.setToX(8);
+        tremida.setCycleCount(6);
+        tremida.setAutoReverse(true);
+        tremida.setOnFinished(e -> campo.setTranslateX(0));
+        tremida.play();
     }
 
     private SVGPath criarSeta(String caminho) {

@@ -7,23 +7,15 @@ import com.sistemalogin.model.Usuario;
 import com.sistemalogin.model.Validacao;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.util.StringConverter;
 
 public class TelaCadastro extends Tela {
-
-    private static final DateTimeFormatter FORMATO_DATA =
-            DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public TelaCadastro(LoginApp app) {
         super(app);
@@ -48,7 +40,7 @@ public class TelaCadastro extends Tela {
         TextField campoEmail = new TextField();
         campoEmail.setPromptText("voce@exemplo.com");
 
-        DatePicker campoData = criarCampoData();
+        CampoData campoData = new CampoData();
 
         CampoSenha campoSenha = new CampoSenha("Crie uma senha");
 
@@ -61,7 +53,7 @@ public class TelaCadastro extends Tela {
             String nome = campoNome.getText().trim();
             String username = campoUsername.getText().trim();
             String email = campoEmail.getText().trim();
-            String textoData = campoData.getEditor().getText().trim();
+            String textoData = campoData.getTexto();
             String senha = campoSenha.getText();
             String confirmar = campoConfirmar.getText();
 
@@ -71,7 +63,7 @@ public class TelaCadastro extends Tela {
                 return;
             }
 
-            LocalDate dataNascimento = lerData(textoData);
+            LocalDate dataNascimento = campoData.getData();
 
             if (!Validacao.usernameValido(username)) {
                 mensagem.setText("Nome de usuário inválido: use de 3 a 32 letras, números, ponto ou _, sem espaços.");
@@ -83,8 +75,10 @@ public class TelaCadastro extends Tela {
                 mensagem.setText("A data de nascimento não pode ser no futuro nem antes de 1900.");
             } else if (!Validacao.senhaValida(senha)) {
                 mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
+                marcarErro(campoSenha);
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
+                marcarErro(campoConfirmar);
             } else {
                 try {
                     ResultadoCadastro resultado = app.getRepositorio()
@@ -99,8 +93,7 @@ public class TelaCadastro extends Tela {
                         campoNome.clear();
                         campoUsername.clear();
                         campoEmail.clear();
-                        campoData.setValue(null);
-                        campoData.getEditor().clear();
+                        campoData.limpar();
                         campoSenha.clear();
                         campoConfirmar.clear();
                     }
@@ -130,33 +123,5 @@ public class TelaCadastro extends Tela {
                 mensagem);
 
         return criarColuna(cabecalho, formulario, linhaLogin);
-    }
-
-    private DatePicker criarCampoData() {
-        DatePicker campo = new DatePicker();
-        campo.setPromptText("dd/mm/aaaa");
-        campo.setConverter(new StringConverter<LocalDate>() {
-            @Override
-            public String toString(LocalDate data) {
-                return data == null ? "" : FORMATO_DATA.format(data);
-            }
-
-            @Override
-            public LocalDate fromString(String texto) {
-                return lerData(texto);
-            }
-        });
-        return campo;
-    }
-
-    private LocalDate lerData(String texto) {
-        if (texto == null || texto.isBlank()) {
-            return null;
-        }
-        try {
-            return LocalDate.parse(texto.trim(), FORMATO_DATA);
-        } catch (DateTimeParseException erro) {
-            return null;
-        }
     }
 }

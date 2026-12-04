@@ -44,6 +44,7 @@ public class TelaLogin extends Tela {
                     mensagem.setText("Login realizado com sucesso!");
                 } else {
                     mensagem.setText("Usuário ou senha incorretos.");
+                    marcarErro(campoSenha);
                 }
             } catch (ErroServidorException erro) {
                 mensagem.setText(erro.getMessage());

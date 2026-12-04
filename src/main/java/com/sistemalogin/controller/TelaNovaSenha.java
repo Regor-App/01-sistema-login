@@ -49,8 +49,10 @@ public class TelaNovaSenha extends Tela {
                 mensagem.setText("Preencha todos os campos.");
             } else if (!Validacao.senhaValida(senha)) {
                 mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
+                marcarErro(campoSenha);
             } else if (!senha.equals(confirmar)) {
                 mensagem.setText("As senhas não são iguais.");
+                marcarErro(campoConfirmar);
             } else {
                 recuperacao.trocarSenha(senha);
                 app.mostrarTelaSenhaAlterada();

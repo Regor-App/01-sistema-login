@@ -160,6 +160,19 @@
     -fx-border-color: transparent transparent #1D5FD1 transparent;
 }
 
+.erro .label-campo {
+    -fx-text-fill: #D93A3A;
+}
+
+.erro .campo,
+.erro .campo:focused {
+    -fx-border-color: transparent transparent #D93A3A transparent;
+}
+
+.erro .icone-linha {
+    -fx-stroke: #D93A3A;
+}
+
 .campo-senha .campo {
     -fx-padding: 0 44 0 2;
 }
