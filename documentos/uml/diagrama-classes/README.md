@@ -13,6 +13,7 @@ Um diagrama de classes para cada versão do sistema, em Mermaid (aparece desenha
 | [`v0.5.2.md`](v0.5.2.md) | Diagrama de classes da versão v0.5.2: `RepositorioUsuarios` vira interface e a lista na memória vai para `RepositorioMemoria`. |
 | [`v0.6.0.md`](v0.6.0.md) | Diagrama de classes da versão v0.6.0, com o design v5 (painel com os passos e link no canto). |
 | [`v0.7.0.md`](v0.7.0.md) | Diagrama de classes da versão v0.7.0, com o `RepositorioServidor`, o enum `ResultadoCadastro` e a `ErroServidorException`. |
+| [`v0.7.1.md`](v0.7.1.md) | Diagrama de classes da versão v0.7.1, com o `CampoData` e o `marcarErro(...)`. |
 
 Para uma versão nova, crie `v0.X.0.md` nesta pasta.
 
