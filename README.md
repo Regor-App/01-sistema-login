@@ -2,9 +2,9 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, com as contas guardadas na memória.
+O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v0.6.0 - Em desenvolvimento · **Design:** v5 (azul)
+**Status:** v0.7.0 - Em desenvolvimento · **Design:** v5 (azul)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -87,6 +87,13 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - A tela do código ganhou **Voltar para o login**, e o **Reenviar código** fica ao lado do botão
 - A janela fica dividida em 60% para o formulário e 40% para o painel
 
+### O que entrou na v0.7.0
+- Login e cadastro pelo **servidor do Regor** (`regor_backend`, do projeto livre), com a classe nova `RepositorioServidor`, que manda JSON pelo `HttpClient` do Java para `POST /api/auth/login` e `POST /api/auth/register`
+- O login pede só o **nome de usuário**, porque a rota de login do servidor não aceita o e-mail
+- O token que o servidor devolve no login fica guardado no `RepositorioServidor`, para as próximas versões
+- Enum `ResultadoCadastro` (conta criada, nome de usuário já usado ou e-mail já usado) e exceção `ErroServidorException`
+- Mensagens novas: **Não foi possível conectar ao servidor.**, **O servidor teve um erro. Tente de novo mais tarde.** e, na recuperação de senha, **A recuperação de senha ainda não funciona pelo servidor.**
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -110,20 +117,28 @@ Este repositório reúne o módulo responsável pela entrada no sistema. Nesta e
 
 ## Funcionamento atual
 
-Ao iniciar a aplicação, o usuário encontra a tela de login.
+Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor (`regor_backend`, do projeto livre), no endereço `http://127.0.0.1:8081/api/auth`.
 
 - Campos vazios exibem uma mensagem de validação.
-- Credenciais inválidas exibem **Usuário ou senha incorretos**.
-- Dá para entrar com o e-mail ou com o nome de usuário. O olho no campo de senha mostra o que foi digitado.
-- Entram as contas criadas na tela de cadastro e a conta de demonstração:
-  - **Usuário:** `root`
-  - **Senha:** `toor`
-- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres, senhas diferentes, nome de usuário já usado e e-mail já cadastrado exibem mensagem; uma conta nova exibe **Conta criada! Volte para o login.**
-- O link **Esqueceu a senha?** abre a recuperação de senha. O app sorteia um código de 6 dígitos. Como o app ainda não manda e-mail, o código aparece na própria tela. Depois do código certo, a pessoa escolhe a nova senha.
-- As contas ficam guardadas na memória: ao fechar o app, as contas criadas somem.
+- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** e o app guarda o token que o servidor devolve.
+- Nome de usuário ou senha errados exibem **Usuário ou senha incorretos.** O olho no campo de senha mostra o que foi digitado.
+- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
+- Se o servidor estiver desligado, aparece **Não foi possível conectar ao servidor.** Se ele responder com erro (por exemplo, com o banco fora do ar), aparece **O servidor teve um erro. Tente de novo mais tarde.**
+- O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
-A autenticação atual é propositalmente simples: as contas ficam numa lista (`ArrayList`) e a senha é guardada sem criptografia, conforme o escopo desta versão acadêmica.
+O `RepositorioMemoria` continua no projeto: guarda as contas numa lista (`ArrayList`), com a senha sem criptografia, e já vem com `root` / `toor`. Ele serve para testar as telas sem servidor.
+
+### Situação do servidor
+
+A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_backend`, em `http://127.0.0.1:8081/api/auth`). Depois dela, o projeto livre foi refeito, e o servidor novo ainda não está pronto para o login deste app:
+
+- ainda não tem rota de login no servidor (o login é feito direto no Supabase, pelo e-mail);
+- a tabela de perfis ainda não tem nome de usuário nem data de nascimento;
+- o cadastro recebe só nome, e-mail e senha;
+- ainda não tem as rotas da recuperação de senha.
+
+Por isso, por enquanto, o login e o cadastro do app mostram **Não foi possível conectar ao servidor.** O `RepositorioServidor` vai ser adaptado ao servidor novo numa próxima versão.
 
 ## Estrutura
 
@@ -150,28 +165,35 @@ Entre os arquivos atuais estão:
 - `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
 - `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
-- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, buscar e autenticar)
-- `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`)
+- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar e buscar pelo e-mail)
+- `model/RepositorioServidor.java`: faz o login e o cadastro pelo servidor (implementa `RepositorioUsuarios`)
+- `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`), para testar sem servidor
+- `model/ResultadoCadastro.java`: enum com as respostas do cadastro
+- `model/ErroServidorException.java`: exceção usada quando o servidor não responde ou responde com erro
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
 - `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha e data de nascimento)
 - `module-info.java`: módulo `com.sistemalogin`
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas.
 
-## Documentação da versão atual (v0.6.0)
+## Documentação da versão atual (v0.7.0)
 
-- [Diagrama de classes v0.6.0](documentos/uml/diagrama-classes/v0.6.0.md)
-- [Fluxograma de navegação v0.6.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.6.0.md)
+- [Diagrama de classes v0.7.0](documentos/uml/diagrama-classes/v0.7.0.md)
+- [Fluxograma de navegação v0.7.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.0.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
 ## Como executar
 
-Requisito: **JDK 21** e Maven.
+Requisito: **JDK 21** e Maven (o IntelliJ já traz o Maven).
 
 ```bash
 mvn clean javafx:run
 ```
+
+No IntelliJ: aba **Maven** → **Plugins** → **javafx** → **javafx:run**.
+
+Para o login e o cadastro funcionarem, o servidor precisa estar ligado em `http://127.0.0.1:8081`. Veja a [situação do servidor](#situação-do-servidor).
 
 ## Fluxo de contribuição
 

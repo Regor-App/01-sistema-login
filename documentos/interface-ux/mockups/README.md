@@ -6,9 +6,9 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 
 | Pasta | Tela | Versões |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0 |
-| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0 |
 | [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
 | [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0 |
 | [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
@@ -55,6 +55,13 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`codigo/v0.6.0.png`](codigo/v0.6.0.png) | Digite o código (passo 2) | v0.6.0 |
 | [`nova-senha/v0.6.0.png`](nova-senha/v0.6.0.png) | Criar nova senha (passo 3) | v0.6.0 |
 | [`senha-alterada/v0.6.0.png`](senha-alterada/v0.6.0.png) | Senha alterada | v0.6.0 |
+| [`login/v0.7.0.png`](login/v0.7.0.png) | Login pelo nome de usuário | v0.7.0 |
+| [`login/v0.7.0-sucesso.png`](login/v0.7.0-sucesso.png) | Login aceito pelo servidor | v0.7.0 |
+| [`login/v0.7.0-sem-servidor.png`](login/v0.7.0-sem-servidor.png) | Login com o servidor desligado | v0.7.0 |
+| [`login/v0.7.0-erro-servidor.png`](login/v0.7.0-erro-servidor.png) | Login com o servidor respondendo erro | v0.7.0 |
+| [`cadastro/v0.7.0-conta-criada.png`](cadastro/v0.7.0-conta-criada.png) | Conta criada pelo servidor | v0.7.0 |
+| [`cadastro/v0.7.0-email-repetido.png`](cadastro/v0.7.0-email-repetido.png) | E-mail já usado, resposta do servidor | v0.7.0 |
+| [`esqueceu-senha/v0.7.0.png`](esqueceu-senha/v0.7.0.png) | Recuperação ainda sem servidor | v0.7.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -147,6 +154,22 @@ O app passou a usar o design v5: azul-marinho e azul, campos só com uma linha e
 | 1. Esqueceu a senha | 2. Digite o código | 3. Criar nova senha | Senha alterada |
 | --- | --- | --- | --- |
 | ![Esqueceu a senha](esqueceu-senha/v0.6.0.png) | ![Digite o código](codigo/v0.6.0.png) | ![Criar nova senha](nova-senha/v0.6.0.png) | ![Senha alterada](senha-alterada/v0.6.0.png) |
+
+## Novidades da v0.7.0: login e cadastro pelo servidor
+
+O visual continua o design v5. O que mudou é que o login e o cadastro passam pelo servidor do Regor. O login pede só o nome de usuário, e aparecem mensagens novas quando o servidor está desligado, quando responde com erro e na recuperação de senha, que ainda não tem rota no servidor. As imagens foram tiradas com um servidor de teste que responde igual às rotas de login e cadastro do `regor_backend`.
+
+| Login | Login aceito | Servidor desligado |
+| --- | --- | --- |
+| ![Login v0.7.0](login/v0.7.0.png) | ![Login aceito](login/v0.7.0-sucesso.png) | ![Servidor desligado](login/v0.7.0-sem-servidor.png) |
+
+| Servidor com erro | Conta criada | E-mail já usado |
+| --- | --- | --- |
+| ![Servidor com erro](login/v0.7.0-erro-servidor.png) | ![Conta criada](cadastro/v0.7.0-conta-criada.png) | ![E-mail já usado](cadastro/v0.7.0-email-repetido.png) |
+
+| Esqueceu a senha |
+| --- |
+| ![Recuperação ainda sem servidor](esqueceu-senha/v0.7.0.png) |
 
 ## Como utilizar
 
