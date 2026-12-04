@@ -6,8 +6,8 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 
 | Pasta | Tela | Versões |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0 |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.7.1 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0, v0.7.1 |
 | [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0 |
 | [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
 | [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0 |
@@ -62,6 +62,9 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`cadastro/v0.7.0-conta-criada.png`](cadastro/v0.7.0-conta-criada.png) | Conta criada pelo servidor | v0.7.0 |
 | [`cadastro/v0.7.0-email-repetido.png`](cadastro/v0.7.0-email-repetido.png) | E-mail já usado, resposta do servidor | v0.7.0 |
 | [`esqueceu-senha/v0.7.0.png`](esqueceu-senha/v0.7.0.png) | Recuperação ainda sem servidor | v0.7.0 |
+| [`login/v0.7.1-senha-errada.png`](login/v0.7.1-senha-errada.png) | Senha errada: o campo da senha fica vermelho e treme | v0.7.1 |
+| [`cadastro/v0.7.1-data.png`](cadastro/v0.7.1-data.png) | Data digitada só com números, as barras aparecem sozinhas | v0.7.1 |
+| [`cadastro/v0.7.1-senhas-diferentes.png`](cadastro/v0.7.1-senhas-diferentes.png) | Senhas diferentes: o confirmar fica vermelho e treme | v0.7.1 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -170,6 +173,14 @@ O visual continua o design v5. O que mudou é que o login e o cadastro passam pe
 | Esqueceu a senha |
 | --- |
 | ![Recuperação ainda sem servidor](esqueceu-senha/v0.7.0.png) |
+
+## Novidades da v0.7.1: data com barras e senha em vermelho
+
+Na data de nascimento, a pessoa digita só os números e as barras aparecem sozinhas. Quando o erro é da senha, o campo da senha e o nome dele ficam vermelhos e o campo treme. O vermelho some quando a pessoa digita de novo.
+
+| Data com barras | Senhas diferentes | Senha errada no login |
+| --- | --- | --- |
+| ![Data com barras](cadastro/v0.7.1-data.png) | ![Senhas diferentes](cadastro/v0.7.1-senhas-diferentes.png) | ![Senha errada](login/v0.7.1-senha-errada.png) |
 
 ## Como utilizar
 

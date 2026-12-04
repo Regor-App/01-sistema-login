@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v0.7.0 - Em desenvolvimento · **Design:** v5 (azul)
+**Status:** v0.7.1 - Em desenvolvimento · **Design:** v5 (azul)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -94,6 +94,10 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Enum `ResultadoCadastro` (conta criada, nome de usuário já usado ou e-mail já usado) e exceção `ErroServidorException`
 - Mensagens novas: **Não foi possível conectar ao servidor.**, **O servidor teve um erro. Tente de novo mais tarde.** e, na recuperação de senha, **A recuperação de senha ainda não funciona pelo servidor.**
 
+### O que entrou na v0.7.1
+- Data de nascimento com as barras automáticas: a pessoa digita só os números (`10052005` vira `10/05/2005`), com a classe nova `CampoData`
+- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme. O vermelho some quando a pessoa digita de novo
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -122,7 +126,8 @@ Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o
 - Campos vazios exibem uma mensagem de validação.
 - O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** e o app guarda o token que o servidor devolve.
 - Nome de usuário ou senha errados exibem **Usuário ou senha incorretos.** O olho no campo de senha mostra o que foi digitado.
-- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (dd/mm/aaaa), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (só os números: as barras aparecem sozinhas), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
+- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme.
 - Se o servidor estiver desligado, aparece **Não foi possível conectar ao servidor.** Se ele responder com erro (por exemplo, com o banco fora do ar), aparece **O servidor teve um erro. Tente de novo mais tarde.**
 - O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
@@ -164,6 +169,7 @@ Entre os arquivos atuais estão:
 - `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
 - `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
 - `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
+- `controller/CampoData.java`: campo da data de nascimento, que põe as barras sozinho
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
 - `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar e buscar pelo e-mail)
 - `model/RepositorioServidor.java`: faz o login e o cadastro pelo servidor (implementa `RepositorioUsuarios`)
@@ -176,10 +182,10 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas.
 
-## Documentação da versão atual (v0.7.0)
+## Documentação da versão atual (v0.7.1)
 
-- [Diagrama de classes v0.7.0](documentos/uml/diagrama-classes/v0.7.0.md)
-- [Fluxograma de navegação v0.7.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.0.md)
+- [Diagrama de classes v0.7.1](documentos/uml/diagrama-classes/v0.7.1.md)
+- [Fluxograma de navegação v0.7.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.0.md) (vale para a v0.7.1)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
