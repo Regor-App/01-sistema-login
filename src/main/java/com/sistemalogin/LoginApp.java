@@ -4,16 +4,12 @@ import com.sistemalogin.controller.Tela;
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaCodigo;
 import com.sistemalogin.controller.TelaEsqueciSenha;
-import com.sistemalogin.controller.TelaInicio;
 import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.controller.TelaNovaSenha;
 import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RecuperacaoSenha;
 import com.sistemalogin.model.RepositorioServidor;
 import com.sistemalogin.model.RepositorioUsuarios;
-import com.sistemalogin.model.Sessao;
-
-import java.nio.file.Path;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -42,37 +38,16 @@ public class LoginApp extends Application {
 
     private RepositorioUsuarios repositorio = new RepositorioServidor(ENDERECO_SERVIDOR);
 
-    private Sessao sessao = new Sessao(Path.of(System.getProperty("user.home"), ".regor", "sessao.txt"));
-
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         this.stage.setTitle("Regor");
-
-        if (sessao.estaConectado()) {
-            mostrarTelaInicio();
-        } else {
-            mostrarTelaLogin();
-        }
+        mostrarTelaLogin();
         this.stage.show();
     }
 
     public RepositorioUsuarios getRepositorio() {
         return repositorio;
-    }
-
-    public void entrar() {
-        sessao.salvar(repositorio.getToken());
-        mostrarTelaInicio();
-    }
-
-    public void sair() {
-        sessao.apagar();
-        mostrarTelaLogin();
-    }
-
-    public void mostrarTelaInicio() {
-        trocarTela(new TelaInicio(this));
     }
 
     public void mostrarTelaLogin() {
