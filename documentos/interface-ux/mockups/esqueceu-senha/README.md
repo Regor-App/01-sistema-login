@@ -9,6 +9,7 @@ Prints da tela **Esqueceu a senha?** tirados do app, da versão mais antiga para
 | [`v0.5.0.png`](v0.5.0.png) | Esqueceu a senha (passo 1) | v0.5.0 |
 | [`v0.6.0.png`](v0.6.0.png) | Esqueceu a senha (passo 1) | v0.6.0 |
 | [`v0.7.0.png`](v0.7.0.png) | Recuperação ainda sem servidor | v0.7.0 |
+| [`v0.9.0.png`](v0.9.0.png) | Esqueceu a senha no design v6 (passo 1) | v0.9.0 |
 
 | v0.3.0 | v0.4.0 | v0.5.0 |
 | --- | --- | --- |
@@ -17,6 +18,10 @@ Prints da tela **Esqueceu a senha?** tirados do app, da versão mais antiga para
 | v0.6.0 | v0.7.0 |
 | --- | --- |
 | ![Esqueceu a senha (passo 1)](v0.6.0.png) | ![Recuperação ainda sem servidor](v0.7.0.png) |
+
+| v0.9.0 |
+| --- |
+| ![Esqueceu a senha no design v6 (passo 1)](v0.9.0.png) |
 
 A explicação de cada versão está no [README de `mockups`](../README.md).
 

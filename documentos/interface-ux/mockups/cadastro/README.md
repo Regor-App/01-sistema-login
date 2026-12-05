@@ -20,6 +20,9 @@ Prints da tela **Criar conta** tirados do app, da versão mais antiga para a mai
 | [`v0.7.0-email-repetido.png`](v0.7.0-email-repetido.png) | E-mail já usado, resposta do servidor | v0.7.0 |
 | [`v0.7.1-data.png`](v0.7.1-data.png) | Data digitada só com números, as barras aparecem sozinhas | v0.7.1 |
 | [`v0.7.1-senhas-diferentes.png`](v0.7.1-senhas-diferentes.png) | Senhas diferentes: o confirmar fica vermelho e treme | v0.7.1 |
+| [`v0.9.0.png`](v0.9.0.png) | Cadastro no design v6 | v0.9.0 |
+| [`v0.9.0-idade.png`](v0.9.0-idade.png) | Menos de 15 anos: a data fica vermelha | v0.9.0 |
+| [`v0.9.0-conta-criada.png`](v0.9.0-conta-criada.png) | Conta criada pelo servidor | v0.9.0 |
 
 | v0.0.0 | v0.2.0-sucesso | v0.2.0-email-repetido |
 | --- | --- | --- |
@@ -44,6 +47,10 @@ Prints da tela **Criar conta** tirados do app, da versão mais antiga para a mai
 | v0.7.1-senhas-diferentes |
 | --- |
 | ![Senhas diferentes: o confirmar fica vermelho e treme](v0.7.1-senhas-diferentes.png) |
+
+| v0.9.0 | v0.9.0-idade | v0.9.0-conta-criada |
+| --- | --- | --- |
+| ![Cadastro no design v6](v0.9.0.png) | ![Menos de 15 anos: a data fica vermelha](v0.9.0-idade.png) | ![Conta criada pelo servidor](v0.9.0-conta-criada.png) |
 
 A explicação de cada versão está no [README de `mockups`](../README.md).
 

@@ -18,6 +18,9 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | [`v0.7.0-sem-servidor.png`](v0.7.0-sem-servidor.png) | Login com o servidor desligado | v0.7.0 |
 | [`v0.7.0-erro-servidor.png`](v0.7.0-erro-servidor.png) | Login com o servidor respondendo erro | v0.7.0 |
 | [`v0.7.1-senha-errada.png`](v0.7.1-senha-errada.png) | Senha errada: o campo da senha fica vermelho e treme | v0.7.1 |
+| [`v0.9.0.png`](v0.9.0.png) | Login no design v6, com o Continuar com Google | v0.9.0 |
+| [`v0.9.0-sucesso.png`](v0.9.0-sucesso.png) | Login aceito: Login realizado com sucesso! em verde | v0.9.0 |
+| [`v0.9.0-google-sem-servidor.png`](v0.9.0-google-sem-servidor.png) | Continuar com Google com o servidor: ainda não funciona | v0.9.0 |
 
 | v0.0.0 | v0.1.0-campos-vazios | v0.1.0-erro |
 | --- | --- | --- |
@@ -38,6 +41,10 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | v0.7.0-erro-servidor | v0.7.1-senha-errada |
 | --- | --- |
 | ![Login com o servidor respondendo erro](v0.7.0-erro-servidor.png) | ![Senha errada: o campo da senha fica vermelho e treme](v0.7.1-senha-errada.png) |
+
+| v0.9.0 | v0.9.0-sucesso | v0.9.0-google-sem-servidor |
+| --- | --- | --- |
+| ![Login no design v6, com o Continuar com Google](v0.9.0.png) | ![Login aceito: Login realizado com sucesso! em verde](v0.9.0-sucesso.png) | ![Continuar com Google com o servidor: ainda não funciona](v0.9.0-google-sem-servidor.png) |
 
 A explicação de cada versão está no [README de `mockups`](../README.md).
 

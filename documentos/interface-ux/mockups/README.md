@@ -6,13 +6,14 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 
 | Pasta | Tela | Versões |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.7.1 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0, v0.7.1 |
-| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0 |
-| [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
-| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0 |
-| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0, v0.6.0 |
-| [`inicio/`](inicio/README.md) | Início (depois do login) | v0.8.0 |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.7.1, v0.9.0 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0, v0.7.1, v0.9.0 |
+| [`completar-cadastro/`](completar-cadastro/README.md) | Complete seu cadastro (Google) | v0.9.0 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.9.0 |
+| [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.9.0 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.9.0 |
+| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.9.0 |
+| [`inicio/`](inicio/README.md) | Início (depois do login, saiu na v0.9.0) | v0.8.0 |
 
 ## Todas as imagens
 
@@ -67,6 +68,20 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`cadastro/v0.7.1-data.png`](cadastro/v0.7.1-data.png) | Data digitada só com números, as barras aparecem sozinhas | v0.7.1 |
 | [`cadastro/v0.7.1-senhas-diferentes.png`](cadastro/v0.7.1-senhas-diferentes.png) | Senhas diferentes: o confirmar fica vermelho e treme | v0.7.1 |
 | [`inicio/v0.8.0.png`](inicio/v0.8.0.png) | Tela Início, depois do login, com o botão Sair | v0.8.0 |
+| [`login/v0.9.0.png`](login/v0.9.0.png) | Login no design v6, com o Continuar com Google | v0.9.0 |
+| [`login/v0.9.0-sucesso.png`](login/v0.9.0-sucesso.png) | Login aceito: Login realizado com sucesso! em verde | v0.9.0 |
+| [`login/v0.9.0-google-sem-servidor.png`](login/v0.9.0-google-sem-servidor.png) | Continuar com Google com o servidor: ainda não funciona | v0.9.0 |
+| [`cadastro/v0.9.0.png`](cadastro/v0.9.0.png) | Cadastro no design v6 | v0.9.0 |
+| [`cadastro/v0.9.0-idade.png`](cadastro/v0.9.0-idade.png) | Menos de 15 anos: a data fica vermelha | v0.9.0 |
+| [`cadastro/v0.9.0-conta-criada.png`](cadastro/v0.9.0-conta-criada.png) | Conta criada pelo servidor | v0.9.0 |
+| [`completar-cadastro/v0.9.0.png`](completar-cadastro/v0.9.0.png) | Complete seu cadastro, depois do Google | v0.9.0 |
+| [`completar-cadastro/v0.9.0-idade.png`](completar-cadastro/v0.9.0-idade.png) | Complete seu cadastro com menos de 15 anos | v0.9.0 |
+| [`completar-cadastro/v0.9.0-concluido.png`](completar-cadastro/v0.9.0-concluido.png) | Cadastro concluído | v0.9.0 |
+| [`esqueceu-senha/v0.9.0.png`](esqueceu-senha/v0.9.0.png) | Esqueceu a senha (passo 1) | v0.9.0 |
+| [`codigo/v0.9.0.png`](codigo/v0.9.0.png) | Digite o código (passo 2) | v0.9.0 |
+| [`nova-senha/v0.9.0.png`](nova-senha/v0.9.0.png) | Criar nova senha (passo 3) | v0.9.0 |
+| [`nova-senha/v0.9.0-senha-forte.png`](nova-senha/v0.9.0-senha-forte.png) | Força da senha: Senha forte | v0.9.0 |
+| [`senha-alterada/v0.9.0.png`](senha-alterada/v0.9.0.png) | Senha alterada | v0.9.0 |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
@@ -191,6 +206,34 @@ Quando o login dá certo, o app guarda o token do servidor e abre a tela nova **
 | Início |
 | --- |
 | ![Tela Início](inicio/v0.8.0.png) |
+
+## Novidades da v0.9.0: design v6 e Continuar com Google
+
+As telas ganharam o **design v6** (rosa e coral): fundo rosa, um cartão com o formulário à esquerda e a ilustração à direita, campos com borda e botões arredondados. Na recuperação de senha, os passos aparecem em cima do formulário (`01/03`, `02/03`, `03/03`), com o **Voltar**.
+
+A tela **Início** e o botão **Sair** saíram: o login mostra de novo **Login realizado com sucesso!**, agora em verde. O cadastro pede idade mínima de 15 anos, e a **Criar nova senha** mostra a força da senha.
+
+O botão **Continuar com Google** fica no login e no cadastro. O servidor ainda não tem rota para o Google, então com ele aparece um aviso. A tela **Complete seu cadastro** foi testada com o `RepositorioMemoria`, que usa uma conta de exemplo. As imagens do login e do cadastro foram tiradas com um servidor de teste, e as da recuperação de senha, com o `RepositorioMemoria`.
+
+| Login | Login aceito | Google com o servidor |
+| --- | --- | --- |
+| ![Login](login/v0.9.0.png) | ![Login aceito](login/v0.9.0-sucesso.png) | ![Google com o servidor](login/v0.9.0-google-sem-servidor.png) |
+
+| Cadastro | Menos de 15 anos | Conta criada |
+| --- | --- | --- |
+| ![Cadastro](cadastro/v0.9.0.png) | ![Menos de 15 anos](cadastro/v0.9.0-idade.png) | ![Conta criada](cadastro/v0.9.0-conta-criada.png) |
+
+| Complete seu cadastro | Menos de 15 anos | Cadastro concluído |
+| --- | --- | --- |
+| ![Complete seu cadastro](completar-cadastro/v0.9.0.png) | ![Menos de 15 anos](completar-cadastro/v0.9.0-idade.png) | ![Cadastro concluído](completar-cadastro/v0.9.0-concluido.png) |
+
+| Esqueceu a senha | Digite o código | Criar nova senha |
+| --- | --- | --- |
+| ![Esqueceu a senha](esqueceu-senha/v0.9.0.png) | ![Digite o código](codigo/v0.9.0.png) | ![Criar nova senha](nova-senha/v0.9.0.png) |
+
+| Senha forte | Senha alterada |
+| --- | --- |
+| ![Senha forte](nova-senha/v0.9.0-senha-forte.png) | ![Senha alterada](senha-alterada/v0.9.0.png) |
 
 ## Como utilizar
 
