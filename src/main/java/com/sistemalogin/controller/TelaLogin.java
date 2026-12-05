@@ -3,6 +3,7 @@ package com.sistemalogin.controller;
 import com.sistemalogin.LoginApp;
 import com.sistemalogin.model.ErroServidorException;
 
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -41,7 +42,7 @@ public class TelaLogin extends Tela {
 
             try {
                 if (app.getRepositorio().autenticar(username, senha) != null) {
-                    mensagem.setText("Login realizado com sucesso!");
+                    mostrarSucesso(mensagem, "Login realizado com sucesso!");
                 } else {
                     mensagem.setText("Usuário ou senha incorretos.");
                     marcarErro(campoSenha);
@@ -60,7 +61,7 @@ public class TelaLogin extends Tela {
         btnIrCadastro.setOnAction(e -> app.mostrarTelaCadastro());
         HBox linhaCadastro = criarLinhaLink("Ainda não tem conta?", btnIrCadastro);
 
-        VBox cabecalho = new VBox(6, titulo, subtitulo);
+        VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 criarGrupo("Nome de usuário", campoUsername),
@@ -68,6 +69,7 @@ public class TelaLogin extends Tela {
                 linhaEsqueci,
                 btnEntrar,
                 mensagem);
+        linhaEsqueci.setPadding(new Insets(-8, 0, -4, 0));
 
         return criarColuna(cabecalho, formulario, linhaCadastro);
     }

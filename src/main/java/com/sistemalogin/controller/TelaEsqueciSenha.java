@@ -18,19 +18,12 @@ public class TelaEsqueciSenha extends Tela {
     }
 
     @Override
-    public int getPassoDoPainel() {
-        return 1;
-    }
-
-    @Override
     public String getIlustracao() {
         return "esqueceu-senha";
     }
 
     @Override
     public Parent getLayout() {
-        Label etapa = criarEtapa(1);
-
         Label titulo = criarTitulo("Esqueceu a senha?");
         Label subtitulo = criarSubtitulo("Informe seu e-mail para receber um código de recuperação.");
 
@@ -60,13 +53,14 @@ public class TelaEsqueciSenha extends Tela {
             }
         });
 
-        VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 criarGrupo("E-mail", campoEmail),
                 btnEnviar,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, criarLinkVoltar());
+        return criarColuna(criarTopo(1, app::mostrarTelaLogin), cabecalho, formulario,
+                criarLinkVoltar("Voltar ao login", app::mostrarTelaLogin));
     }
 }

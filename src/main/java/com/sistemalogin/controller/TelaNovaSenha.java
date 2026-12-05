@@ -19,24 +19,17 @@ public class TelaNovaSenha extends Tela {
     }
 
     @Override
-    public int getPassoDoPainel() {
-        return 3;
-    }
-
-    @Override
     public String getIlustracao() {
         return "nova-senha";
     }
 
     @Override
     public Parent getLayout() {
-        Label etapa = criarEtapa(3);
-
         Label titulo = criarTitulo("Criar nova senha");
         Label subtitulo = criarSubtitulo("Escolha uma senha que você ainda não usou aqui.");
 
         CampoSenha campoSenha = new CampoSenha("Digite a nova senha");
-        CampoSenha campoConfirmar = new CampoSenha("Digite a nova senha de novo");
+        CampoSenha campoConfirmar = new CampoSenha("Repita a nova senha");
 
         Label mensagem = criarMensagem();
 
@@ -60,7 +53,7 @@ public class TelaNovaSenha extends Tela {
         });
 
 
-        VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 criarGrupo("Nova senha", campoSenha),
@@ -69,6 +62,10 @@ public class TelaNovaSenha extends Tela {
                 btnAlterar,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, criarLinkVoltar());
+        Button btnLogin = criarLink("Voltar para o login");
+        btnLogin.setOnAction(e -> app.mostrarTelaLogin());
+
+        return criarColuna(criarTopo(3, () -> app.mostrarTelaCodigo(recuperacao)), cabecalho, formulario,
+                criarLinhaLink("Lembrou a senha?", btnLogin));
     }
 }

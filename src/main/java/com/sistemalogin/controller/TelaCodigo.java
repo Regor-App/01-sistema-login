@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.geometry.Pos;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 public class TelaCodigo extends Tela {
@@ -21,19 +22,12 @@ public class TelaCodigo extends Tela {
     }
 
     @Override
-    public int getPassoDoPainel() {
-        return 2;
-    }
-
-    @Override
     public String getIlustracao() {
         return "codigo";
     }
 
     @Override
     public Parent getLayout() {
-        Label etapa = criarEtapa(2);
-
         String email = recuperacao.getUsuario().getEmail();
         Label titulo = criarTitulo("Digite o código");
         Label subtitulo = criarSubtitulo("Digite o código de 6 dígitos da conta " + email + ".");
@@ -64,18 +58,23 @@ public class TelaCodigo extends Tela {
         Button btnReenviar = criarLink("Reenviar código");
         btnReenviar.setOnAction(e ->
                 app.mostrarTelaCodigo(new RecuperacaoSenha(recuperacao.getUsuario())));
-        HBox linhaBotoes = new HBox(20, btnVerificar, btnReenviar);
-        linhaBotoes.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(btnVerificar, Priority.ALWAYS);
+        Label naoRecebeu = new Label("Não recebeu?");
+        naoRecebeu.getStyleClass().add("texto-link");
+        Region espaco = new Region();
+        HBox.setHgrow(espaco, Priority.ALWAYS);
+        HBox linhaReenviar = new HBox(naoRecebeu, espaco, btnReenviar);
+        linhaReenviar.setAlignment(Pos.CENTER_LEFT);
 
-        VBox cabecalho = new VBox(10, etapa, titulo, subtitulo);
+        VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
                 aviso,
                 criarGrupo("Código de verificação", campoCodigo),
-                linhaBotoes,
+                linhaReenviar,
+                btnVerificar,
                 mensagem);
 
-        return criarColuna(cabecalho, formulario, criarLinkVoltar());
+        return criarColuna(criarTopo(2, app::mostrarTelaEsqueciSenha), cabecalho, formulario,
+                criarLinkVoltar("Usar outro e-mail", app::mostrarTelaEsqueciSenha));
     }
 }

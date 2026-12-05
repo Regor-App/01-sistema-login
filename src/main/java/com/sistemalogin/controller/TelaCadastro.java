@@ -29,7 +29,7 @@ public class TelaCadastro extends Tela {
     @Override
     public Parent getLayout() {
         Label titulo = criarTitulo("Criar conta");
-        Label subtitulo = criarSubtitulo("Preencha seus dados para começar.");
+        Label subtitulo = criarSubtitulo("Leva um minuto. Depois é só montar seu perfil.");
 
         TextField campoNome = new TextField();
         campoNome.setPromptText("Seu nome");
@@ -48,7 +48,7 @@ public class TelaCadastro extends Tela {
 
         Label mensagem = criarMensagem();
 
-        Button btnSalvar = criarBotaoPrincipal("Cadastrar");
+        Button btnSalvar = criarBotaoPrincipal("Criar conta");
         btnSalvar.setOnAction(e -> {
             String nome = campoNome.getText().trim();
             String username = campoUsername.getText().trim();
@@ -89,7 +89,7 @@ public class TelaCadastro extends Tela {
                     } else if (resultado == ResultadoCadastro.EMAIL_EM_USO) {
                         mensagem.setText("Já existe uma conta com este e-mail.");
                     } else {
-                        mensagem.setText("Conta criada! Volte para o login.");
+                        mostrarSucesso(mensagem, "Conta criada! Volte para o login.");
                         campoNome.clear();
                         campoUsername.clear();
                         campoEmail.clear();
@@ -107,14 +107,15 @@ public class TelaCadastro extends Tela {
         btnVoltar.setOnAction(e -> app.mostrarTelaLogin());
         HBox linhaLogin = criarLinhaLink("Já tem conta?", btnVoltar);
 
-        VBox cabecalho = new VBox(6, titulo, subtitulo);
+        VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(12,
-                criarGrupo("Nome completo", campoNome),
                 criarLinhaDupla(
-                        criarGrupo("Nome de usuário", campoUsername),
+                        criarGrupo("Nome completo", campoNome),
+                        criarGrupo("Nome de usuário", campoUsername)),
+                criarLinhaDupla(
+                        criarGrupo("E-mail", campoEmail),
                         criarGrupo("Data de nascimento", campoData)),
-                criarGrupo("E-mail", campoEmail),
                 criarLinhaDupla(
                         criarGrupo("Senha", campoSenha),
                         criarGrupo("Confirmar senha", campoConfirmar)),

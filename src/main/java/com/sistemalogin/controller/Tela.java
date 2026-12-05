@@ -7,7 +7,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
-import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
@@ -21,7 +20,7 @@ import javafx.util.Duration;
 
 public abstract class Tela {
 
-    private static final double LARGURA_FORMULARIO = 420;
+    private static final double LARGURA_FORMULARIO = 400;
     private static final int TOTAL_DE_PASSOS = 3;
 
     protected LoginApp app;
@@ -34,10 +33,6 @@ public abstract class Tela {
 
     public String getIlustracao() {
         return "login";
-    }
-
-    public int getPassoDoPainel() {
-        return 0;
     }
 
     protected Label criarTitulo(String texto) {
@@ -65,24 +60,31 @@ public abstract class Tela {
         Label mensagem = new Label();
         mensagem.getStyleClass().add("mensagem");
         mensagem.setWrapText(true);
+        mensagem.textProperty().addListener((obs, antigo, atual) -> mensagem.getStyleClass().remove("sucesso"));
+        mensagem.managedProperty().bind(mensagem.textProperty().isNotEmpty());
         return mensagem;
     }
 
+    protected void mostrarSucesso(Label mensagem, String texto) {
+        mensagem.setText(texto);
+        mensagem.getStyleClass().add("sucesso");
+    }
+
     protected VBox criarGrupo(String nome, Region campo) {
-        Label rotulo = new Label(nome.toUpperCase());
+        Label rotulo = new Label(nome);
         rotulo.getStyleClass().add("label-campo");
         if (campo instanceof Control) {
             campo.getStyleClass().add("campo");
         }
         campo.setMinWidth(0);
         campo.setMaxWidth(Double.MAX_VALUE);
-        VBox grupo = new VBox(4, rotulo, campo);
+        VBox grupo = new VBox(6, rotulo, campo);
         grupo.addEventFilter(KeyEvent.KEY_TYPED, e -> grupo.getStyleClass().remove("erro"));
         return grupo;
     }
 
     protected HBox criarLinhaDupla(VBox grupoEsquerda, VBox grupoDireita) {
-        HBox linha = new HBox(28, grupoEsquerda, grupoDireita);
+        HBox linha = new HBox(12, grupoEsquerda, grupoDireita);
         HBox.setHgrow(grupoEsquerda, Priority.ALWAYS);
         HBox.setHgrow(grupoDireita, Priority.ALWAYS);
         grupoEsquerda.setPrefWidth(0);
@@ -90,10 +92,48 @@ public abstract class Tela {
         return linha;
     }
 
-    protected Label criarEtapa(int passo) {
-        Label etapa = new Label("PASSO " + passo + " DE " + TOTAL_DE_PASSOS);
-        etapa.getStyleClass().add("etapa");
-        return etapa;
+    protected HBox criarTopo(int passo, Runnable voltar) {
+        HBox topo = new HBox(8);
+        topo.setAlignment(Pos.CENTER_LEFT);
+
+        if (voltar != null) {
+            Button btnVoltar = new Button("Voltar");
+            btnVoltar.getStyleClass().add("botao-voltar");
+            btnVoltar.setGraphic(criarSeta("M15 6l-6 6 6 6"));
+            btnVoltar.setGraphicTextGap(6);
+            btnVoltar.setOnAction(e -> voltar.run());
+            topo.getChildren().add(btnVoltar);
+        }
+
+        Region espaco = new Region();
+        HBox.setHgrow(espaco, Priority.ALWAYS);
+        topo.getChildren().add(espaco);
+
+        HBox barras = new HBox(4);
+        barras.setAlignment(Pos.CENTER);
+        for (int i = 1; i <= TOTAL_DE_PASSOS; i++) {
+            Region barra = new Region();
+            barra.getStyleClass().add("barra");
+            if (i <= passo) {
+                barra.getStyleClass().add("barra-feita");
+            }
+            barras.getChildren().add(barra);
+        }
+
+        Label contador;
+        if (passo > TOTAL_DE_PASSOS) {
+            contador = new Label("Concluído");
+            contador.getStyleClass().add("contador-concluido");
+        } else {
+            contador = new Label(String.format("%02d/%02d", passo, TOTAL_DE_PASSOS));
+            contador.getStyleClass().add("contador");
+        }
+
+        HBox progresso = new HBox(10, barras, contador);
+        progresso.setAlignment(Pos.CENTER);
+        topo.getChildren().add(progresso);
+        topo.setMinHeight(34);
+        return topo;
     }
 
     protected StackPane criarIconeConcluido() {
@@ -114,9 +154,7 @@ public abstract class Tela {
     protected Button criarBotaoPrincipal(String texto) {
         Button botao = new Button(texto);
         botao.getStyleClass().add("botao-principal");
-        botao.setGraphic(criarSeta("M5 12h14M13 6l6 6-6 6"));
-        botao.setContentDisplay(ContentDisplay.RIGHT);
-        botao.setGraphicTextGap(10);
+        botao.setMaxWidth(Double.MAX_VALUE);
         return botao;
     }
 
@@ -126,12 +164,15 @@ public abstract class Tela {
         return link;
     }
 
-    protected Button criarLinkVoltar() {
-        Button link = criarLink("Voltar para o login");
-        link.setGraphic(criarSeta("M19 12H5M11 6l-6 6 6 6"));
+    protected HBox criarLinkVoltar(String texto, Runnable acao) {
+        Button link = new Button(texto);
+        link.getStyleClass().add("botao-voltar");
+        link.setGraphic(criarSeta("M15 6l-6 6 6 6"));
         link.setGraphicTextGap(6);
-        link.setOnAction(e -> app.mostrarTelaLogin());
-        return link;
+        link.setOnAction(e -> acao.run());
+        HBox linha = new HBox(link);
+        linha.setAlignment(Pos.CENTER_LEFT);
+        return linha;
     }
 
     protected HBox criarLinhaLink(String pergunta, Button link) {
@@ -143,28 +184,22 @@ public abstract class Tela {
         return linha;
     }
 
-    protected VBox criarColunaSimples(VBox cabecalho, VBox formulario) {
-        VBox coluna = new VBox(28, cabecalho, formulario);
+    protected VBox criarColuna(VBox cabecalho, VBox formulario, Node rodape) {
+        return criarColuna(null, cabecalho, formulario, rodape);
+    }
+
+    protected VBox criarColuna(Node topo, VBox cabecalho, VBox formulario, Node rodape) {
+        VBox coluna = new VBox(22);
         coluna.getStyleClass().add("coluna");
         coluna.setMaxSize(LARGURA_FORMULARIO, Region.USE_PREF_SIZE);
-        return coluna;
-    }
-
-    protected StackPane criarColuna(VBox cabecalho, VBox formulario) {
-        VBox coluna = criarColunaSimples(cabecalho, formulario);
-        StackPane pagina = new StackPane(coluna);
-        StackPane.setAlignment(coluna, Pos.CENTER_LEFT);
-        return pagina;
-    }
-
-    protected StackPane criarColuna(VBox cabecalho, VBox formulario, Node linkDoTopo) {
-        StackPane pagina = criarColuna(cabecalho, formulario);
-        if (linkDoTopo instanceof Region regiao) {
-            regiao.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+        if (topo != null) {
+            coluna.getChildren().add(topo);
         }
-        StackPane.setAlignment(linkDoTopo, Pos.TOP_RIGHT);
-        pagina.getChildren().add(linkDoTopo);
-        return pagina;
+        coluna.getChildren().addAll(cabecalho, formulario);
+        if (rodape != null) {
+            coluna.getChildren().add(rodape);
+        }
+        return coluna;
     }
 
     protected void marcarErro(Node campo) {
@@ -186,6 +221,8 @@ public abstract class Tela {
         SVGPath seta = new SVGPath();
         seta.setContent(caminho);
         seta.getStyleClass().add("icone-seta");
+        seta.setScaleX(0.75);
+        seta.setScaleY(0.75);
         return seta;
     }
 }
