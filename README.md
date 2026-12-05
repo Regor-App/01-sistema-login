@@ -143,6 +143,8 @@ O `RepositorioMemoria` continua no projeto: guarda as contas numa lista (`ArrayL
 
 ### Situação do servidor
 
+**O banco de dados ainda não foi feito.** Por isso, o login e o cadastro pelo servidor (v0.7.0) e o token para entrar direto (v0.8.0) ainda não foram testados com o banco de dados de verdade. Eles foram testados só com um servidor de teste, no computador. Quando o banco de dados ficar pronto, essas partes podem precisar de ajustes.
+
 A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_backend`, em `http://127.0.0.1:8081/api/auth`). Depois dela, o projeto livre foi refeito, e o servidor novo ainda não está pronto para o login deste app:
 
 - ainda não tem rota de login no servidor (o login é feito direto no Supabase, pelo e-mail);
