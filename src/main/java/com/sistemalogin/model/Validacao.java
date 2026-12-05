@@ -6,6 +6,7 @@ import java.util.regex.Pattern;
 public final class Validacao {
 
     public static final int TAMANHO_MINIMO_SENHA = 8;
+    public static final int IDADE_MINIMA = 15;
 
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
     private static final Pattern USERNAME = Pattern.compile("^[A-Za-z0-9._]{3,32}$");
@@ -28,5 +29,9 @@ public final class Validacao {
 
     public static boolean dataNascimentoValida(LocalDate data) {
         return data != null && !data.isAfter(LocalDate.now()) && data.getYear() >= ANO_MINIMO;
+    }
+
+    public static boolean temIdadeMinima(LocalDate data) {
+        return data != null && !data.plusYears(IDADE_MINIMA).isAfter(LocalDate.now());
     }
 }

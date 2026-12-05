@@ -73,6 +73,9 @@ public class TelaCadastro extends Tela {
                 mensagem.setText("Data de nascimento inválida. Use dd/mm/aaaa.");
             } else if (!Validacao.dataNascimentoValida(dataNascimento)) {
                 mensagem.setText("A data de nascimento não pode ser no futuro nem antes de 1900.");
+            } else if (!Validacao.temIdadeMinima(dataNascimento)) {
+                mensagem.setText("Você precisa ter " + Validacao.IDADE_MINIMA + " anos ou mais para usar o Regor.");
+                marcarErro(campoData);
             } else if (!Validacao.senhaValida(senha)) {
                 mensagem.setText("A senha precisa ter pelo menos " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres.");
                 marcarErro(campoSenha);
