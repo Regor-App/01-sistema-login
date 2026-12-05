@@ -15,6 +15,6 @@ Reúne os arquivos de imagem do sistema de login, como os logos do Regor.
 
 Use as subpastas `icones` e `imagens` para os elementos gráficos do projeto.
 
-Desde a v0.6.0, o painel azul de cada tela mostra uma ilustração do design v5 (`src/main/resources/com/sistemalogin/imagens/ilustracao-*.png`). Para o app mostrar uma imagem, ela precisa estar em `src/main/resources`, não nesta pasta.
+Desde a v0.9.0, o lado direito de cada tela mostra uma ilustração do design v6 (`src/main/resources/com/sistemalogin/imagens/ilustracao-*.png`). Para o app mostrar uma imagem, ela precisa estar em `src/main/resources`, não nesta pasta.
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../README.md)

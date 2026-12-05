@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v0.8.0 - Em desenvolvimento · **Design:** v5 (azul)
+**Status:** v0.9.0 - Em desenvolvimento · **Design:** v6 (rosa e coral, design final)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -96,13 +96,21 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 
 ### O que entrou na v0.7.1
 - Data de nascimento com as barras automáticas: a pessoa digita só os números (`10052005` vira `10/05/2005`), com a classe nova `CampoData`
-- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme. O vermelho some quando a pessoa digita de novo
+- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes) ou da idade, o campo e o nome dele ficam vermelhos e o campo treme.
+- O botão **Continuar com Google** fica no login e no cadastro. O servidor ainda não tem rota para o Google, então aparece **O login com o Google ainda não funciona pelo servidor.** Com o `RepositorioMemoria`, ele usa uma conta de exemplo (Maria, `maria@gmail.com`) e abre a tela **Complete seu cadastro**, que pede só a data de nascimento. O vermelho some quando a pessoa digita de novo
 
 ### O que entrou na v0.8.0
 - Classe nova `Sessao`: guarda o token do login num arquivo do computador (`.regor/sessao.txt`, na pasta do usuário). O arquivo tem só o token: nem a senha nem os dados da conta
 - Da próxima vez que o app abrir, se o token estiver guardado, a pessoa entra direto, sem digitar a senha
 - Tela nova `TelaInicio`, que aparece depois do login, com o botão **Sair**. Sair apaga o token e volta para o login
 - A interface `RepositorioUsuarios` ganhou `getToken()`
+
+### O que entrou na v0.9.0
+- Saíram a tela **Início**, o botão **Sair** e o token guardado no computador (classe `Sessao`). A tela depois do login, o **Sair** e o entrar direto ficam para o projeto livre. O app sempre abre no login, e o login mostra de novo **Login realizado com sucesso!**, agora em verde
+- Visual do **design v6** (rosa e coral, o design final): fundo rosa com um cartão, formulário à esquerda e ilustração à direita, campos com borda, fonte Noto Sans e os passos da recuperação em cima do formulário (`01/03`, `02/03`, `03/03`), com o **Voltar**
+- Idade mínima de **15 anos** no cadastro: **Você precisa ter 15 anos ou mais para usar o Regor.**
+- Força da senha na **Criar nova senha**: 4 barrinhas com o nome (**Senha fraca**, **Senha média**, **Senha boa** ou **Senha forte**) e 4 dicas que ficam verdes (classe nova `MedidorSenha`). Só os 8 caracteres continuam obrigatórios
+- Botão **Continuar com Google** no login e no cadastro, e a tela nova **Complete seu cadastro** (`TelaCompletarCadastro`), que pede a data de nascimento na primeira vez. O servidor ainda não tem rota para o Google, então com ele aparece **O login com o Google ainda não funciona pelo servidor.** Com o `RepositorioMemoria`, o botão usa uma conta de exemplo
 
 ## Evolução do design
 
@@ -116,8 +124,11 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/README.md) |
+| v6 | Design final: rosa e coral, cartão com a ilustração à direita, entrar com o Google | v0.9.0 | [`*/design-v6.png`](documentos/interface-ux/wireframes/README.md#design-v6) | [`*/v0.9.0*.png`](documentos/interface-ux/mockups/README.md#novidades-da-v090-design-v6-e-continuar-com-google) |
 
-O design v4 entrou no app na v0.5.0 e o design v5 (azul), na v0.6.0. O design v6, que é o design final, já está em [`wireframes`](documentos/interface-ux/wireframes/README.md#design-v6) e vai entrar no app na v0.9.0.
+O design v4 entrou no app na v0.5.0, o design v5 (azul), na v0.6.0, e o design v6, que é o design final, na v0.9.0.
+
+No app, algumas partes ficaram diferentes das imagens do design: o login pede o **nome de usuário** (o servidor só aceita o nome de usuário) e o cadastro também tem o campo **Nome de usuário**; a tela do código mostra o código, porque o app ainda não manda e-mail, e não tem o tempo para reenviar; e a **Senha alterada!** não tem a caixa com os avisos, porque o app ainda não faz o que ela diz.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
@@ -130,20 +141,19 @@ Este repositório reúne o módulo responsável pela entrada no sistema. Nesta e
 Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor (`regor_backend`, do projeto livre), no endereço `http://127.0.0.1:8081/api/auth`.
 
 - Campos vazios exibem uma mensagem de validação.
-- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, o app guarda o token que o servidor devolve e abre a tela **Início**.
+- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** em verde. O token que o servidor devolve fica só na memória do `RepositorioServidor`: o app não guarda nada no computador.
 - Nome de usuário ou senha errados exibem **Usuário ou senha incorretos.** O olho no campo de senha mostra o que foi digitado.
-- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (só os números: as barras aparecem sozinhas), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
+- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, e-mail, data de nascimento (só os números: as barras aparecem sozinhas), senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, menos de 15 anos, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
 - Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme.
 - Se o servidor estiver desligado, aparece **Não foi possível conectar ao servidor.** Se ele responder com erro (por exemplo, com o banco fora do ar), aparece **O servidor teve um erro. Tente de novo mais tarde.**
-- O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`.
-- Com o token guardado, da próxima vez o app abre direto na tela **Início**. O botão **Sair** apaga o token e volta para o login.
+- O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`. Na **Criar nova senha**, as barrinhas mostram a força da senha enquanto a pessoa digita.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
 O `RepositorioMemoria` continua no projeto: guarda as contas numa lista (`ArrayList`), com a senha sem criptografia, e já vem com `root` / `toor`. Ele serve para testar as telas sem servidor.
 
 ### Situação do servidor
 
-**O banco de dados ainda não foi feito.** Por isso, o login e o cadastro pelo servidor (v0.7.0) e o token para entrar direto (v0.8.0) ainda não foram testados com o banco de dados de verdade. Eles foram testados só com um servidor de teste, no computador. Quando o banco de dados ficar pronto, essas partes podem precisar de ajustes.
+**O banco de dados ainda não foi feito.** Por isso, o login e o cadastro pelo servidor (v0.7.0) ainda não foram testados com o banco de dados de verdade. Eles foram testados só com um servidor de teste, no computador. Quando o banco de dados ficar pronto, essas partes podem precisar de ajustes.
 
 A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_backend`, em `http://127.0.0.1:8081/api/auth`). Depois dela, o projeto livre foi refeito, e o servidor novo ainda não está pronto para o login deste app:
 
@@ -151,7 +161,7 @@ A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_bac
 - a tabela de perfis ainda não tem nome de usuário nem data de nascimento;
 - o cadastro recebe só nome, e-mail e senha;
 - ainda não tem as rotas da recuperação de senha;
-- ainda não tem a rota de login pelo token. Por isso, quando o app abre com um token guardado, ele entra direto sem conferir o token com o servidor.
+- ainda não tem a rota do login com o Google para este app.
 
 Por isso, por enquanto, o login e o cadastro do app mostram **Não foi possível conectar ao servidor.** O `RepositorioServidor` vai ser adaptado ao servidor novo numa próxima versão.
 
@@ -177,27 +187,27 @@ Entre os arquivos atuais estão:
 - `controller/TelaLogin.java`: tela de login e validação do acesso
 - `controller/TelaCadastro.java`: tela de cadastro
 - `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
-- `controller/TelaInicio.java`: tela de quem já entrou, com o botão **Sair**
+- `controller/TelaCompletarCadastro.java`: tela **Complete seu cadastro**, depois do **Continuar com Google**
 - `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
+- `controller/MedidorSenha.java`: barrinhas da força da senha e as 4 dicas da nova senha
 - `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
 - `controller/CampoData.java`: campo da data de nascimento, que põe as barras sozinho
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
-- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar, buscar pelo e-mail e devolver o token do login)
+- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar, buscar pelo e-mail, devolver o token do login, entrar com o Google e completar o cadastro)
 - `model/RepositorioServidor.java`: faz o login e o cadastro pelo servidor (implementa `RepositorioUsuarios`)
 - `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`), para testar sem servidor
 - `model/ResultadoCadastro.java`: enum com as respostas do cadastro
 - `model/ErroServidorException.java`: exceção usada quando o servidor não responde ou responde com erro
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
-- `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha e data de nascimento)
-- `model/Sessao.java`: guarda, lê e apaga o token do login no computador
+- `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha, força da senha, data de nascimento e idade mínima)
 - `module-info.java`: módulo `com.sistemalogin`
 
-O arquivo `login.css` em `src/main/resources` define o visual das telas.
+O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
 
-## Documentação da versão atual (v0.8.0)
+## Documentação da versão atual (v0.9.0)
 
-- [Diagrama de classes v0.8.0](documentos/uml/diagrama-classes/v0.8.0.md)
-- [Fluxograma de navegação v0.8.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.8.0.md)
+- [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
+- [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 

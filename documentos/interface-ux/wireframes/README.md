@@ -28,7 +28,7 @@ Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `desig
 | **v5** | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 |
 | **v6** | Design final: rosa e coral, ilustrações novas, entrar com o Google | v0.9.0 |
 
-O design v6 é o design final. Ele vai entrar no app na v0.9.0.
+O design v6 é o design final. Ele entrou no app na v0.9.0.
 
 A partir do design v4, as imagens são PNG em 2200 x 1400 (o dobro da janela de 1100 x 700), para ficarem nítidas no GitHub.
 
@@ -102,7 +102,7 @@ Design que entrou no app na **v0.6.0**. No app, o cadastro também pede nome de 
 
 ## Design v6
 
-O design final, que vai entrar no app na **v0.9.0**. Ele parte das telas da pasta de design final do grupo e foi ajustado para o sistema de login. As cores são rosa (`#E9A296`) no fundo, coral (`#C4413A`) nos botões e links e vinho (`#3A1218`) no texto, com a fonte Noto Sans e o logo "regor." no canto. O formulário fica à esquerda e a ilustração à direita, dentro de um cartão com cantos arredondados.
+O design final, que entrou no app na **v0.9.0**. Ele parte das telas da pasta de design final do grupo e foi ajustado para o sistema de login. As cores são rosa (`#E9A296`) no fundo, coral (`#C4413A`) nos botões e links e vinho (`#3A1218`) no texto, com a fonte Noto Sans e o logo "regor." no canto. O formulário fica à esquerda e a ilustração à direita, dentro de um cartão com cantos arredondados.
 
 O que mudou em relação às telas originais do design final:
 
@@ -110,6 +110,8 @@ O que mudou em relação às telas originais do design final:
 - **Tela nova, Complete seu cadastro:** aparece na primeira vez que a pessoa entra com o Google, para pedir a data de nascimento.
 - **Idade mínima de 15 anos** no cadastro e na tela nova.
 - **Saíram** o "Manter conectado" do login e a caixa "Concordo com os Termos de Uso" do cadastro.
+
+No app, algumas partes ficaram diferentes das imagens do design: o login pede o **nome de usuário** (o servidor só aceita o nome de usuário) e o cadastro também tem o campo **Nome de usuário**; a tela do código mostra o código, porque o app ainda não manda e-mail, e não tem o tempo para reenviar; e a **Senha alterada!** não tem a caixa com os avisos, porque o app ainda não faz o que ela diz. As imagens do app estão em [`mockups`](../mockups/README.md#novidades-da-v090-design-v6-e-continuar-com-google).
 - **Barra de força da nova senha** com o nome do nível: Senha fraca, média, boa e forte.
 - **Ilustrações:** o homem foi redesenhado, e a logo do vaso com coração aparece na notificação do código. No notebook da tela Criar nova senha aparece a logo da empresa.
 
