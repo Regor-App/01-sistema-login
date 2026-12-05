@@ -6,12 +6,13 @@ Imagens de cada versão do design, separadas em uma pasta por tela. Os designs v
 
 | Pasta | Tela | Designs |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0, v1, v2, v3, v4, v5 |
-| [`cadastro/`](cadastro/README.md) | Criar conta | v0, v1, v2, v3, v4, v5 |
-| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v1, v2, v3, v4, v5 |
-| [`codigo/`](codigo/README.md) | Digite o código | v1, v2, v3, v4, v5 |
-| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v1, v2, v3, v4, v5 |
-| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v1, v2, v3, v4, v5 |
+| [`login/`](login/README.md) | Entrar | v0, v1, v2, v3, v4, v5, v6 |
+| [`cadastro/`](cadastro/README.md) | Criar conta | v0, v1, v2, v3, v4, v5, v6 |
+| [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v1, v2, v3, v4, v5, v6 |
+| [`codigo/`](codigo/README.md) | Digite o código | v1, v2, v3, v4, v5, v6 |
+| [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v1, v2, v3, v4, v5, v6 |
+| [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v1, v2, v3, v4, v5, v6 |
+| [`completar-cadastro/`](completar-cadastro/README.md) | Complete seu cadastro | v6 |
 
 Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `design-v1.jpg`...
 
@@ -25,8 +26,9 @@ Dentro de cada pasta, cada arquivo tem o nome do design: `design-v0.jpg`, `desig
 | **v3** | Cores do Regor e imagem na metade direita | v0.4.0 |
 | **v4** | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 |
 | **v5** | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 |
+| **v6** | Design final: rosa e coral, ilustrações novas, entrar com o Google | v0.9.0 |
 
-Os próximos designs serão `design-v6.png`, `design-v7.png`... dentro da pasta de cada tela, até chegar ao design final.
+O design v6 é o design final. Ele vai entrar no app na v0.9.0.
 
 A partir do design v4, as imagens são PNG em 2200 x 1400 (o dobro da janela de 1100 x 700), para ficarem nítidas no GitHub.
 
@@ -97,6 +99,33 @@ Design que entrou no app na **v0.6.0**. No app, o cadastro também pede nome de 
 | Digite o código | Criar nova senha | Senha alterada! |
 | --- | --- | --- |
 | ![Digite o código](codigo/design-v5.png) | ![Criar nova senha](nova-senha/design-v5.png) | ![Senha alterada](senha-alterada/design-v5.png) |
+
+## Design v6
+
+O design final, que vai entrar no app na **v0.9.0**. Ele parte das telas da pasta de design final do grupo e foi ajustado para o sistema de login. As cores são rosa (`#E9A296`) no fundo, coral (`#C4413A`) nos botões e links e vinho (`#3A1218`) no texto, com a fonte Noto Sans e o logo "regor." no canto. O formulário fica à esquerda e a ilustração à direita, dentro de um cartão com cantos arredondados.
+
+O que mudou em relação às telas originais do design final:
+
+- **Entrar com o Google:** o login e o cadastro ganharam uma linha com "ou" e o botão **Continuar com Google**.
+- **Tela nova, Complete seu cadastro:** aparece na primeira vez que a pessoa entra com o Google, para pedir a data de nascimento.
+- **Idade mínima de 15 anos** no cadastro e na tela nova.
+- **Saíram** o "Manter conectado" do login e a caixa "Concordo com os Termos de Uso" do cadastro.
+- **Barra de força da nova senha** com o nome do nível: Senha fraca, média, boa e forte.
+- **Ilustrações:** o homem foi redesenhado, e a logo do vaso com coração aparece na notificação do código. No notebook da tela Criar nova senha aparece a logo da empresa.
+
+O nome de usuário, que o app pede desde a v0.5.0, não aparece nestas imagens.
+
+| Entrar | Criar conta | Complete seu cadastro |
+| --- | --- | --- |
+| ![Entrar](login/design-v6.png) | ![Criar conta](cadastro/design-v6.png) | ![Complete seu cadastro](completar-cadastro/design-v6.png) |
+
+| Esqueceu a senha? | Digite o código | Criar nova senha |
+| --- | --- | --- |
+| ![Esqueceu a senha](esqueceu-senha/design-v6.png) | ![Digite o código](codigo/design-v6.png) | ![Criar nova senha](nova-senha/design-v6.png) |
+
+| Senha alterada! | Senha forte | Menos de 15 anos |
+| --- | --- | --- |
+| ![Senha alterada](senha-alterada/design-v6.png) | ![Senha forte](nova-senha/design-v6-forte.png) | ![Menos de 15 anos](completar-cadastro/design-v6-erro.png) |
 
 Mais telas tiradas do app, com mensagens de erro, estão em [`mockups/`](../mockups/README.md) (uma pasta por tela: `v0.0.0*.png` a `v0.2.0*.png` para o design v0, `v0.3.0*.png` para o design v2 e `v0.4.0*.png` para o design v3).
 

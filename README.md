@@ -117,7 +117,7 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/README.md) |
 | v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/README.md) |
 
-O design v4 entrou no app na v0.5.0 e o design v5 (azul), na v0.6.0. O próximo, o design v6, será o design final.
+O design v4 entrou no app na v0.5.0 e o design v5 (azul), na v0.6.0. O design v6, que é o design final, já está em [`wireframes`](documentos/interface-ux/wireframes/README.md#design-v6) e vai entrar no app na v0.9.0.
 
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
