@@ -304,6 +304,89 @@
     -fx-text-fill: #2F8A5B;
 }
 
+.forca-barra {
+    -fx-min-height: 5px;
+    -fx-pref-height: 5px;
+    -fx-max-height: 5px;
+    -fx-background-radius: 3px;
+    -fx-background-color: #EDE3E1;
+}
+
+.forca-barra.nivel-1 {
+    -fx-background-color: #F0A598;
+}
+
+.forca-barra.nivel-2 {
+    -fx-background-color: #E0796E;
+}
+
+.forca-barra.nivel-3 {
+    -fx-background-color: #C4413A;
+}
+
+.forca-barra.nivel-4 {
+    -fx-background-color: #2F8A5B;
+}
+
+.forca-texto {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.forca-texto.nivel-1 {
+    -fx-text-fill: #D9675B;
+}
+
+.forca-texto.nivel-2 {
+    -fx-text-fill: #C4413A;
+}
+
+.forca-texto.nivel-3 {
+    -fx-text-fill: #A8332D;
+}
+
+.forca-texto.nivel-4 {
+    -fx-text-fill: #2F8A5B;
+}
+
+.regra {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6B5D60;
+}
+
+.regra-ok {
+    -fx-text-fill: #3A1218;
+}
+
+.regra-bolinha {
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+    -fx-background-color: #D9C6C2, #FFFFFF;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 8px;
+}
+
+.regra-ok .regra-bolinha {
+    -fx-background-color: #2F8A5B;
+    -fx-background-insets: 0;
+}
+
+.regra-certo {
+    -fx-fill: transparent;
+    -fx-stroke: transparent;
+    -fx-stroke-width: 3.5px;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.regra-ok .regra-certo {
+    -fx-stroke: #FFFFFF;
+}
+
 .circulo-concluido {
     -fx-min-width: 64px;
     -fx-min-height: 64px;

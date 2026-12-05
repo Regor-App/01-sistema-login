@@ -1,5 +1,6 @@
 package com.sistemalogin.controller;
 
+import javafx.beans.property.StringProperty;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
@@ -43,6 +44,10 @@ public class CampoSenha extends StackPane {
 
     public String getText() {
         return campoOculto.getText();
+    }
+
+    public StringProperty textProperty() {
+        return campoOculto.textProperty();
     }
 
     public void setText(String texto) {

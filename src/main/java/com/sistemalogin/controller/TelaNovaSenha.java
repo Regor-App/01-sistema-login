@@ -29,6 +29,9 @@ public class TelaNovaSenha extends Tela {
         Label subtitulo = criarSubtitulo("Escolha uma senha que você ainda não usou aqui.");
 
         CampoSenha campoSenha = new CampoSenha("Digite a nova senha");
+        MedidorSenha medidor = new MedidorSenha();
+        campoSenha.textProperty().addListener((obs, antigo, atual) -> medidor.atualizar(atual));
+
         CampoSenha campoConfirmar = new CampoSenha("Repita a nova senha");
 
         Label mensagem = criarMensagem();
@@ -56,8 +59,7 @@ public class TelaNovaSenha extends Tela {
         VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
-                criarGrupo("Nova senha", campoSenha),
-                criarDica("Mínimo de " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres."),
+                new VBox(10, criarGrupo("Nova senha", campoSenha), medidor),
                 criarGrupo("Confirmar nova senha", campoConfirmar),
                 btnAlterar,
                 mensagem);

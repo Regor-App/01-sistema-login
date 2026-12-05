@@ -27,6 +27,38 @@ public final class Validacao {
         return senha != null && senha.length() >= TAMANHO_MINIMO_SENHA;
     }
 
+    public static boolean temLetraMaiuscula(String senha) {
+        return senha != null && senha.chars().anyMatch(Character::isUpperCase);
+    }
+
+    public static boolean temNumero(String senha) {
+        return senha != null && senha.chars().anyMatch(Character::isDigit);
+    }
+
+    public static boolean temSimbolo(String senha) {
+        return senha != null && senha.chars().anyMatch(c -> !Character.isLetterOrDigit(c) && !Character.isWhitespace(c));
+    }
+
+    public static int forcaDaSenha(String senha) {
+        if (senha == null || senha.isEmpty()) {
+            return 0;
+        }
+        int forca = 0;
+        if (senhaValida(senha)) {
+            forca++;
+        }
+        if (temLetraMaiuscula(senha)) {
+            forca++;
+        }
+        if (temNumero(senha)) {
+            forca++;
+        }
+        if (temSimbolo(senha)) {
+            forca++;
+        }
+        return Math.max(forca, 1);
+    }
+
     public static boolean dataNascimentoValida(LocalDate data) {
         return data != null && !data.isAfter(LocalDate.now()) && data.getYear() >= ANO_MINIMO;
     }
