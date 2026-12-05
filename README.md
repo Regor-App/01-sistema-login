@@ -96,8 +96,7 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 
 ### O que entrou na v0.7.1
 - Data de nascimento com as barras automáticas: a pessoa digita só os números (`10052005` vira `10/05/2005`), com a classe nova `CampoData`
-- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes) ou da idade, o campo e o nome dele ficam vermelhos e o campo treme.
-- O botão **Continuar com Google** fica no login e no cadastro. O servidor ainda não tem rota para o Google, então aparece **O login com o Google ainda não funciona pelo servidor.** Com o `RepositorioMemoria`, ele usa uma conta de exemplo (Maria, `maria@gmail.com`) e abre a tela **Complete seu cadastro**, que pede só a data de nascimento. O vermelho some quando a pessoa digita de novo
+- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme. O vermelho some quando a pessoa digita de novo
 
 ### O que entrou na v0.8.0
 - Classe nova `Sessao`: guarda o token do login num arquivo do computador (`.regor/sessao.txt`, na pasta do usuário). O arquivo tem só o token: nem a senha nem os dados da conta
@@ -108,7 +107,7 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 ### O que entrou na v0.9.0
 - Saíram a tela **Início**, o botão **Sair** e o token guardado no computador (classe `Sessao`). A tela depois do login, o **Sair** e o entrar direto ficam para o projeto livre. O app sempre abre no login, e o login mostra de novo **Login realizado com sucesso!**, agora em verde
 - Visual do **design v6** (rosa e coral, o design final): fundo rosa com um cartão, formulário à esquerda e ilustração à direita, campos com borda, fonte Noto Sans e os passos da recuperação em cima do formulário (`01/03`, `02/03`, `03/03`), com o **Voltar**
-- Idade mínima de **15 anos** no cadastro: **Você precisa ter 15 anos ou mais para usar o Regor.**
+- Idade mínima de **15 anos** no cadastro: **Você precisa ter 15 anos ou mais para usar o Regor.** O campo da data fica vermelho e treme
 - Força da senha na **Criar nova senha**: 4 barrinhas com o nome (**Senha fraca**, **Senha média**, **Senha boa** ou **Senha forte**) e 4 dicas que ficam verdes (classe nova `MedidorSenha`). Só os 8 caracteres continuam obrigatórios
 - Botão **Continuar com Google** no login e no cadastro, e a tela nova **Complete seu cadastro** (`TelaCompletarCadastro`), que pede a data de nascimento na primeira vez. O servidor ainda não tem rota para o Google, então com ele aparece **O login com o Google ainda não funciona pelo servidor.** Com o `RepositorioMemoria`, o botão usa uma conta de exemplo
 
