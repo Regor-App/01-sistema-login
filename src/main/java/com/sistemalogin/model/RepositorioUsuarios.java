@@ -7,4 +7,6 @@ public interface RepositorioUsuarios {
     Usuario autenticar(String username, String senha);
 
     Usuario buscarPorEmail(String email);
+
+    String getToken();
 }

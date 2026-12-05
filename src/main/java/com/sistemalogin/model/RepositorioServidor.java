@@ -27,6 +27,7 @@ public class RepositorioServidor implements RepositorioUsuarios {
                 .build();
     }
 
+    @Override
     public String getToken() {
         return token;
     }

@@ -42,6 +42,11 @@ public class RepositorioMemoria implements RepositorioUsuarios {
         return null;
     }
 
+    @Override
+    public String getToken() {
+        return null;
+    }
+
     public Usuario buscarPorUsername(String username) {
         for (Usuario usuario : usuarios) {
             if (usuario.getUsername().equalsIgnoreCase(username)) {

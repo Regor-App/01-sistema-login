@@ -41,7 +41,7 @@ public class TelaLogin extends Tela {
 
             try {
                 if (app.getRepositorio().autenticar(username, senha) != null) {
-                    mensagem.setText("Login realizado com sucesso!");
+                    app.entrar();
                 } else {
                     mensagem.setText("Usuário ou senha incorretos.");
                     marcarErro(campoSenha);
