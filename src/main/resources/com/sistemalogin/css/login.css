@@ -56,6 +56,7 @@
 }
 
 .titulo {
+    -fx-line-spacing: -8px;
     -fx-font-size: 36px;
     -fx-font-weight: bold;
     -fx-text-fill: #3A1218;
@@ -411,4 +412,76 @@
     -fx-stroke-width: 2.6px;
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
+}
+
+.ilustracao-completar-cadastro {
+    -fx-background-image: url("../imagens/ilustracao-completar-cadastro.png");
+}
+
+.ou-linha {
+    -fx-min-height: 1px;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+    -fx-background-color: #F0C6BC;
+}
+
+.ou-texto {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6B5D60;
+}
+
+.botao-google {
+    -fx-pref-height: 44px;
+    -fx-background-color: #F0C6BC, #FFFFFF;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 12px, 10.5px;
+    -fx-text-fill: #3A1218;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.botao-google:hover {
+    -fx-background-color: #E7AFA3, #FFFDFC;
+}
+
+.botao-google:focused {
+    -fx-background-color: #3A1218, #FFFFFF;
+    -fx-background-insets: 0, 2;
+}
+
+.conta-google {
+    -fx-padding: 10px 14px 10px 10px;
+    -fx-background-color: #F0C6BC, #FFFFFF;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 12px, 10.5px;
+}
+
+.avatar {
+    -fx-min-width: 36px;
+    -fx-min-height: 36px;
+    -fx-pref-width: 36px;
+    -fx-pref-height: 36px;
+    -fx-max-width: 36px;
+    -fx-max-height: 36px;
+    -fx-background-color: #F0C6BC, #FBE6E2;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 18px;
+}
+
+.avatar-letra {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C4413A;
+}
+
+.conta-nome {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3A1218;
+}
+
+.conta-email {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6B5D60;
 }

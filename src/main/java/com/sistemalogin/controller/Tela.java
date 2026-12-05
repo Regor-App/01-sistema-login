@@ -1,9 +1,12 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.ErroServidorException;
+import com.sistemalogin.model.Usuario;
 
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -15,6 +18,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import javafx.util.Duration;
 
@@ -162,6 +166,57 @@ public abstract class Tela {
         Button link = new Button(texto);
         link.getStyleClass().add("botao-link");
         return link;
+    }
+
+    protected VBox criarEntrarComGoogle(Label mensagem) {
+        Region linhaEsquerda = new Region();
+        Region linhaDireita = new Region();
+        linhaEsquerda.getStyleClass().add("ou-linha");
+        linhaDireita.getStyleClass().add("ou-linha");
+        HBox.setHgrow(linhaEsquerda, Priority.ALWAYS);
+        HBox.setHgrow(linhaDireita, Priority.ALWAYS);
+        Label ou = new Label("ou");
+        ou.getStyleClass().add("ou-texto");
+        HBox linhaOu = new HBox(12, linhaEsquerda, ou, linhaDireita);
+        linhaOu.setAlignment(Pos.CENTER);
+
+        Button btnGoogle = new Button("Continuar com Google", criarLogoGoogle());
+        btnGoogle.getStyleClass().add("botao-google");
+        btnGoogle.setGraphicTextGap(10);
+        btnGoogle.setMaxWidth(Double.MAX_VALUE);
+        btnGoogle.setOnAction(e -> {
+            try {
+                Usuario conta = app.getRepositorio().entrarComGoogle();
+                if (conta.getDataNascimento() == null) {
+                    app.mostrarTelaCompletarCadastro(conta);
+                } else {
+                    mostrarSucesso(mensagem, "Login realizado com sucesso!");
+                }
+            } catch (ErroServidorException erro) {
+                mensagem.setText(erro.getMessage());
+            }
+        });
+
+        return new VBox(12, linhaOu, btnGoogle);
+    }
+
+    protected Group criarLogoGoogle() {
+        String[][] partes = {
+                {"#FFC107", "M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"},
+                {"#FF3D00", "M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"},
+                {"#4CAF50", "M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"},
+                {"#1976D2", "M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"}
+        };
+        Group desenho = new Group();
+        for (String[] parte : partes) {
+            SVGPath caminho = new SVGPath();
+            caminho.setFill(Color.web(parte[0]));
+            caminho.setContent(parte[1]);
+            desenho.getChildren().add(caminho);
+        }
+        desenho.setScaleX(0.42);
+        desenho.setScaleY(0.42);
+        return new Group(desenho);
     }
 
     protected HBox criarLinkVoltar(String texto, Runnable acao) {

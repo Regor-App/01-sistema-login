@@ -3,6 +3,7 @@ package com.sistemalogin;
 import com.sistemalogin.controller.Tela;
 import com.sistemalogin.controller.TelaCadastro;
 import com.sistemalogin.controller.TelaCodigo;
+import com.sistemalogin.controller.TelaCompletarCadastro;
 import com.sistemalogin.controller.TelaEsqueciSenha;
 import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.controller.TelaNovaSenha;
@@ -10,6 +11,7 @@ import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RecuperacaoSenha;
 import com.sistemalogin.model.RepositorioServidor;
 import com.sistemalogin.model.RepositorioUsuarios;
+import com.sistemalogin.model.Usuario;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -54,6 +56,10 @@ public class LoginApp extends Application {
 
     public void mostrarTelaCadastro() {
         trocarTela(new TelaCadastro(this));
+    }
+
+    public void mostrarTelaCompletarCadastro(Usuario conta) {
+        trocarTela(new TelaCompletarCadastro(this, conta));
     }
 
     public void mostrarTelaEsqueciSenha() {

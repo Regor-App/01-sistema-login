@@ -1,5 +1,7 @@
 package com.sistemalogin.model;
 
+import java.time.LocalDate;
+
 public interface RepositorioUsuarios {
 
     ResultadoCadastro cadastrar(Usuario novo);
@@ -9,4 +11,8 @@ public interface RepositorioUsuarios {
     Usuario buscarPorEmail(String email);
 
     String getToken();
+
+    Usuario entrarComGoogle();
+
+    void completarCadastro(Usuario conta, LocalDate dataNascimento);
 }

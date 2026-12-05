@@ -124,7 +124,8 @@ public class TelaCadastro extends Tela {
                         criarGrupo("Confirmar senha", campoConfirmar)),
                 criarDica("Mínimo de " + Validacao.TAMANHO_MINIMO_SENHA + " caracteres."),
                 btnSalvar,
-                mensagem);
+                mensagem,
+                criarEntrarComGoogle(mensagem));
 
         return criarColuna(cabecalho, formulario, linhaLogin);
     }

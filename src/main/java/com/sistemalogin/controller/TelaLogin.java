@@ -68,7 +68,8 @@ public class TelaLogin extends Tela {
                 criarGrupo("Senha", campoSenha),
                 linhaEsqueci,
                 btnEntrar,
-                mensagem);
+                mensagem,
+                criarEntrarComGoogle(mensagem));
         linhaEsqueci.setPadding(new Insets(-8, 0, -4, 0));
 
         return criarColuna(cabecalho, formulario, linhaCadastro);

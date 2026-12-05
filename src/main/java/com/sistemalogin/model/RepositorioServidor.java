@@ -7,6 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,6 +16,7 @@ public class RepositorioServidor implements RepositorioUsuarios {
     private static final String SEM_CONEXAO = "Não foi possível conectar ao servidor.";
     private static final String ERRO_NO_SERVIDOR = "O servidor teve um erro. Tente de novo mais tarde.";
     private static final String SEM_RECUPERACAO = "A recuperação de senha ainda não funciona pelo servidor.";
+    private static final String SEM_GOOGLE = "O login com o Google ainda não funciona pelo servidor.";
 
     private final String endereco;
     private final HttpClient cliente;
@@ -86,6 +88,16 @@ public class RepositorioServidor implements RepositorioUsuarios {
     @Override
     public Usuario buscarPorEmail(String email) {
         throw new ErroServidorException(SEM_RECUPERACAO);
+    }
+
+    @Override
+    public Usuario entrarComGoogle() {
+        throw new ErroServidorException(SEM_GOOGLE);
+    }
+
+    @Override
+    public void completarCadastro(Usuario conta, LocalDate dataNascimento) {
+        throw new ErroServidorException(SEM_GOOGLE);
     }
 
     private HttpResponse<String> enviar(String rota, String json) {

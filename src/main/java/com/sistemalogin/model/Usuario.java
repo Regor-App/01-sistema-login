@@ -38,6 +38,10 @@ public class Usuario {
         return senha;
     }
 
+    public void setDataNascimento(LocalDate dataNascimento) {
+        this.dataNascimento = dataNascimento;
+    }
+
     public void setSenha(String senha) {
         this.senha = senha;
     }
