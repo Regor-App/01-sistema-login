@@ -9,10 +9,11 @@ Cada versão do design da tela **Digite o código**, da mais antiga para a mais 
 | [`design-v3.jpg`](design-v3.jpg) | v3 | Cores do Regor e imagem na metade direita | v0.4.0 |
 | [`design-v4.png`](design-v4.png) | v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 |
 | [`design-v5.png`](design-v5.png) | v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 |
+| [`design-v6.png`](design-v6.png) | v6 | Rosa e coral (design final), código em 6 quadrados e logo do vaso na notificação | v0.9.0 |
 
-| Design v1 | Design v2 | Design v3 | Design v4 | Design v5 |
-| --- | --- | --- | --- | --- |
-| ![Design v1](design-v1.jpg) | ![Design v2](design-v2.jpg) | ![Design v3](design-v3.jpg) | ![Design v4](design-v4.png) | ![Design v5](design-v5.png) |
+| Design v1 | Design v2 | Design v3 | Design v4 | Design v5 | Design v6 |
+| --- | --- | --- | --- | --- | --- |
+| ![Design v1](design-v1.jpg) | ![Design v2](design-v2.jpg) | ![Design v3](design-v3.jpg) | ![Design v4](design-v4.png) | ![Design v5](design-v5.png) | ![Design v6](design-v6.png) |
 
 Esta tela começou no design v1, junto com a recuperação de senha.
 
