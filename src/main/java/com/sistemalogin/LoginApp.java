@@ -17,6 +17,7 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
@@ -42,6 +43,7 @@ public class LoginApp extends Application {
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         this.stage.setTitle("Regor");
+        this.stage.getIcons().add(new Image(getClass().getResourceAsStream("imagens/icone-app.png")));
         mostrarTelaLogin();
         this.stage.show();
     }

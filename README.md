@@ -172,7 +172,7 @@ Por isso, por enquanto, o login e o cadastro do app mostram **Não foi possível
 | `pom.xml` | Configuração Maven e dependências do JavaFX. |
 | [`src/`](src/README.md) | Código-fonte Java, o CSS das telas e as ilustrações do lado direito. |
 | [`documentos/`](documentos/README.md) | Diagramas de classes, fluxogramas de navegação, desenhos do design e imagens das telas. |
-| [`recursos/`](recursos/README.md) | Logos do Regor e pasta para ícones. |
+| [`recursos/`](recursos/README.md) | Logos do Regor, ícone do app e ícones das telas. |
 | [`apoio/`](apoio/README.md) | Referências, tutoriais e materiais auxiliares. |
 
 ## Código atual

@@ -1,12 +1,12 @@
 # Recursos da interface
 
-Reúne os arquivos de imagem do sistema de login, como os logos do Regor.
+Reúne os arquivos de imagem do sistema de login: os logos e os ícones do Regor.
 
 ## Conteúdo atual
 
 | Subpasta | Finalidade |
 | --- | --- |
-| [`icones/`](icones/README.md) | Pasta preparada para ícones das telas (por exemplo, mostrar e ocultar senha). Ainda vazia. |
+| [`icones/`](icones/README.md) | Ícone do app (vaso com coração da logo v7) e os ícones das telas em SVG (olho, calendário, seta, Google, sinal de certo). |
 | [`imagens/`](imagens/README.md) | Logos do Regor (v0 a v7) e outras imagens da interface. |
 
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
