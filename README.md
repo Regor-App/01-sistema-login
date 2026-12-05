@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v0.7.1 - Em desenvolvimento · **Design:** v5 (azul)
+**Status:** v0.8.0 - Em desenvolvimento · **Design:** v5 (azul)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -98,6 +98,12 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Data de nascimento com as barras automáticas: a pessoa digita só os números (`10052005` vira `10/05/2005`), com a classe nova `CampoData`
 - Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme. O vermelho some quando a pessoa digita de novo
 
+### O que entrou na v0.8.0
+- Classe nova `Sessao`: guarda o token do login num arquivo do computador (`.regor/sessao.txt`, na pasta do usuário). O arquivo tem só o token: nem a senha nem os dados da conta
+- Da próxima vez que o app abrir, se o token estiver guardado, a pessoa entra direto, sem digitar a senha
+- Tela nova `TelaInicio`, que aparece depois do login, com o botão **Sair**. Sair apaga o token e volta para o login
+- A interface `RepositorioUsuarios` ganhou `getToken()`
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -124,12 +130,13 @@ Este repositório reúne o módulo responsável pela entrada no sistema. Nesta e
 Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor (`regor_backend`, do projeto livre), no endereço `http://127.0.0.1:8081/api/auth`.
 
 - Campos vazios exibem uma mensagem de validação.
-- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** e o app guarda o token que o servidor devolve.
+- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, o app guarda o token que o servidor devolve e abre a tela **Início**.
 - Nome de usuário ou senha errados exibem **Usuário ou senha incorretos.** O olho no campo de senha mostra o que foi digitado.
 - O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, data de nascimento (só os números: as barras aparecem sozinhas), e-mail, senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
 - Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme.
 - Se o servidor estiver desligado, aparece **Não foi possível conectar ao servidor.** Se ele responder com erro (por exemplo, com o banco fora do ar), aparece **O servidor teve um erro. Tente de novo mais tarde.**
 - O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`.
+- Com o token guardado, da próxima vez o app abre direto na tela **Início**. O botão **Sair** apaga o token e volta para o login.
 - A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
 
 O `RepositorioMemoria` continua no projeto: guarda as contas numa lista (`ArrayList`), com a senha sem criptografia, e já vem com `root` / `toor`. Ele serve para testar as telas sem servidor.
@@ -141,7 +148,8 @@ A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_bac
 - ainda não tem rota de login no servidor (o login é feito direto no Supabase, pelo e-mail);
 - a tabela de perfis ainda não tem nome de usuário nem data de nascimento;
 - o cadastro recebe só nome, e-mail e senha;
-- ainda não tem as rotas da recuperação de senha.
+- ainda não tem as rotas da recuperação de senha;
+- ainda não tem a rota de login pelo token. Por isso, quando o app abre com um token guardado, ele entra direto sem conferir o token com o servidor.
 
 Por isso, por enquanto, o login e o cadastro do app mostram **Não foi possível conectar ao servidor.** O `RepositorioServidor` vai ser adaptado ao servidor novo numa próxima versão.
 
@@ -167,25 +175,27 @@ Entre os arquivos atuais estão:
 - `controller/TelaLogin.java`: tela de login e validação do acesso
 - `controller/TelaCadastro.java`: tela de cadastro
 - `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
+- `controller/TelaInicio.java`: tela de quem já entrou, com o botão **Sair**
 - `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
 - `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
 - `controller/CampoData.java`: campo da data de nascimento, que põe as barras sozinho
 - `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
-- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar e buscar pelo e-mail)
+- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar, buscar pelo e-mail e devolver o token do login)
 - `model/RepositorioServidor.java`: faz o login e o cadastro pelo servidor (implementa `RepositorioUsuarios`)
 - `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`), para testar sem servidor
 - `model/ResultadoCadastro.java`: enum com as respostas do cadastro
 - `model/ErroServidorException.java`: exceção usada quando o servidor não responde ou responde com erro
 - `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
 - `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha e data de nascimento)
+- `model/Sessao.java`: guarda, lê e apaga o token do login no computador
 - `module-info.java`: módulo `com.sistemalogin`
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas.
 
-## Documentação da versão atual (v0.7.1)
+## Documentação da versão atual (v0.8.0)
 
-- [Diagrama de classes v0.7.1](documentos/uml/diagrama-classes/v0.7.1.md)
-- [Fluxograma de navegação v0.7.1](documentos/interface-ux/prototipos/fluxo-navegacao/v0.7.1.md)
+- [Diagrama de classes v0.8.0](documentos/uml/diagrama-classes/v0.8.0.md)
+- [Fluxograma de navegação v0.8.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.8.0.md)
 - [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
 - [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
 
