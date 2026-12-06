@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v0.9.0 - Em desenvolvimento · **Design:** v6 (rosa e coral, design final)
+**Status:** v1.0.0 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -111,6 +111,13 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Força da senha na **Criar nova senha**: 4 barrinhas com o nome (**Senha fraca**, **Senha média**, **Senha boa** ou **Senha forte**) e 4 dicas que ficam verdes (classe nova `MedidorSenha`). Só os 8 caracteres continuam obrigatórios
 - Botão **Continuar com Google** no login e no cadastro, e a tela nova **Complete seu cadastro** (`TelaCompletarCadastro`), que pede a data de nascimento na primeira vez. O servidor ainda não tem rota para o Google, então com ele aparece **O login com o Google ainda não funciona pelo servidor.** Com o `RepositorioMemoria`, o botão usa uma conta de exemplo
 
+### O que entrou na v1.0.0
+- Primeira versão completa do sistema de login: login, cadastro, recuperação de senha e **Continuar com Google**, no design v6
+- O código é o mesmo da v0.9.0. Só a versão do `pom.xml` mudou para `1.0.0`
+- O diagrama de classes e o fluxograma da v0.9.0 valem também para a v1.0.0
+- As telas foram testadas de novo com o `RepositorioMemoria`, e o teste passou inteiro
+- Ainda falta testar com o banco de dados de verdade (veja a [situação do servidor](#situação-do-servidor)). Se aparecer erro nesse teste, a correção sai na v1.0.1
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -203,7 +210,9 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
 
-## Documentação da versão atual (v0.9.0)
+## Documentação da versão atual (v1.0.0)
+
+O código da v1.0.0 é igual ao da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0.
 
 - [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
 - [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
