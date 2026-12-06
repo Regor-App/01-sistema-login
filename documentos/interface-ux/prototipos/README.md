@@ -4,7 +4,7 @@ Fluxogramas da navegação entre as telas, um para cada versão do sistema. Os f
 
 ## Conteúdo atual
 
-- [`fluxo-navegacao/`](fluxo-navegacao/README.md): fluxogramas de navegação, um por versão do sistema (`v0.0.0.md` a `v0.9.0.md`). O da v0.5.1 vale também para a v0.5.2. O da v0.3.0 vale também para a v0.4.0.
+- [`fluxo-navegacao/`](fluxo-navegacao/README.md): fluxogramas de navegação, um por versão do sistema (`v0.0.0.md` a `v0.9.0.md`). O da v0.5.1 vale também para a v0.5.2. O da v0.3.0 vale também para a v0.4.0. O da v0.9.0 vale também para a v1.0.0.
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
 ## Como utilizar
