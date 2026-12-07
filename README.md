@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v1.0.1 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
+**Status:** v1.0.2 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -124,6 +124,12 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - As imagens dos designs v2 a v6 saíram de `wireframes`, porque têm cor e ilustração. Em `wireframes` ficaram só os desenhos a lápis (designs v0 e v1)
 - O código não mudou
 
+### O que entrou na v1.0.2
+- O app agora aponta para o servidor novo do projeto livre, na porta **8080** (`http://127.0.0.1:8080/api/auth`). Antes era a 8081, do servidor antigo
+- O cadastro manda o nome completo no campo `displayName`, que é o nome que o servidor novo procura. Antes ia como `fullName`, e o servidor novo não achava o nome
+- O cadastro também aceita a resposta **202** do servidor novo (pedido recebido, confirmação pelo e-mail) como conta criada
+- O login ainda depende da rota `POST /api/auth/login`, que o servidor novo ainda não tem (veja a [situação do servidor](#situação-do-servidor))
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -150,7 +156,7 @@ Este repositório reúne o módulo responsável pela entrada no sistema. Nesta e
 
 ## Funcionamento atual
 
-Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor (`regor_backend`, do projeto livre), no endereço `http://127.0.0.1:8081/api/auth`.
+Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor, do projeto livre. Desde a v1.0.2, o endereço é `http://127.0.0.1:8080/api/auth`.
 
 - Campos vazios exibem uma mensagem de validação.
 - O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** em verde. O token que o servidor devolve fica só na memória do `RepositorioServidor`: o app não guarda nada no computador.
@@ -175,7 +181,14 @@ A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_bac
 - ainda não tem as rotas da recuperação de senha;
 - ainda não tem a rota do login com o Google para este app.
 
-Por isso, por enquanto, o login e o cadastro do app mostram **Não foi possível conectar ao servidor.** O `RepositorioServidor` vai ser adaptado ao servidor novo numa próxima versão.
+Na v1.0.2, o `RepositorioServidor` foi ajustado ao servidor novo: porta 8080, nome no campo `displayName` e a resposta 202 aceita no cadastro. O nome de usuário e a data de nascimento continuam indo junto, mas o servidor novo ainda não guarda esses dados.
+
+Com o servidor novo ligado:
+
+- o cadastro vai para o servidor, que pede a confirmação pelo e-mail;
+- o login mostra **O servidor teve um erro. Tente de novo mais tarde.**, porque a rota de login ainda não existe lá.
+
+Com o servidor desligado, os dois mostram **Não foi possível conectar ao servidor.**
 
 ## Estrutura
 
@@ -216,9 +229,9 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
 
-## Documentação da versão atual (v1.0.1)
+## Documentação da versão atual (v1.0.2)
 
-O código da v1.0.1 é igual ao da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0.
+As classes e as telas da v1.0.2 são as mesmas da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0. Só mudou o endereço do servidor (agora na porta 8080) e o campo do nome no cadastro.
 
 - [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
 - [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
@@ -236,7 +249,7 @@ mvn clean javafx:run
 
 No IntelliJ: aba **Maven** → **Plugins** → **javafx** → **javafx:run**.
 
-Para o login e o cadastro funcionarem, o servidor precisa estar ligado em `http://127.0.0.1:8081`. Veja a [situação do servidor](#situação-do-servidor).
+Para o login e o cadastro funcionarem, o servidor precisa estar ligado em `http://127.0.0.1:8080`. Veja a [situação do servidor](#situação-do-servidor).
 
 ## Fluxo de contribuição
 

@@ -12,7 +12,7 @@ Esta pasta contém o código-fonte do módulo de login.
 - `main/resources/com/sistemalogin/imagens/`: ilustrações do lado direito do cartão, uma por tela (`ilustracao-*.png`), o fundo rosa da janela (`fundo.png`) e o ícone da janela (`icone-app.png`).
 - [`.gitkeep`](.gitkeep): marcador que mantém a pasta no Git.
 
-O `TelaCadastro` guarda as contas no repositório (`RepositorioUsuarios`), e o `TelaLogin` confere o login nele. Desde a v0.7.0 o repositório é um `RepositorioServidor`, que manda os dados para o servidor em `http://127.0.0.1:8081/api/auth`.
+O `TelaCadastro` guarda as contas no repositório (`RepositorioUsuarios`), e o `TelaLogin` confere o login nele. Desde a v0.7.0 o repositório é um `RepositorioServidor`, que manda os dados para o servidor em `http://127.0.0.1:8080/api/auth` (porta 8080 desde a v1.0.2).
 
 Na recuperação de senha, o `TelaEsqueciSenha` cria uma `RecuperacaoSenha`, que passa pelo `TelaCodigo` e pelo `TelaNovaSenha` até trocar a senha da conta.
 
