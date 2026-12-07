@@ -41,13 +41,13 @@ public class RepositorioServidor implements RepositorioUsuarios {
                 + "\"email\":" + texto(novo.getEmail()) + ","
                 + "\"username\":" + texto(novo.getUsername()) + ","
                 + "\"password\":" + texto(novo.getSenha()) + ","
-                + "\"fullName\":" + texto(novo.getNomeCompleto()) + ","
+                + "\"displayName\":" + texto(novo.getNomeCompleto()) + ","
                 + "\"birthDate\":" + data
                 + "}";
 
         HttpResponse<String> resposta = enviar("/register", json);
 
-        if (resposta.statusCode() == 201) {
+        if (resposta.statusCode() == 201 || resposta.statusCode() == 202) {
             return ResultadoCadastro.CRIADO;
         }
         if (resposta.statusCode() == 409) {
