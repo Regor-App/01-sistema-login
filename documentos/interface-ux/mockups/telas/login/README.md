@@ -46,6 +46,6 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | --- | --- | --- |
 | ![Login no design v6, com o Continuar com Google](v0.9.0.png) | ![Login aceito: Login realizado com sucesso! em verde](v0.9.0-sucesso.png) | ![Continuar com Google com o servidor: ainda não funciona](v0.9.0-google-sem-servidor.png) |
 
-A explicação de cada versão está no [README de `mockups`](../README.md).
+A explicação de cada versão está no [README de `telas`](../README.md).
 
-[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../../README.md)

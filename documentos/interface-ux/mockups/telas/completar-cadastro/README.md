@@ -14,6 +14,6 @@ Prints da tela **Complete seu cadastro** tirados do app. A tela aparece quando a
 
 O servidor ainda não tem rota para o Google, então estas imagens foram tiradas com o `RepositorioMemoria`, que usa uma conta de exemplo.
 
-A explicação de cada versão está no [README de `mockups`](../README.md).
+A explicação de cada versão está no [README de `telas`](../README.md).
 
-[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../../README.md)

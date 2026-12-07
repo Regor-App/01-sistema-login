@@ -24,6 +24,6 @@ Prints da tela **Criar nova senha** tirados do app, da versão mais antiga para 
 | --- | --- |
 | ![Criar nova senha no design v6 (passo 3)](v0.9.0.png) | ![Força da senha: Senha forte, com as 4 dicas verdes](v0.9.0-senha-forte.png) |
 
-A explicação de cada versão está no [README de `mockups`](../README.md).
+A explicação de cada versão está no [README de `telas`](../README.md).
 
-[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../../README.md)

@@ -23,6 +23,6 @@ Prints da tela **Esqueceu a senha?** tirados do app, da versão mais antiga para
 | --- |
 | ![Esqueceu a senha no design v6 (passo 1)](v0.9.0.png) |
 
-A explicação de cada versão está no [README de `mockups`](../README.md).
+A explicação de cada versão está no [README de `telas`](../README.md).
 
-[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)
+[Voltar à pasta anterior](../README.md) · [README do projeto](../../../../../README.md)
