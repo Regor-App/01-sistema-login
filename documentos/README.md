@@ -9,9 +9,9 @@ Reúne a documentação técnica e os estudos de interface do sistema de login.
 | [`interface-ux/`](interface-ux/README.md) | Desenhos a lápis (wireframes), imagens do design e prints das telas (mockups) e fluxogramas de navegação (protótipos). |
 | [`uml/`](uml/README.md) | Diagramas de classes de cada versão do sistema. |
 
-## Documentos da versão atual (v1.0.0)
+## Documentos da versão atual (v1.0.1)
 
-O código da v1.0.0 é igual ao da v0.9.0, então o diagrama, o fluxograma e as imagens das telas são os da v0.9.0.
+O código da v1.0.1 é igual ao da v0.9.0, então o diagrama, o fluxograma e as imagens das telas são os da v0.9.0.
 
 - [Diagrama de classes v0.9.0](uml/diagrama-classes/v0.9.0.md)
 - [Fluxograma de navegação v0.9.0](interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)

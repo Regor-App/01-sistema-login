@@ -15,7 +15,7 @@ Um diagrama de classes para cada versão do sistema, em Mermaid (aparece desenha
 | [`v0.7.0.md`](v0.7.0.md) | Diagrama de classes da versão v0.7.0, com o `RepositorioServidor`, o enum `ResultadoCadastro` e a `ErroServidorException`. |
 | [`v0.7.1.md`](v0.7.1.md) | Diagrama de classes da versão v0.7.1, com o `CampoData` e o `marcarErro(...)`. |
 | [`v0.8.0.md`](v0.8.0.md) | Diagrama de classes da versão v0.8.0, com a `Sessao`, a `TelaInicio` e o `getToken()` na interface. |
-| [`v0.9.0.md`](v0.9.0.md) | Diagrama de classes da versão v0.9.0: sem a `Sessao` e a `TelaInicio`, com a `TelaCompletarCadastro`, o `MedidorSenha` e o Google na interface. Vale também para a v1.0.0, que não mudou o código. |
+| [`v0.9.0.md`](v0.9.0.md) | Diagrama de classes da versão v0.9.0: sem a `Sessao` e a `TelaInicio`, com a `TelaCompletarCadastro`, o `MedidorSenha` e o Google na interface. Vale também para a v1.0.0 e a v1.0.1, que não mudaram o código. |
 
 Para uma versão nova, crie `v0.X.0.md` nesta pasta.
 

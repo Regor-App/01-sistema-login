@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v1.0.0 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
+**Status:** v1.0.1 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -118,19 +118,25 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - As telas foram testadas de novo com o `RepositorioMemoria`, e o teste passou inteiro
 - Ainda falta testar com o banco de dados de verdade (veja a [situação do servidor](#situação-do-servidor)). Se aparecer erro nesse teste, a correção sai na v1.0.1
 
+### O que entrou na v1.0.1
+- Saiu o print da tela **Início**, que era da v0.8.0
+- A pasta `mockups` foi dividida em duas: `mockups/design`, com as imagens dos designs v2 a v6 (como cada tela ia ficar), e `mockups/telas`, com os prints do app (como cada tela ficou)
+- As imagens dos designs v2 a v6 saíram de `wireframes`, porque têm cor e ilustração. Em `wireframes` ficaram só os desenhos a lápis (designs v0 e v1)
+- O código não mudou
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
 
 | Design | Como as telas são | Versão do sistema | Imagens do design | Telas no app |
 | --- | --- | --- | --- | --- |
-| v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`*/design-v0.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.0.0*.png` a `*/v0.2.0*.png`](documentos/interface-ux/mockups/README.md) |
+| v0 | Visual padrão do JavaFX (janela pequena) | v0.0.0 a v0.2.0 | [`*/design-v0.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.0.0*.png` a `*/v0.2.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
 | v1 | Rascunho a lápis (notebook) | v0.3.0 | [`*/design-v1.jpg`](documentos/interface-ux/wireframes/README.md) | — |
-| v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.3.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/wireframes/README.md) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/wireframes/README.md) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/README.md) |
-| v6 | Design final: rosa e coral, cartão com a ilustração à direita, entrar com o Google | v0.9.0 | [`*/design-v6.png`](documentos/interface-ux/wireframes/README.md#design-v6) | [`*/v0.9.0*.png`](documentos/interface-ux/mockups/README.md#novidades-da-v090-design-v6-e-continuar-com-google) |
+| v2 | Preto, branco e cinza, como ficou no app | v0.3.0 | [`*/design-v2.jpg`](documentos/interface-ux/mockups/design/README.md#design-v2) | [`*/v0.3.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
+| v3 | Cores do Regor e imagem na metade direita | v0.4.0 | [`*/design-v3.jpg`](documentos/interface-ux/mockups/design/README.md#design-v3) | [`*/v0.4.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
+| v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/mockups/design/README.md#design-v4) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
+| v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/mockups/design/README.md#design-v5) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
+| v6 | Design final: rosa e coral, cartão com a ilustração à direita, entrar com o Google | v0.9.0 | [`*/design-v6.png`](documentos/interface-ux/mockups/design/README.md#design-v6) | [`*/v0.9.0*.png`](documentos/interface-ux/mockups/telas/README.md#novidades-da-v090-design-v6-e-continuar-com-google) |
 
 O design v4 entrou no app na v0.5.0, o design v5 (azul), na v0.6.0, e o design v6, que é o design final, na v0.9.0.
 
@@ -210,14 +216,15 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
 
-## Documentação da versão atual (v1.0.0)
+## Documentação da versão atual (v1.0.1)
 
-O código da v1.0.0 é igual ao da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0.
+O código da v1.0.1 é igual ao da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0.
 
 - [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
 - [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
-- [Imagens das telas, por tela](documentos/interface-ux/mockups/README.md)
-- [Imagens do design, por tela](documentos/interface-ux/wireframes/README.md)
+- [Imagens das telas, por tela](documentos/interface-ux/mockups/telas/README.md)
+- [Imagens do design, por tela](documentos/interface-ux/mockups/design/README.md)
+- [Desenhos a lápis, por tela](documentos/interface-ux/wireframes/README.md)
 
 ## Como executar
 
