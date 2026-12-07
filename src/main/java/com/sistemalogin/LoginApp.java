@@ -33,7 +33,7 @@ public class LoginApp extends Application {
     private static final int LARGURA = 1100;
     private static final int ALTURA = 700;
     private static final double PARTE_DO_FORMULARIO = 1 / 2.1;
-    private static final String ENDERECO_SERVIDOR = "http://127.0.0.1:8081/api/auth";
+    private static final String ENDERECO_SERVIDOR = "http://127.0.0.1:8080/api/auth";
 
     private Stage stage;
 
