@@ -13,7 +13,6 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`codigo/`](codigo/README.md) | Digite o código | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.9.0 |
 | [`nova-senha/`](nova-senha/README.md) | Criar nova senha | v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.9.0 |
 | [`senha-alterada/`](senha-alterada/README.md) | Senha alterada! | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.9.0 |
-| [`inicio/`](inicio/README.md) | Início (depois do login, saiu na v0.9.0) | v0.8.0 |
 
 ## Todas as imagens
 
@@ -67,7 +66,6 @@ Imagens das telas tiradas do app em execução, separadas em uma pasta por tela.
 | [`login/v0.7.1-senha-errada.png`](login/v0.7.1-senha-errada.png) | Senha errada: o campo da senha fica vermelho e treme | v0.7.1 |
 | [`cadastro/v0.7.1-data.png`](cadastro/v0.7.1-data.png) | Data digitada só com números, as barras aparecem sozinhas | v0.7.1 |
 | [`cadastro/v0.7.1-senhas-diferentes.png`](cadastro/v0.7.1-senhas-diferentes.png) | Senhas diferentes: o confirmar fica vermelho e treme | v0.7.1 |
-| [`inicio/v0.8.0.png`](inicio/v0.8.0.png) | Tela Início, depois do login, com o botão Sair | v0.8.0 |
 | [`login/v0.9.0.png`](login/v0.9.0.png) | Login no design v6, com o Continuar com Google | v0.9.0 |
 | [`login/v0.9.0-sucesso.png`](login/v0.9.0-sucesso.png) | Login aceito: Login realizado com sucesso! em verde | v0.9.0 |
 | [`login/v0.9.0-google-sem-servidor.png`](login/v0.9.0-google-sem-servidor.png) | Continuar com Google com o servidor: ainda não funciona | v0.9.0 |
@@ -198,14 +196,6 @@ Na data de nascimento, a pessoa digita só os números e as barras aparecem sozi
 | Data com barras | Senhas diferentes | Senha errada no login |
 | --- | --- | --- |
 | ![Data com barras](cadastro/v0.7.1-data.png) | ![Senhas diferentes](cadastro/v0.7.1-senhas-diferentes.png) | ![Senha errada](login/v0.7.1-senha-errada.png) |
-
-## Novidades da v0.8.0: entrar direto e Sair
-
-Quando o login dá certo, o app guarda o token do servidor e abre a tela nova **Início**. Da próxima vez que o app abrir, a pessoa entra direto nela, sem digitar a senha. O botão **Sair** apaga o token e volta para o login. A imagem foi tirada com um servidor de teste.
-
-| Início |
-| --- |
-| ![Tela Início](inicio/v0.8.0.png) |
 
 ## Novidades da v0.9.0: design v6 e Continuar com Google
 
