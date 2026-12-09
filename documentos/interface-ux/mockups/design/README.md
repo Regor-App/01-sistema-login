@@ -1,12 +1,12 @@
 # Design
 
-Imagens de cada versão do design com cor e ilustração (designs v2 a v6), separadas em uma pasta por tela. Mostram como cada tela ia ficar, antes de o código ser feito. Os desenhos a lápis (designs v0 e v1) estão em [`wireframes/`](../../wireframes/README.md), e os prints do app rodando, em [`telas/`](../telas/README.md).
+Imagens de cada versão do design com cor e ilustração (designs v2 a v7), separadas em uma pasta por tela. Mostram como cada tela ia ficar, antes de o código ser feito. Os desenhos a lápis (designs v0 e v1) estão em [`wireframes/`](../../wireframes/README.md), e os prints do app rodando, em [`telas/`](../telas/README.md).
 
 ## Pastas
 
 | Pasta | Tela | Designs |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v2, v3, v4, v5, v6 |
+| [`login/`](login/README.md) | Entrar | v2, v3, v4, v5, v6, v7 |
 | [`cadastro/`](cadastro/README.md) | Criar conta | v2, v3, v4, v5, v6 |
 | [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v2, v3, v4, v5, v6 |
 | [`codigo/`](codigo/README.md) | Digite o código | v2, v3, v4, v5, v6 |
@@ -23,8 +23,9 @@ Imagens de cada versão do design com cor e ilustração (designs v2 a v6), sepa
 | **v4** | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 |
 | **v5** | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 |
 | **v6** | Design final: rosa e coral, ilustrações novas, entrar com o Google | v0.9.0 |
+| **v7** | O design v6 com a logo do Regor no lugar da ilustração do login | v1.1.0 |
 
-O design v6 é o design final. Ele entrou no app na v0.9.0.
+O design v6 é o design final. Ele entrou no app na v0.9.0. O design v7, da v1.1.0, muda só a tela de login.
 
 A partir do design v4, as imagens são PNG em 2200 x 1400 (o dobro da janela de 1100 x 700), para ficarem nítidas no GitHub.
 
@@ -104,5 +105,13 @@ O nome de usuário, que o app pede desde a v0.5.0, não aparece nestas imagens.
 | Senha alterada! | Senha forte | Menos de 15 anos |
 | --- | --- | --- |
 | ![Senha alterada](senha-alterada/design-v6.png) | ![Senha forte](nova-senha/design-v6-forte.png) | ![Menos de 15 anos](completar-cadastro/design-v6-erro.png) |
+
+## Design v7
+
+Design que entrou no app na **v1.1.0**. Mantém tudo do design v6 e muda só a tela **Entrar**: a ilustração da direita virou a logo do Regor, no estilo do painel do app do projeto livre. O rosto com óculos, em vinho (`#6E2A27`), fica num círculo branco com uma borda rosa, e embaixo aparecem o nome **Regor** e a frase **Seu espaço para conexões.** O fundo rosa-claro (`#FBE6E2`) e as formas nos cantos continuam.
+
+| Entrar |
+| --- |
+| ![Entrar](login/design-v7.png) |
 
 [Voltar à pasta anterior](../README.md) · [README do projeto](../../../../README.md)

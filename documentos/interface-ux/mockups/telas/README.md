@@ -6,7 +6,7 @@ Prints das telas tirados do app em execução, separados em uma pasta por tela. 
 
 | Pasta | Tela | Versões |
 | --- | --- | --- |
-| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.7.1, v0.9.0 |
+| [`login/`](login/README.md) | Entrar | v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.7.1, v0.9.0, v1.1.0 |
 | [`cadastro/`](cadastro/README.md) | Criar conta | v0.0.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.5.1, v0.6.0, v0.7.0, v0.7.1, v0.9.0 |
 | [`completar-cadastro/`](completar-cadastro/README.md) | Complete seu cadastro (Google) | v0.9.0 |
 | [`esqueceu-senha/`](esqueceu-senha/README.md) | Esqueceu a senha? | v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.9.0 |
@@ -80,6 +80,7 @@ Prints das telas tirados do app em execução, separados em uma pasta por tela. 
 | [`nova-senha/v0.9.0.png`](nova-senha/v0.9.0.png) | Criar nova senha (passo 3) | v0.9.0 |
 | [`nova-senha/v0.9.0-senha-forte.png`](nova-senha/v0.9.0-senha-forte.png) | Força da senha: Senha forte | v0.9.0 |
 | [`senha-alterada/v0.9.0.png`](senha-alterada/v0.9.0.png) | Senha alterada | v0.9.0 |
+| [`login/v1.1.0.png`](login/v1.1.0.png) | Login no design v7, com a logo do Regor | v1.1.0 |
 
 As imagens foram tiradas do aplicativo em execução. Até a v0.2.0 as telas usam o visual padrão do JavaFX, sem CSS. A partir da v0.3.0 elas usam o `login.css`.
 
@@ -222,6 +223,14 @@ O botão **Continuar com Google** fica no login e no cadastro. O servidor ainda 
 | Senha forte | Senha alterada |
 | --- | --- |
 | ![Senha forte](nova-senha/v0.9.0-senha-forte.png) | ![Senha alterada](senha-alterada/v0.9.0.png) |
+
+## Novidades da v1.1.0: design v7
+
+A tela **Entrar** ganhou o **design v7**: a ilustração da direita virou a logo do Regor, com o rosto com óculos num círculo branco, o nome **Regor** e a frase **Seu espaço para conexões.** O formulário e as outras telas continuam iguais aos da v0.9.0.
+
+| Login |
+| --- |
+| ![Login](login/v1.1.0.png) |
 
 ## Como utilizar
 

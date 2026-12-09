@@ -21,6 +21,7 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | [`v0.9.0.png`](v0.9.0.png) | Login no design v6, com o Continuar com Google | v0.9.0 |
 | [`v0.9.0-sucesso.png`](v0.9.0-sucesso.png) | Login aceito: Login realizado com sucesso! em verde | v0.9.0 |
 | [`v0.9.0-google-sem-servidor.png`](v0.9.0-google-sem-servidor.png) | Continuar com Google com o servidor: ainda não funciona | v0.9.0 |
+| [`v1.1.0.png`](v1.1.0.png) | Login no design v7, com a logo do Regor | v1.1.0 |
 
 | v0.0.0 | v0.1.0-campos-vazios | v0.1.0-erro |
 | --- | --- | --- |
@@ -45,6 +46,10 @@ Prints da tela **Entrar** tirados do app, da versão mais antiga para a mais nov
 | v0.9.0 | v0.9.0-sucesso | v0.9.0-google-sem-servidor |
 | --- | --- | --- |
 | ![Login no design v6, com o Continuar com Google](v0.9.0.png) | ![Login aceito: Login realizado com sucesso! em verde](v0.9.0-sucesso.png) | ![Continuar com Google com o servidor: ainda não funciona](v0.9.0-google-sem-servidor.png) |
+
+| v1.1.0 |
+| --- |
+| ![Login no design v7, com a logo do Regor](v1.1.0.png) |
 
 A explicação de cada versão está no [README de `telas`](../README.md).
 
