@@ -4,7 +4,7 @@ Sistema de autenticação do projeto **Regor App**, desenvolvido para a discipli
 
 O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
 
-**Status:** v1.0.2 - Falta testar com o banco de dados · **Design:** v6 (rosa e coral, design final)
+**Status:** v1.1.0 - Falta testar com o banco de dados · **Design:** v7 (rosa e coral, com a logo do Regor no login)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -130,6 +130,13 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - O cadastro também aceita a resposta **202** do servidor novo (pedido recebido, confirmação pelo e-mail) como conta criada
 - O login ainda depende da rota `POST /api/auth/login`, que o servidor novo ainda não tem (veja a [situação do servidor](#situação-do-servidor))
 
+### O que entrou na v1.1.0
+- **Design v7:** a ilustração da tela de login virou a logo do Regor, com o rosto com óculos num círculo branco, o nome **Regor** e a frase **Seu espaço para conexões.**, no estilo do painel do projeto livre
+- As cores, o cartão e o formulário continuam os do design v6. As outras telas não mudaram
+- Imagem do design em [`documentos/interface-ux/mockups/design/login/design-v7.png`](documentos/interface-ux/mockups/design/login/README.md)
+- Print do app em [`documentos/interface-ux/mockups/telas/login/v1.1.0.png`](documentos/interface-ux/mockups/telas/login/README.md)
+- O código não mudou: só a imagem `ilustracao-login.png` foi trocada
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -143,8 +150,9 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 | v4 | Verde-petróleo e coral, ilustrações, olho na senha | v0.5.0 | [`*/design-v4.png`](documentos/interface-ux/mockups/design/README.md#design-v4) | [`*/v0.5.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
 | v5 | Azul, campos só com uma linha, botões arredondados e passos da recuperação no painel | v0.6.0 | [`*/design-v5.png`](documentos/interface-ux/mockups/design/README.md#design-v5) | [`*/v0.6.0*.png`](documentos/interface-ux/mockups/telas/README.md) |
 | v6 | Design final: rosa e coral, cartão com a ilustração à direita, entrar com o Google | v0.9.0 | [`*/design-v6.png`](documentos/interface-ux/mockups/design/README.md#design-v6) | [`*/v0.9.0*.png`](documentos/interface-ux/mockups/telas/README.md#novidades-da-v090-design-v6-e-continuar-com-google) |
+| v7 | O design v6 com a logo do Regor no lugar da ilustração do login | v1.1.0 | [`login/design-v7.png`](documentos/interface-ux/mockups/design/README.md#design-v7) | [`login/v1.1.0.png`](documentos/interface-ux/mockups/telas/README.md#novidades-da-v110-design-v7) |
 
-O design v4 entrou no app na v0.5.0, o design v5 (azul), na v0.6.0, e o design v6, que é o design final, na v0.9.0.
+O design v4 entrou no app na v0.5.0, o design v5 (azul), na v0.6.0, e o design v6, que é o design final, na v0.9.0. O design v7, na v1.1.0, mantém o design v6 e troca só a ilustração do login pela logo do Regor.
 
 No app, algumas partes ficaram diferentes das imagens do design: o login pede o **nome de usuário** (o servidor só aceita o nome de usuário) e o cadastro também tem o campo **Nome de usuário**; a tela do código mostra o código, porque o app ainda não manda e-mail, e não tem o tempo para reenviar; e a **Senha alterada!** não tem a caixa com os avisos, porque o app ainda não faz o que ela diz.
 
@@ -229,9 +237,9 @@ Entre os arquivos atuais estão:
 
 O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
 
-## Documentação da versão atual (v1.0.2)
+## Documentação da versão atual (v1.1.0)
 
-As classes e as telas da v1.0.2 são as mesmas da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0. Só mudou o endereço do servidor (agora na porta 8080) e o campo do nome no cadastro.
+As classes e as telas da v1.1.0 são as mesmas da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0. Na v1.0.2 mudaram o endereço do servidor (agora na porta 8080) e o campo do nome no cadastro. Na v1.1.0 mudou só a ilustração do login (design v7).
 
 - [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
 - [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
