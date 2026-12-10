@@ -220,10 +220,10 @@ Entre os arquivos atuais estão:
 
 ## Como configurar e executar
 
-### 1. Banco de dados MySQL
-Certifique-se de ter o **MySQL Server** ligado localmente na porta `3306`.
-- Por padrão, o app conecta em `127.0.0.1:3306` com usuário `root` e senha vazia (`""`), criando o banco `regor_login` e as tabelas sozinho.
-- Se o seu MySQL tiver senha no `root` (ou outro usuário/porta), copie `regor.properties.example` para `regor.properties` na pasta onde for rodar o app (ao lado do `.jar`) e ajuste `db.user` e `db.password` (ou rode `database/schema.sql` no MySQL Workbench).
+### 1. Banco de dados MySQL (com modo local automático)
+- Se o **MySQL Server** estiver ligado localmente na porta `3306`, o app conecta direto em `127.0.0.1:3306` e cria o banco `regor_login` e as tabelas automaticamente.
+- Se o computador **não tiver MySQL instalado ou ele estiver desligado**, o `ConexaoMySQL` ativa sozinho o banco SQL embutido em modo de compatibilidade MySQL (`~/.regor/regor_login`), salvando todas as contas e códigos de recuperação no computador sem precisar instalar nada.
+- Para personalizar usuário/senha/host do MySQL, copie `regor.properties.example` para `regor.properties` ao lado do `.jar`.
 
 ### 2. Gerar e rodar o executável `.jar`
 Requisito: **JDK 21** e Maven.

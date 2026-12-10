@@ -67,6 +67,13 @@
             <version>9.1.0</version>
         </dependency>
 
+        <!-- Banco SQL local embutido em modo MySQL (fallback automático quando o MySQL não está ligado) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.3.232</version>
+        </dependency>
+
         <!-- Envio de e-mail SMTP para recuperação de senha -->
         <dependency>
             <groupId>org.eclipse.angus</groupId>

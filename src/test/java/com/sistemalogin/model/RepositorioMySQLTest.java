@@ -1,8 +1,11 @@
 package com.sistemalogin.model;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.Statement;
 import java.time.LocalDate;
@@ -16,6 +19,7 @@ class RepositorioMySQLTest {
 
     @BeforeEach
     void prepararBanco() throws Exception {
+        System.clearProperty("db.port");
         System.setProperty("db.name", "regor_login_test");
         conexao = new ConexaoMySQL();
         try (Connection conn = conexao.abrirConexao();
@@ -24,6 +28,12 @@ class RepositorioMySQLTest {
             stmt.executeUpdate("DELETE FROM usuarios");
         }
         repositorio = new RepositorioMySQL(conexao);
+    }
+
+    @AfterEach
+    void limparPropriedades() {
+        System.clearProperty("db.port");
+        System.clearProperty("db.name");
     }
 
     @Test
@@ -84,7 +94,6 @@ class RepositorioMySQLTest {
         assertNotNull(rec1);
         assertEquals(6, rec1.getCodigo().length());
 
-        // Reenviar código invalida o anterior
         RecuperacaoSenha rec2 = repositorio.iniciarRecuperacaoSenha("wilson@regor.app");
         assertNotNull(rec2);
         assertFalse(repositorio.validarCodigoRecuperacao(rec1, rec1.getCodigo())
@@ -94,11 +103,38 @@ class RepositorioMySQLTest {
 
         repositorio.redefinirSenha(rec2, "NovaSenha@2026");
 
-        // Código já utilizado não pode ser validado novamente
         assertFalse(repositorio.validarCodigoRecuperacao(rec2, rec2.getCodigo()));
-
-        // Senha antiga não entra mais; nova senha autentica
         assertNull(repositorio.autenticar("wilson_regor", "SenhaAntiga123"));
         assertNotNull(repositorio.autenticar("wilson_regor", "NovaSenha@2026"));
+    }
+
+    @Test
+    void deveFuncionarMesmoSemMySQLInstaladoUsandoBancoEmbutidoModoMySQL() throws Exception {
+        // Simula computador onde o MySQL não está rodando (porta fechada 3399)
+        System.setProperty("db.port", "3399");
+        System.setProperty("db.name", "regor_embutido_test");
+
+        Path arquivoAntigo = Path.of(System.getProperty("user.home", "."), ".regor", "regor_embutido_test.mv.db");
+        Files.deleteIfExists(arquivoAntigo);
+
+        ConexaoMySQL conexaoSemMySQL = new ConexaoMySQL();
+        RepositorioMySQL repoEmbutido = new RepositorioMySQL(conexaoSemMySQL);
+
+        // Cadastro, Login, Google e Esqueceu a Senha devem funcionar 100% sem erro!
+        Usuario contaGoogle = repoEmbutido.entrarComGoogle("Mateus", "mh5871164@gmail.com", "local-google-mh");
+        assertTrue(conexaoSemMySQL.isUsandoBancoEmbutido());
+        assertNotNull(contaGoogle);
+        assertNull(contaGoogle.getDataNascimento());
+
+        repoEmbutido.completarCadastro(contaGoogle, LocalDate.of(2005, 4, 12));
+        Usuario reentrada = repoEmbutido.entrarComGoogle("Mateus", "mh5871164@gmail.com", "local-google-mh");
+        assertEquals(LocalDate.of(2005, 4, 12), reentrada.getDataNascimento());
+
+        // Recuperar/criar senha para essa conta
+        RecuperacaoSenha rec = repoEmbutido.iniciarRecuperacaoSenha("mh5871164@gmail.com");
+        assertNotNull(rec);
+        assertTrue(repoEmbutido.validarCodigoRecuperacao(rec, rec.getCodigo()));
+        repoEmbutido.redefinirSenha(rec, "MinhaNovaSenha@123");
+        assertNotNull(repoEmbutido.autenticar("mh5871164@gmail.com", "MinhaNovaSenha@123"));
     }
 }
