@@ -1,8 +1,6 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
-import com.sistemalogin.model.ErroServidorException;
-import com.sistemalogin.model.Usuario;
 
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Pos;
@@ -184,18 +182,13 @@ public abstract class Tela {
         btnGoogle.getStyleClass().add("botao-google");
         btnGoogle.setGraphicTextGap(10);
         btnGoogle.setMaxWidth(Double.MAX_VALUE);
-        btnGoogle.setOnAction(e -> {
-            try {
-                Usuario conta = app.getRepositorio().entrarComGoogle();
-                if (conta.getDataNascimento() == null) {
-                    app.mostrarTelaCompletarCadastro(conta);
-                } else {
-                    mostrarSucesso(mensagem, "Login realizado com sucesso!");
-                }
-            } catch (ErroServidorException erro) {
-                mensagem.setText(erro.getMessage());
+        btnGoogle.setOnAction(e -> DialogoContaGoogle.iniciarFluxo(app, btnGoogle, btnGoogle, mensagem, conta -> {
+            if (conta.getDataNascimento() == null) {
+                app.mostrarTelaCompletarCadastro(conta);
+            } else {
+                mostrarSucesso(mensagem, "Login com Google realizado com sucesso! Olá, " + conta.getNomeCompleto() + "!");
             }
-        });
+        }));
 
         return new VBox(12, linhaOu, btnGoogle);
     }
