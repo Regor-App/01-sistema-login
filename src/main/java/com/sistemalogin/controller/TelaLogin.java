@@ -24,7 +24,7 @@ public class TelaLogin extends Tela {
         Label subtitulo = criarSubtitulo("Que bom ver você de novo.");
 
         TextField campoUsername = new TextField();
-        campoUsername.setPromptText("seu_usuario");
+        campoUsername.setPromptText("seu_usuario ou voce@exemplo.com");
 
         CampoSenha campoSenha = new CampoSenha("Digite sua senha");
 
@@ -64,7 +64,7 @@ public class TelaLogin extends Tela {
         VBox cabecalho = new VBox(8, titulo, subtitulo);
 
         VBox formulario = new VBox(14,
-                criarGrupo("Nome de usuário", campoUsername),
+                criarGrupo("Nome de usuário ou e-mail", campoUsername),
                 criarGrupo("Senha", campoSenha),
                 linhaEsqueci,
                 btnEntrar,

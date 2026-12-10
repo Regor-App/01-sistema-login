@@ -1,0 +1,28 @@
+# ============================================================
+# Exemplo de configuração externa do RegorLogin.jar
+# Copie este arquivo para regor.properties na mesma pasta do
+# RegorLogin.jar caso queira customizar MySQL, Google ou SMTP.
+# ============================================================
+
+# Conexão MySQL
+db.host=127.0.0.1
+db.port=3306
+db.name=regor_login
+db.user=root
+db.password=
+
+# OAuth2 Google (opcional)
+# Crie uma credencial OAuth 2.0 (Aplicativo para Computador / Desktop)
+# no Google Cloud Console com redirect URI: http://127.0.0.1:53682/auth/callback
+# Se deixar vazio, o app usa a janela integrada de conta Google.
+google.client.id=
+google.client.secret=
+
+# Servidor SMTP para envio do código "Esqueceu a senha?" por e-mail (opcional)
+# Exemplo Gmail: smtp.host=smtp.gmail.com, smtp.port=587 e Senha de App
+# Se deixar vazio, o código salvo no MySQL é exibido na tela de verificação.
+smtp.host=
+smtp.port=587
+smtp.user=
+smtp.password=
+smtp.from=

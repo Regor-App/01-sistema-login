@@ -29,6 +29,9 @@ public class RepositorioMemoria implements RepositorioUsuarios {
     @Override
     public Usuario autenticar(String username, String senha) {
         Usuario usuario = buscarPorUsername(username);
+        if (usuario == null) {
+            usuario = buscarPorEmail(username);
+        }
         if (usuario != null && senha.equals(usuario.getSenha())) {
             return usuario;
         }
@@ -50,8 +53,30 @@ public class RepositorioMemoria implements RepositorioUsuarios {
         return null;
     }
 
+    @Override
     public Usuario entrarComGoogle() {
         return contaGoogle;
+    }
+
+    @Override
+    public Usuario entrarComGoogle(String nomeCompleto, String email, String googleId) {
+        Usuario existente = buscarPorEmail(email);
+        if (existente != null) {
+            return existente;
+        }
+        String prefixo = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+        String base = prefixo.replaceAll("[^A-Za-z0-9._]", "_");
+        if (base.length() < 3) {
+            base = base + "_regor";
+        }
+        String username = base;
+        int i = 1;
+        while (buscarPorUsername(username) != null) {
+            username = base + i++;
+        }
+        Usuario novo = new Usuario(nomeCompleto, username, email, null, null);
+        usuarios.add(novo);
+        return novo;
     }
 
     @Override

@@ -9,7 +9,7 @@ import com.sistemalogin.controller.TelaLogin;
 import com.sistemalogin.controller.TelaNovaSenha;
 import com.sistemalogin.controller.TelaSenhaAlterada;
 import com.sistemalogin.model.RecuperacaoSenha;
-import com.sistemalogin.model.RepositorioServidor;
+import com.sistemalogin.model.RepositorioMySQL;
 import com.sistemalogin.model.RepositorioUsuarios;
 import com.sistemalogin.model.Usuario;
 
@@ -33,11 +33,10 @@ public class LoginApp extends Application {
     private static final int LARGURA = 1100;
     private static final int ALTURA = 700;
     private static final double PARTE_DO_FORMULARIO = 1 / 2.1;
-    private static final String ENDERECO_SERVIDOR = "http://127.0.0.1:8080/api/auth";
 
     private Stage stage;
 
-    private RepositorioUsuarios repositorio = new RepositorioServidor(ENDERECO_SERVIDOR);
+    private RepositorioUsuarios repositorio = new RepositorioMySQL();
 
     @Override
     public void start(Stage primaryStage) {
