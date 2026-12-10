@@ -1,6 +1,7 @@
 package com.sistemalogin.controller;
 
 import com.sistemalogin.LoginApp;
+import com.sistemalogin.model.ErroServidorException;
 import com.sistemalogin.model.RecuperacaoSenha;
 import com.sistemalogin.model.Validacao;
 
@@ -11,7 +12,7 @@ import javafx.scene.layout.VBox;
 
 public class TelaNovaSenha extends Tela {
 
-    private RecuperacaoSenha recuperacao;
+    private final RecuperacaoSenha recuperacao;
 
     public TelaNovaSenha(LoginApp app, RecuperacaoSenha recuperacao) {
         super(app);
@@ -50,11 +51,14 @@ public class TelaNovaSenha extends Tela {
                 mensagem.setText("As senhas não são iguais.");
                 marcarErro(campoConfirmar);
             } else {
-                recuperacao.trocarSenha(senha);
-                app.mostrarTelaSenhaAlterada();
+                try {
+                    app.getRepositorio().redefinirSenha(recuperacao, senha);
+                    app.mostrarTelaSenhaAlterada();
+                } catch (ErroServidorException erro) {
+                    mensagem.setText(erro.getMessage());
+                }
             }
         });
-
 
         VBox cabecalho = new VBox(8, titulo, subtitulo);
 

@@ -3,7 +3,7 @@ package com.sistemalogin.controller;
 import com.sistemalogin.LoginApp;
 import com.sistemalogin.model.ErroServidorException;
 import com.sistemalogin.model.RecuperacaoSenha;
-import com.sistemalogin.model.Usuario;
+import com.sistemalogin.model.Validacao;
 
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
@@ -40,13 +40,17 @@ public class TelaEsqueciSenha extends Tela {
                 mensagem.setText("Preencha o e-mail.");
                 return;
             }
+            if (!Validacao.emailValido(email)) {
+                mensagem.setText("E-mail inválido.");
+                return;
+            }
 
             try {
-                Usuario usuario = app.getRepositorio().buscarPorEmail(email);
-                if (usuario == null) {
+                RecuperacaoSenha recuperacao = app.getRepositorio().iniciarRecuperacaoSenha(email);
+                if (recuperacao == null) {
                     mensagem.setText("Não existe conta com este e-mail.");
                 } else {
-                    app.mostrarTelaCodigo(new RecuperacaoSenha(usuario));
+                    app.mostrarTelaCodigo(recuperacao);
                 }
             } catch (ErroServidorException erro) {
                 mensagem.setText(erro.getMessage());
