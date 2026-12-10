@@ -2,9 +2,9 @@
 
 Sistema de autenticação do projeto **Regor App**, desenvolvido para a disciplina de **Programação Orientada a Objetos (POO)**.
 
-O módulo utiliza **Java 21, JavaFX e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro e recuperação de senha no formato notebook, e o login e o cadastro já são feitos pelo servidor do Regor.
+O módulo utiliza **Java 21, JavaFX, MySQL e Maven**. As telas são montadas direto no código Java. A versão atual possui telas de login, cadastro, login com Google e recuperação de senha integradas ao banco de dados **MySQL** (`regor_login`) e empacotamento em `.jar` executável (`RegorLogin.jar`).
 
-**Status:** v1.1.0 - Falta testar com o banco de dados · **Design:** v7 (rosa e coral, com a logo do Regor no login)
+**Status:** v1.2.0 - Integrado com MySQL, Google, Esqueceu a Senha e JAR executável · **Design:** v7 (rosa e coral, com a logo do Regor no login)
 
 ### O que já está funcionando (v0.0.0)
 - Estrutura inicial do projeto em Java 21 com JavaFX e Maven
@@ -137,6 +137,14 @@ O design vai evoluir a cada versão até chegar ao design final na v1.0.0.
 - Print do app em [`documentos/interface-ux/mockups/telas/login/v1.1.0.png`](documentos/interface-ux/mockups/telas/login/README.md)
 - O código não mudou: só a imagem `ilustracao-login.png` foi trocada
 
+### O que entrou na v1.2.0
+- **Banco de dados MySQL (`RepositorioMySQL` e `ConexaoMySQL`):** conexão direta ao MySQL (`localhost:3306/regor_login`) via JDBC (`mysql-connector-j`), criando automaticamente o banco `regor_login` e as tabelas `usuarios` e `codigos_recuperacao` (script também disponível em [`database/schema.sql`](database/schema.sql))
+- **Criptografia de senhas (`CriptografiaSenha`):** senhas salvas com hash `PBKDF2WithHmacSHA256` e sal aleatório
+- **Login por nome de usuário ou e-mail:** a tela de login autentica tanto pelo `username` quanto pelo `email` cadastrados no MySQL
+- **Conectar com o Google (`AutenticadorGoogle` e `DialogoContaGoogle`):** suporta OAuth 2.0 real com PKCE no navegador (`http://127.0.0.1:53682/auth/callback`) quando `google.client.id` / `GOOGLE_CLIENT_ID` está configurado, além de janela integrada de conta Google que salva/autentica direto no MySQL e redireciona para **Complete seu cadastro** na primeira vez
+- **Esqueceu a senha no MySQL (`ServicoEmail` e `codigos_recuperacao`):** gera código de 6 dígitos com validade de 15 minutos salvo no MySQL, invalida códigos anteriores ao reenviar, envia por e-mail via SMTP quando configurado (ou exibe na tela) e atualiza o hash da nova senha no banco
+- **Executável `.jar` (`RegorLogin.jar`):** empacotamento standalone multiplataforma (Windows e Linux) com `maven-shade-plugin`, pronto para abrir com `java -jar target/RegorLogin.jar`
+
 ## Evolução do design
 
 O design tem numeração própria (v0, v1, v2...), separada da versão do sistema.
@@ -154,55 +162,34 @@ O design tem numeração própria (v0, v1, v2...), separada da versão do sistem
 
 O design v4 entrou no app na v0.5.0, o design v5 (azul), na v0.6.0, e o design v6, que é o design final, na v0.9.0. O design v7, na v1.1.0, mantém o design v6 e troca só a ilustração do login pela logo do Regor.
 
-No app, algumas partes ficaram diferentes das imagens do design: o login pede o **nome de usuário** (o servidor só aceita o nome de usuário) e o cadastro também tem o campo **Nome de usuário**; a tela do código mostra o código, porque o app ainda não manda e-mail, e não tem o tempo para reenviar; e a **Senha alterada!** não tem a caixa com os avisos, porque o app ainda não faz o que ela diz.
-
 Veja mais em [`documentos/interface-ux/`](documentos/interface-ux/README.md).
 
 ## Objetivo
 
 Este repositório reúne o módulo responsável pela entrada no sistema. Nesta etapa, o foco é manter uma estrutura organizada, documentada e simples de demonstrar em sala.
 
-## Funcionamento atual
+## Funcionamento atual (MySQL)
 
-Ao iniciar a aplicação, o usuário encontra a tela de login. Desde a v0.7.0, o login e o cadastro são feitos pelo servidor do Regor, do projeto livre. Desde a v1.0.2, o endereço é `http://127.0.0.1:8080/api/auth`.
+Ao iniciar a aplicação, o `LoginApp` usa o `RepositorioMySQL`, que conecta ao MySQL (`127.0.0.1:3306`, banco `regor_login`) e cria automaticamente o banco e as tabelas caso ainda não existam.
 
-- Campos vazios exibem uma mensagem de validação.
-- O login pede o **nome de usuário** e a senha, que vão para a rota `POST /api/auth/login`. Se o servidor aceitar, aparece **Login realizado com sucesso!** em verde. O token que o servidor devolve fica só na memória do `RepositorioServidor`: o app não guarda nada no computador.
-- Nome de usuário ou senha errados exibem **Usuário ou senha incorretos.** O olho no campo de senha mostra o que foi digitado.
-- O link **Cadastre-se** abre a tela de cadastro, que pede nome completo, nome de usuário, e-mail, data de nascimento (só os números: as barras aparecem sozinhas), senha e confirmar senha. Campos vazios, nome de usuário ou e-mail em formato errado, data inválida ou no futuro, menos de 15 anos, senha com menos de 8 caracteres e senhas diferentes exibem mensagem antes de ir ao servidor. Depois, os dados vão para a rota `POST /api/auth/register`, e o servidor responde se o nome de usuário ou o e-mail já existem. Uma conta nova exibe **Conta criada! Volte para o login.**
-- Quando o erro é da senha (senha errada no login, senha curta ou senhas diferentes), o campo da senha e o nome dele ficam vermelhos e o campo treme.
-- Se o servidor estiver desligado, aparece **Não foi possível conectar ao servidor.** Se ele responder com erro (por exemplo, com o banco fora do ar), aparece **O servidor teve um erro. Tente de novo mais tarde.**
-- O link **Esqueceu a senha?** abre a recuperação de senha. O servidor ainda não tem rota para ela, então aparece **A recuperação de senha ainda não funciona pelo servidor.** As telas do código e da nova senha continuam no código e funcionam com o `RepositorioMemoria`. Na **Criar nova senha**, as barrinhas mostram a força da senha enquanto a pessoa digita.
-- A integração com a Agenda de Contatos e com o Projeto Livre é uma etapa futura.
-
-O `RepositorioMemoria` continua no projeto: guarda as contas numa lista (`ArrayList`), com a senha sem criptografia, e já vem com `root` / `toor`. Ele serve para testar as telas sem servidor.
-
-### Situação do servidor
-
-**O banco de dados ainda não foi feito.** Por isso, o login e o cadastro pelo servidor (v0.7.0) ainda não foram testados com o banco de dados de verdade. Eles foram testados só com um servidor de teste, no computador. Quando o banco de dados ficar pronto, essas partes podem precisar de ajustes.
-
-A v0.7.0 foi feita para as rotas do servidor antigo do projeto livre (`regor_backend`, em `http://127.0.0.1:8081/api/auth`). Depois dela, o projeto livre foi refeito, e o servidor novo ainda não está pronto para o login deste app:
-
-- ainda não tem rota de login no servidor (o login é feito direto no Supabase, pelo e-mail);
-- a tabela de perfis ainda não tem nome de usuário nem data de nascimento;
-- o cadastro recebe só nome, e-mail e senha;
-- ainda não tem as rotas da recuperação de senha;
-- ainda não tem a rota do login com o Google para este app.
-
-Na v1.0.2, o `RepositorioServidor` foi ajustado ao servidor novo: porta 8080, nome no campo `displayName` e a resposta 202 aceita no cadastro. O nome de usuário e a data de nascimento continuam indo junto, mas o servidor novo ainda não guarda esses dados.
-
-Com o servidor novo ligado:
-
-- o cadastro vai para o servidor, que pede a confirmação pelo e-mail;
-- o login mostra **O servidor teve um erro. Tente de novo mais tarde.**, porque a rota de login ainda não existe lá.
-
-Com o servidor desligado, os dois mostram **Não foi possível conectar ao servidor.**
+- **Login:** aceita **nome de usuário ou e-mail** + senha, validando o hash `PBKDF2WithHmacSHA256` salvo na tabela `usuarios`.
+- **Cadastro:** valida todos os campos (idade mínima de 15 anos, formato de usuário/e-mail e senha de no mínimo 8 caracteres), impede duplicidade de `username` e `email` e grava no MySQL.
+- **Continuar com Google:**
+  - Se `google.client.id` (ou variável `GOOGLE_CLIENT_ID`) estiver configurado, abre o navegador oficial do Google com OAuth 2.0 + PKCE e recebe o retorno local em `http://127.0.0.1:53682/auth/callback`.
+  - Caso não haja chave configurada, abre a janela integrada **Entrar com o Google** para informar nome e e-mail Google sem depender de credenciais externas.
+  - No primeiro acesso, abre **Complete seu cadastro** para salvar a data de nascimento no MySQL.
+- **Esqueceu a senha?:**
+  - Verifica se o e-mail existe no MySQL, grava um código de 6 dígitos na tabela `codigos_recuperacao` (expiração de 15 minutos) e invalida códigos anteriores.
+  - Se o SMTP estiver configurado em `regor.properties`, envia o código para o e-mail do usuário; caso contrário, exibe o código na tela para verificação imediata.
+  - Ao confirmar o código e definir a nova senha (com `MedidorSenha`), atualiza `senha_hash` no MySQL e marca o código como usado.
 
 ## Estrutura
 
 | Caminho | Finalidade |
 | --- | --- |
-| `pom.xml` | Configuração Maven e dependências do JavaFX. |
+| `pom.xml` | Configuração Maven, JavaFX multiplataforma, MySQL Connector/J, Jakarta Mail e `maven-shade-plugin`. |
+| [`database/schema.sql`](database/schema.sql) | Script SQL de criação do banco `regor_login` e tabelas `usuarios` e `codigos_recuperacao`. |
+| [`regor.properties.example`](regor.properties.example) | Modelo de configuração externa para MySQL, Google OAuth2 e SMTP. |
 | [`src/`](src/README.md) | Código-fonte Java, o CSS das telas e as ilustrações do lado direito. |
 | [`documentos/`](documentos/README.md) | Diagramas de classes, fluxogramas de navegação, desenhos do design e imagens das telas. |
 | [`recursos/`](recursos/README.md) | Logos do Regor, ícone do app e ícones das telas. |
@@ -214,50 +201,44 @@ A implementação Java está organizada em `src/main/java`.
 
 Entre os arquivos atuais estão:
 
-- `LoginApp.java`: inicia a aplicação e troca entre as telas
-- `Launcher.java`: chama o `LoginApp`
+- `LoginApp.java`: inicia a aplicação com `RepositorioMySQL` e troca entre as telas
+- `Launcher.java`: ponto de entrada principal do `.jar` executável (chama `LoginApp.main`)
 - `controller/Tela.java`: classe abstrata, base de todas as telas
-- `controller/TelaLogin.java`: tela de login e validação do acesso
+- `controller/TelaLogin.java`: tela de login por nome de usuário ou e-mail
 - `controller/TelaCadastro.java`: tela de cadastro
-- `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: telas da recuperação de senha
+- `controller/TelaEsqueciSenha.java`, `TelaCodigo.java`, `TelaNovaSenha.java` e `TelaSenhaAlterada.java`: fluxo completo de recuperação de senha integrado ao MySQL
 - `controller/TelaCompletarCadastro.java`: tela **Complete seu cadastro**, depois do **Continuar com Google**
-- `controller/CampoSenha.java`: campo de senha com o olho para mostrar a senha
-- `controller/MedidorSenha.java`: barrinhas da força da senha e as 4 dicas da nova senha
-- `controller/CampoCodigo.java`: os 6 quadrados do código de recuperação
-- `controller/CampoData.java`: campo da data de nascimento, que põe as barras sozinho
-- `model/Usuario.java`: dados de uma conta (nome completo, nome de usuário, e-mail, data de nascimento e senha)
-- `model/RepositorioUsuarios.java`: interface com o que um repositório de contas faz (cadastrar, autenticar, buscar pelo e-mail, devolver o token do login, entrar com o Google e completar o cadastro)
-- `model/RepositorioServidor.java`: faz o login e o cadastro pelo servidor (implementa `RepositorioUsuarios`)
-- `model/RepositorioMemoria.java`: guarda as contas numa lista na memória (implementa `RepositorioUsuarios`), para testar sem servidor
-- `model/ResultadoCadastro.java`: enum com as respostas do cadastro
-- `model/ErroServidorException.java`: exceção usada quando o servidor não responde ou responde com erro
-- `model/RecuperacaoSenha.java`: código de recuperação e troca da senha
-- `model/Validacao.java`: regras dos campos (e-mail, nome de usuário, senha, força da senha, data de nascimento e idade mínima)
+- `controller/DialogoContaGoogle.java`: orquestra o login OAuth2 no navegador ou a janela integrada do Google
+- `controller/CampoSenha.java`, `MedidorSenha.java`, `CampoCodigo.java`, `CampoData.java`: componentes visuais customizados
+- `model/ConexaoMySQL.java`: conexão JDBC e criação automática do banco e tabelas no MySQL
+- `model/RepositorioMySQL.java`: persistência de contas, login Google e códigos de recuperação no MySQL
+- `model/CriptografiaSenha.java`: geração e verificação de hash `PBKDF2WithHmacSHA256`
+- `model/AutenticadorGoogle.java`: fluxo OAuth 2.0 Desktop (PKCE) com servidor local de callback
+- `model/ServicoEmail.java`: envio opcional do código de recuperação via SMTP (Jakarta Mail)
+- `model/Usuario.java`, `RepositorioUsuarios.java`, `RepositorioMemoria.java`, `RepositorioServidor.java`, `ResultadoCadastro.java`, `ErroServidorException.java`, `RecuperacaoSenha.java`, `Validacao.java`
 - `module-info.java`: módulo `com.sistemalogin`
 
-O arquivo `login.css` em `src/main/resources` define o visual das telas, e as ilustrações e o fundo rosa ficam em `src/main/resources/com/sistemalogin/imagens/`. As telas usam a fonte **Noto Sans** quando ela está instalada no computador. Se não estiver, o JavaFX usa a fonte padrão do sistema.
+## Como configurar e executar
 
-## Documentação da versão atual (v1.1.0)
+### 1. Banco de dados MySQL
+Certifique-se de ter o **MySQL Server** ligado localmente na porta `3306`.
+- Por padrão, o app conecta em `127.0.0.1:3306` com usuário `root` e senha vazia (`""`), criando o banco `regor_login` e as tabelas sozinho.
+- Se o seu MySQL tiver senha no `root` (ou outro usuário/porta), copie `regor.properties.example` para `regor.properties` na pasta onde for rodar o app (ao lado do `.jar`) e ajuste `db.user` e `db.password` (ou rode `database/schema.sql` no MySQL Workbench).
 
-As classes e as telas da v1.1.0 são as mesmas da v0.9.0, então o diagrama de classes e o fluxograma são os da v0.9.0. Na v1.0.2 mudaram o endereço do servidor (agora na porta 8080) e o campo do nome no cadastro. Na v1.1.0 mudou só a ilustração do login (design v7).
+### 2. Gerar e rodar o executável `.jar`
+Requisito: **JDK 21** e Maven.
 
-- [Diagrama de classes v0.9.0](documentos/uml/diagrama-classes/v0.9.0.md)
-- [Fluxograma de navegação v0.9.0](documentos/interface-ux/prototipos/fluxo-navegacao/v0.9.0.md)
-- [Imagens das telas, por tela](documentos/interface-ux/mockups/telas/README.md)
-- [Imagens do design, por tela](documentos/interface-ux/mockups/design/README.md)
-- [Desenhos a lápis, por tela](documentos/interface-ux/wireframes/README.md)
+```bash
+mvn clean package
+java -jar target/RegorLogin.jar
+```
 
-## Como executar
+No Windows, basta dar dois cliques em `RegorLogin.jar` (com Java 21 instalado) ou rodar `java -jar RegorLogin.jar` no terminal.
 
-Requisito: **JDK 21** e Maven (o IntelliJ já traz o Maven).
-
+### 3. Executar em modo desenvolvimento
 ```bash
 mvn clean javafx:run
 ```
-
-No IntelliJ: aba **Maven** → **Plugins** → **javafx** → **javafx:run**.
-
-Para o login e o cadastro funcionarem, o servidor precisa estar ligado em `http://127.0.0.1:8080`. Veja a [situação do servidor](#situação-do-servidor).
 
 ## Fluxo de contribuição
 
