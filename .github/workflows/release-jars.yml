@@ -1,0 +1,169 @@
+name: Publicar JARs das releases
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-jars.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [v0.0.0, v0.1.0, v0.2.0, v0.3.0, v0.3.1, v0.3.2, v0.3.3, v0.4.0, v0.5.0, v0.5.1, v0.5.2, v0.6.0, v0.7.0, v0.7.1, v0.8.0, v0.9.0, v1.0.0, v1.2.0]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.version == 'v1.2.0' && 'd681acac41be75d9269ff86a2158e54bb7a51e0d' || matrix.version }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Preparar empacotamento das versões antigas
+        if: matrix.version != 'v1.2.0'
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+
+          uri = 'http://maven.apache.org/POM/4.0.0'
+          ET.register_namespace('', uri)
+          ET.register_namespace('xsi', 'http://www.w3.org/2001/XMLSchema-instance')
+          def q(name):
+              return '{' + uri + '}' + name
+          def add(parent, name, value=None):
+              node = ET.SubElement(parent, q(name))
+              node.text = value
+              return node
+
+          pom = Path('pom.xml')
+          tree = ET.parse(pom)
+          root = tree.getroot()
+          deps = root.find(q('dependencies'))
+          javafx = [d for d in deps.findall(q('dependency'))
+                    if d.findtext(q('groupId')) == 'org.openjfx']
+          version = javafx[0].findtext(q('version'))
+          modules = {'javafx-base', 'javafx-graphics'}
+          modules.update(d.findtext(q('artifactId')) for d in javafx)
+          for module in sorted(modules):
+              for classifier in ('linux', 'win'):
+                  dep = add(deps, 'dependency')
+                  add(dep, 'groupId', 'org.openjfx')
+                  add(dep, 'artifactId', module)
+                  add(dep, 'version', version)
+                  add(dep, 'classifier', classifier)
+
+          sources = list(Path('src/main/java').rglob('LoginApp.java'))
+          assert len(sources) == 1, sources
+          source = sources[0]
+          package = re.search(r'^\s*package\s+([\w.]+)\s*;', source.read_text(), re.M).group(1)
+          launcher = source.with_name('ReleaseLauncher.java')
+          launcher.write_text('package ' + package + ';\n'
+              'public class ReleaseLauncher {\n'
+              '    public static void main(String[] args) {\n'
+              '        javafx.application.Application.launch(LoginApp.class, args);\n'
+              '    }\n}\n')
+
+          build = root.find(q('build'))
+          add(build, 'finalName', 'RegorLogin')
+          plugins = build.find(q('plugins'))
+          plugin = add(plugins, 'plugin')
+          add(plugin, 'groupId', 'org.apache.maven.plugins')
+          add(plugin, 'artifactId', 'maven-shade-plugin')
+          add(plugin, 'version', '3.6.0')
+          execution = add(add(plugin, 'executions'), 'execution')
+          add(execution, 'phase', 'package')
+          add(add(execution, 'goals'), 'goal', 'shade')
+          config = add(execution, 'configuration')
+          add(config, 'createDependencyReducedPom', 'false')
+          filt = add(add(config, 'filters'), 'filter')
+          add(filt, 'artifact', '*:*')
+          excludes = add(filt, 'excludes')
+          for pattern in ('META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA',
+                          'module-info.class', 'META-INF/versions/**/module-info.class'):
+              add(excludes, 'exclude', pattern)
+          transformers = add(config, 'transformers')
+          add(transformers, 'transformer').set('implementation',
+              'org.apache.maven.plugins.shade.resource.ServicesResourceTransformer')
+          manifest = add(transformers, 'transformer')
+          manifest.set('implementation',
+              'org.apache.maven.plugins.shade.resource.ManifestResourceTransformer')
+          add(manifest, 'mainClass', package + '.ReleaseLauncher')
+          tree.write(pom, encoding='utf-8', xml_declaration=True)
+          PY
+      - name: Compilar e testar
+        run: mvn -B clean verify
+      - name: Validar e preparar JAR
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile('target/RegorLogin.jar') as jar:
+              manifest = jar.read('META-INF/MANIFEST.MF').decode()
+              assert 'Main-Class:' in manifest
+              assert 'javafx/application/Application.class' in jar.namelist()
+              assert jar.testzip() is None
+          PY
+          mkdir -p release
+          cp target/RegorLogin.jar "release/RegorLogin-${VERSION}.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.version }}
+          path: release/*.jar
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          pattern: jar-*
+          merge-multiple: true
+      - name: Anexar JARs às releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(release/*.jar)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "Nenhum JAR gerado."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            name="$(basename "$file")"
+            tag="${name#RegorLogin-}"
+            tag="${tag%.jar}"
+            if [ "$tag" = v1.2.0 ] && ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" "$file" \
+                --target d681acac41be75d9269ff86a2158e54bb7a51e0d \
+                --title "Regor Login v1.2.0" \
+                --notes "Integração MySQL, banco SQL local de fallback, recuperação de senha e login Google. JAR executável para Java 21 (Windows e Linux)."
+            else
+              if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+                echo "$name já publicado."
+              else
+                gh release upload "$tag" "$file"
+              fi
+            fi
+          done
+          if [ "${#files[@]}" -ne 18 ]; then
+            echo "Nem todas as versões foram compiladas; consulte os jobs de build."
+            exit 1
+          fi
